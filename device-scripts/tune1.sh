@@ -3,7 +3,7 @@
 # Reversible with tune1_undo.sh
 echo "=== HOME CANDIDATES ==="
 cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME
-HOME_ACT=$(cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME | grep '^com.google.android.tvlauncher/' | head -1)
+HOME_ACT=$(cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME | sed 's/^ *//' | grep '^com.google.android.tvlauncher/' | head -1)
 echo "Chosen: $HOME_ACT"
 [ -z "$HOME_ACT" ] && { echo "ERROR: Android TV Home activity not found, nothing changed"; exit 1; }
 cmd package set-home-activity "$HOME_ACT"
