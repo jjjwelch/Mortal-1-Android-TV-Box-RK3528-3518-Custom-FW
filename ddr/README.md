@@ -22,3 +22,11 @@
 
 ## Step 2: DDR training test in RAM (no eMMC writes)
 In MASKROM, use RKDevTool → **Advanced Function** → Boot → select loader → **Download**. *Not* the Download Image tab's Loader row, which writes the loader to eMMC. Do 780 first (it proves the method), then 852, then 933. Power-cycle between tests. The eMMC isn't touched, so a normal power-up boots as before.
+
+### Step 2 result
+All three loaders (780, 852, 933) report **Download Boot success** in MASKROM. DDR training passes at 933 MHz. That's necessary but not sufficient for stability.
+
+## Step 3: flash and stress test
+- `scripts/ddr_flash.sh` (run on the box as root through `tv_ddr_flash_<freq>.bat`) writes the idblock **only to the first IDB copy** (sector 64). It checks the file sha256 and reports the current and backup copies, then does a readback check. The other 4 copies stay stock.
+- `scripts/ddr_test.sh start|status|stop` runs `memtester 380M 10` detached on the box and reports the DDR frequency, temperature, loops completed and failures.
+- **Recovery:** MASKROM → RKDevTool with `MiniLoader_RK3528_lp3_780MHz.bin`, then write `idblock_lp3_780MHz.img` at 0x40. Or, if the box still boots, run `tv_ddr_flash_780.bat`.
