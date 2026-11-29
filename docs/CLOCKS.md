@@ -16,3 +16,11 @@ The CPU table also has `rockchip,video-4k-freq` / `video-1080p-freq` = 1.2 GHz: 
 - **DDR:** held at 780 MHz (the highest point offered) the whole time. `system_status=0x801`. Only 324/528/780 MHz exist at runtime.
 - **CPU:** 1416 MHz with the `performance` governor.
 - **Next:** `device-scripts/gpu_ab.sh` measures launcher jank with `simple_ondemand` vs `performance` (fixed 800 MHz, a stock OPP at the stock voltage). If it helps, the vendor `rk_scan_dvfs.sh` line `echo simple_ondemand > .../ff700000.gpu/governor` becomes `performance` in the next super build.
+
+## GPU A/B result (`gpu_ab.sh`, first run): inconclusive
+| Governor | Frames | Janky | p50 | p90 | p95 | p99 |
+|---|---|---|---|---|---|---|
+| simple_ondemand (700 MHz) | 247 | 16.6% | 32 ms | 57 ms | 65 ms | 93 ms |
+| performance (800 MHz) | 90 | 21.1% | 25 ms | 57 ms | 73 ms | 77 ms |
+
+The median and worst-case frame times improved at 800 MHz, but the second run rendered far fewer frames (the rows were already loaded), so the jank percentages aren't comparable. A repeated, alternating test is needed before changing the default.

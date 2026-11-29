@@ -1,0 +1,18 @@
+=== BEFORE: compiled state of key apps ===
+com.google.android.tvlauncher: status=run-from-apk
+com.android.tv.settings: status=verify
+com.android.vending: status=verify
+com.google.android.gms: status=run-from-apk
+com.android.systemui: status=verify
+=== RUNNING bg-dexopt (can take 10-30 minutes; do not unplug) ===
+Sun Nov 29 13:00:29 EST 2026
+Job running...  To cancel it, run 'pm bg-dexopt-job --cancel'. in a separate shell.
+Job finished. See logs for details
+Sun Nov 29 13:01:34 EST 2026
+=== AFTER ===
+com.google.android.tvlauncher: status=speed-profile
+com.android.tv.settings: status=speed-profile
+com.android.vending: status=speed-profile
+com.google.android.gms: status=verify
+com.android.systemui: status=verify
+=== DONE ===

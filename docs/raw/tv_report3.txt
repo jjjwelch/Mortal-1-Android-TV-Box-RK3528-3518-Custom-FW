@@ -1,0 +1,1637 @@
+=== REMOVE FLAGGED APPS === 
+Failure [DELETE_FAILED_INTERNAL_ERROR]
+Failure [not installed for 0]
+Failure [DELETE_FAILED_INTERNAL_ERROR]
+Failure [not installed for 0]
+=== PROPS === 
+[apex.all.ready]: [true]
+[apexd.status]: [ready]
+[bluetooth.core.gap.le.privacy.enabled]: [false]
+[bluetooth.profile.a2dp.source.enabled]: [true]
+[bluetooth.profile.asha.central.enabled]: [true]
+[bluetooth.profile.avrcp.target.enabled]: [true]
+[bluetooth.profile.bas.client.enabled]: [true]
+[bluetooth.profile.gatt.enabled]: [true]
+[bluetooth.profile.hfp.ag.enabled]: [false]
+[bluetooth.profile.hid.device.enabled]: [true]
+[bluetooth.profile.hid.host.enabled]: [true]
+[bluetooth.profile.map.server.enabled]: [false]
+[bluetooth.profile.opp.enabled]: [true]
+[bluetooth.profile.pan.nap.enabled]: [true]
+[bluetooth.profile.pan.panu.enabled]: [true]
+[bluetooth.profile.pbap.server.enabled]: [false]
+[bluetooth.profile.sap.server.enabled]: [true]
+[bootreceiver.enable]: [1]
+[bpf.progs_loaded]: [1]
+[build.version.extensions.ad_services]: [7]
+[build.version.extensions.r]: [7]
+[build.version.extensions.s]: [7]
+[build.version.extensions.t]: [7]
+[build.version.extensions.u]: [7]
+[cache_key.bluetooth.bluetooth_adapter_get_connection_state]: [4978340285694116433]
+[cache_key.bluetooth.bluetooth_adapter_get_profile_connection_state]: [4978340285694116434]
+[cache_key.bluetooth.bluetooth_adapter_get_state]: [4978340285694116435]
+[cache_key.bluetooth.bluetooth_adapter_is_offloaded_filtering_supported]: [4978340285694116429]
+[cache_key.bluetooth.bluetooth_device_get_bond_state]: [4978340285694116426]
+[cache_key.bluetooth.bluetooth_map_get_connection_state]: [4978340285694116427]
+[cache_key.bluetooth.bluetooth_sap_get_connection_state]: [4978340285694116432]
+[cache_key.display_info]: [6837193004465788020]
+[cache_key.get_packages_for_uid]: [6837193004465788153]
+[cache_key.has_system_feature]: [6837193004465788000]
+[cache_key.is_compat_change_enabled]: [6837193004465788156]
+[cache_key.is_interactive]: [6837193004465787987]
+[cache_key.is_power_save_mode]: [6837193004465788128]
+[cache_key.is_user_unlocked]: [6837193004465788041]
+[cache_key.location_enabled]: [6837193004465788012]
+[cache_key.package_info]: [6837193004465788157]
+[cache_key.system_server.accounts_data]: [6837193004465788152]
+[cache_key.system_server.device_policy_manager_caches]: [6837193004465788011]
+[cache_key.system_server.get_credential_type]: [6837193004465788013]
+[codec2_input_buffer_size]: [1048576]
+[codec2_low_memory_mode]: [1]
+[config.override_forced_orient]: [true]
+[dalvik.vm.appimageformat]: [lz4]
+[dalvik.vm.boot-dex2oat-threads]: [4]
+[dalvik.vm.dex2oat-Xms]: [64m]
+[dalvik.vm.dex2oat-Xmx]: [512m]
+[dalvik.vm.dex2oat-max-image-block-size]: [524288]
+[dalvik.vm.dex2oat-minidebuginfo]: [true]
+[dalvik.vm.dex2oat-resolve-startup-strings]: [true]
+[dalvik.vm.dex2oat-threads]: [4]
+[dalvik.vm.dexopt.secondary]: [true]
+[dalvik.vm.dexopt.thermal-cutoff]: [2]
+[dalvik.vm.foreground-heap-growth-multiplier]: [2.0]
+[dalvik.vm.heapgrowthlimit]: [128m]
+[dalvik.vm.heapmaxfree]: [8m]
+[dalvik.vm.heapminfree]: [512k]
+[dalvik.vm.heapsize]: [256m]
+[dalvik.vm.heapstartsize]: [16m]
+[dalvik.vm.heaptargetutilization]: [0.75]
+[dalvik.vm.image-dex2oat-Xms]: [64m]
+[dalvik.vm.image-dex2oat-Xmx]: [64m]
+[dalvik.vm.isa.arm.features]: [default]
+[dalvik.vm.isa.arm.variant]: [cortex-a53]
+[dalvik.vm.lockprof.threshold]: [500]
+[dalvik.vm.madvise-random]: [true]
+[dalvik.vm.madvise.artfile.size]: [4294967295]
+[dalvik.vm.madvise.odexfile.size]: [104857600]
+[dalvik.vm.madvise.vdexfile.size]: [104857600]
+[dalvik.vm.minidebuginfo]: [true]
+[dalvik.vm.systemservercompilerfilter]: [speed-profile]
+[dalvik.vm.usap_pool_enabled]: [false]
+[dalvik.vm.usap_pool_refill_delay_ms]: [3000]
+[dalvik.vm.usap_pool_size_max]: [3]
+[dalvik.vm.usap_pool_size_min]: [1]
+[dalvik.vm.usap_refill_threshold]: [1]
+[dalvik.vm.useartservice]: [true]
+[dalvik.vm.usejit]: [true]
+[debug.atrace.tags.enableflags]: [0]
+[debug.force_rtl]: [false]
+[debug.hwui.use_partial_updates]: [false]
+[debug.stagefright.c2inputsurface]: [-1]
+[debug.stagefright.ccodec]: [4]
+[debug.tracing.battery_stats.audio]: [0]
+[debug.tracing.battery_stats.ble_scan]: [1]
+[debug.tracing.battery_stats.brightness]: [2]
+[debug.tracing.battery_stats.charging]: [1]
+[debug.tracing.battery_stats.plugged]: [1]
+[debug.tracing.battery_stats.running]: [1]
+[debug.tracing.battery_stats.screen]: [1]
+[debug.tracing.battery_stats.wake_lock]: [1]
+[debug.tracing.battery_stats.wifi]: [1]
+[debug.tracing.battery_stats.wifi_radio]: [1]
+[debug.tracing.battery_stats.wifi_scan]: [0]
+[debug.tracing.battery_stats.wifi_signal_strength]: [4]
+[debug.tracing.battery_stats.wifi_suppl]: [10]
+[debug.tracing.battery_status]: [1]
+[debug.tracing.device_state]: [0:DEFAULT]
+[debug.tracing.plug_type]: [0]
+[debug.tracing.screen_brightness]: [0.39763778]
+[dev.bootcomplete]: [1]
+[dev.mnt.blk.cache]: [mmcblk0p10]
+[dev.mnt.blk.data]: [mmcblk0p14]
+[dev.mnt.blk.data.user.0]: [mmcblk0p14]
+[dev.mnt.blk.data_mirror.cur_profiles]: [mmcblk0p14]
+[dev.mnt.blk.data_mirror.data_ce.null]: [mmcblk0p14]
+[dev.mnt.blk.data_mirror.data_ce.null.0]: [mmcblk0p14]
+[dev.mnt.blk.data_mirror.data_de.null]: [mmcblk0p14]
+[dev.mnt.blk.data_mirror.misc_ce.null]: [mmcblk0p14]
+[dev.mnt.blk.data_mirror.misc_de.null]: [mmcblk0p14]
+[dev.mnt.blk.data_mirror.ref_profiles]: [mmcblk0p14]
+[dev.mnt.blk.metadata]: [mmcblk0p11]
+[dev.mnt.blk.odm]: [mmcblk0p13]
+[dev.mnt.blk.odm_dlkm]: [mmcblk0p13]
+[dev.mnt.blk.product]: [mmcblk0p13]
+[dev.mnt.blk.root]: [mmcblk0p13]
+[dev.mnt.blk.system_dlkm]: [mmcblk0p13]
+[dev.mnt.blk.system_ext]: [mmcblk0p13]
+[dev.mnt.blk.vendor]: [mmcblk0p13]
+[dev.mnt.blk.vendor_dlkm]: [mmcblk0p13]
+[dev.mnt.dev.cache]: [mmcblk0p10]
+[dev.mnt.dev.data]: [mmcblk0p14]
+[dev.mnt.dev.data.user.0]: [mmcblk0p14]
+[dev.mnt.dev.data_mirror.cur_profiles]: [mmcblk0p14]
+[dev.mnt.dev.data_mirror.data_ce.null]: [mmcblk0p14]
+[dev.mnt.dev.data_mirror.data_ce.null.0]: [mmcblk0p14]
+[dev.mnt.dev.data_mirror.data_de.null]: [mmcblk0p14]
+[dev.mnt.dev.data_mirror.misc_ce.null]: [mmcblk0p14]
+[dev.mnt.dev.data_mirror.misc_de.null]: [mmcblk0p14]
+[dev.mnt.dev.data_mirror.ref_profiles]: [mmcblk0p14]
+[dev.mnt.dev.metadata]: [mmcblk0p11]
+[dev.mnt.dev.odm]: [dm-5]
+[dev.mnt.dev.odm_dlkm]: [dm-6]
+[dev.mnt.dev.product]: [dm-7]
+[dev.mnt.dev.root]: [dm-0]
+[dev.mnt.dev.system_dlkm]: [dm-1]
+[dev.mnt.dev.system_ext]: [dm-2]
+[dev.mnt.dev.vendor]: [dm-3]
+[dev.mnt.dev.vendor_dlkm]: [dm-4]
+[dev.mnt.rootdisk.cache]: [mmcblk0]
+[dev.mnt.rootdisk.data]: [mmcblk0]
+[dev.mnt.rootdisk.data.user.0]: [mmcblk0]
+[dev.mnt.rootdisk.data_mirror.cur_profiles]: [mmcblk0]
+[dev.mnt.rootdisk.data_mirror.data_ce.null]: [mmcblk0]
+[dev.mnt.rootdisk.data_mirror.data_ce.null.0]: [mmcblk0]
+[dev.mnt.rootdisk.data_mirror.data_de.null]: [mmcblk0]
+[dev.mnt.rootdisk.data_mirror.misc_ce.null]: [mmcblk0]
+[dev.mnt.rootdisk.data_mirror.misc_de.null]: [mmcblk0]
+[dev.mnt.rootdisk.data_mirror.ref_profiles]: [mmcblk0]
+[dev.mnt.rootdisk.metadata]: [mmcblk0]
+[dev.mnt.rootdisk.odm]: [mmcblk0]
+[dev.mnt.rootdisk.odm_dlkm]: [mmcblk0]
+[dev.mnt.rootdisk.product]: [mmcblk0]
+[dev.mnt.rootdisk.root]: [mmcblk0]
+[dev.mnt.rootdisk.system_dlkm]: [mmcblk0]
+[dev.mnt.rootdisk.system_ext]: [mmcblk0]
+[dev.mnt.rootdisk.vendor]: [mmcblk0]
+[dev.mnt.rootdisk.vendor_dlkm]: [mmcblk0]
+[dmesgd.start]: [1]
+[drm.service.enabled]: [true]
+[dumpstate.completed]: [1]
+[dumpstate.last_id]: [4]
+[external_storage.casefold.enabled]: [1]
+[external_storage.projid.enabled]: [1]
+[external_storage.sdcardfs.enabled]: [0]
+[gsid.image_installed]: [0]
+[hwservicemanager.ready]: [true]
+[init.svc.adbd]: [running]
+[init.svc.android-hardware-media-c2-hal-1-1]: [running]
+[init.svc.apexd]: [stopped]
+[init.svc.apexd-bootstrap]: [stopped]
+[init.svc.apexd-snapshotde]: [stopped]
+[init.svc.art_boot]: [stopped]
+[init.svc.artd]: [stopped]
+[init.svc.audioserver]: [running]
+[init.svc.bootanim]: [stopped]
+[init.svc.boringssl_self_test32]: [stopped]
+[init.svc.boringssl_self_test32_vendor]: [stopped]
+[init.svc.boringssl_self_test_apex32]: [stopped]
+[init.svc.bpfloader]: [stopped]
+[init.svc.cameraserver]: [running]
+[init.svc.console]: [running]
+[init.svc.credstore]: [running]
+[init.svc.daemon12138]: [running]
+[init.svc.derive_classpath]: [stopped]
+[init.svc.derive_sdk]: [stopped]
+[init.svc.drm]: [running]
+[init.svc.dump_kernel_panic]: [stopped]
+[init.svc.gatekeeperd]: [running]
+[init.svc.gpu]: [running]
+[init.svc.heapprofd]: [stopped]
+[init.svc.hidl_memory]: [running]
+[init.svc.hwcomposer-3]: [running]
+[init.svc.hwservicemanager]: [running]
+[init.svc.idmap2d]: [stopped]
+[init.svc.incidentd]: [running]
+[init.svc.installd]: [running]
+[init.svc.keystore2]: [running]
+[init.svc.life_time]: [stopped]
+[init.svc.lmkd]: [running]
+[init.svc.logcatd]: [running]
+[init.svc.logd]: [running]
+[init.svc.logd-auditctl]: [stopped]
+[init.svc.logd-reinit]: [stopped]
+[init.svc.mdnsd]: [running]
+[init.svc.media]: [running]
+[init.svc.media.swcodec]: [running]
+[init.svc.mediadrm]: [running]
+[init.svc.mediaextractor]: [running]
+[init.svc.mediametrics]: [running]
+[init.svc.netd]: [running]
+[init.svc.odsign]: [stopped]
+[init.svc.preinstall]: [stopped]
+[init.svc.prng_seeder]: [running]
+[init.svc.rockchip_rkp_factory_service]: [stopped]
+[init.svc.servicemanager]: [running]
+[init.svc.simple_bugreportd]: [stopped]
+[init.svc.statsd]: [running]
+[init.svc.storaged]: [running]
+[init.svc.surfaceflinger]: [running]
+[init.svc.system_suspend]: [running]
+[init.svc.tee-supplicant]: [running]
+[init.svc.tombstoned]: [running]
+[init.svc.traced]: [running]
+[init.svc.traced_perf]: [stopped]
+[init.svc.traced_probes]: [running]
+[init.svc.ueventd]: [running]
+[init.svc.up_eth0]: [stopped]
+[init.svc.usbd]: [stopped]
+[init.svc.vendor.audio-hal]: [running]
+[init.svc.vendor.bluetooth-1-0]: [running]
+[init.svc.vendor.box_early_sh]: [stopped]
+[init.svc.vendor.camera-provider-2-4]: [running]
+[init.svc.vendor.camera-provider-2-4-ext]: [running]
+[init.svc.vendor.cas-default]: [running]
+[init.svc.vendor.cec-default]: [running]
+[init.svc.vendor.drm-clearkey-service]: [stopped]
+[init.svc.vendor.drm-widevine-hal]: [stopped]
+[init.svc.vendor.gatekeeper_default]: [running]
+[init.svc.vendor.gralloc-2-0]: [running]
+[init.svc.vendor.hdmi-default]: [running]
+[init.svc.vendor.health-rockchip]: [running]
+[init.svc.vendor.insmod_sh]: [stopped]
+[init.svc.vendor.keymint-default]: [running]
+[init.svc.vendor.light-rockchip]: [running]
+[init.svc.vendor.outputmanager-1-0]: [running]
+[init.svc.vendor.power-aidl-rockchip]: [running]
+[init.svc.vendor.rockit-hal-1-0]: [running]
+[init.svc.vendor.scandvfs]: [stopped]
+[init.svc.vendor.thermal-rockchip]: [running]
+[init.svc.vendor.usb]: [running]
+[init.svc.vendor.usb_gadget_default]: [running]
+[init.svc.vendor.weaver_default]: [running]
+[init.svc.vendor.wifi_hal_legacy]: [running]
+[init.svc.vendor_flash_recovery]: [stopped]
+[init.svc.vndservicemanager]: [running]
+[init.svc.vold]: [running]
+[init.svc.wificond]: [running]
+[init.svc.wpa_supplicant]: [running]
+[init.svc.zygote]: [running]
+[init.svc_debug_pid.adbd]: [518]
+[init.svc_debug_pid.android-hardware-media-c2-hal-1-1]: [443]
+[init.svc_debug_pid.apexd]: []
+[init.svc_debug_pid.apexd-bootstrap]: []
+[init.svc_debug_pid.apexd-snapshotde]: []
+[init.svc_debug_pid.art_boot]: []
+[init.svc_debug_pid.artd]: []
+[init.svc_debug_pid.audioserver]: [460]
+[init.svc_debug_pid.bootanim]: []
+[init.svc_debug_pid.boringssl_self_test32]: []
+[init.svc_debug_pid.boringssl_self_test32_vendor]: []
+[init.svc_debug_pid.boringssl_self_test_apex32]: []
+[init.svc_debug_pid.bpfloader]: []
+[init.svc_debug_pid.cameraserver]: [530]
+[init.svc_debug_pid.console]: [203]
+[init.svc_debug_pid.credstore]: [461]
+[init.svc_debug_pid.daemon12138]: [1177]
+[init.svc_debug_pid.derive_classpath]: []
+[init.svc_debug_pid.derive_sdk]: []
+[init.svc_debug_pid.drm]: [520]
+[init.svc_debug_pid.dump_kernel_panic]: []
+[init.svc_debug_pid.gatekeeperd]: [567]
+[init.svc_debug_pid.gpu]: [464]
+[init.svc_debug_pid.heapprofd]: []
+[init.svc_debug_pid.hidl_memory]: [424]
+[init.svc_debug_pid.hwcomposer-3]: [223]
+[init.svc_debug_pid.hwservicemanager]: [191]
+[init.svc_debug_pid.idmap2d]: []
+[init.svc_debug_pid.incidentd]: [532]
+[init.svc_debug_pid.installd]: [535]
+[init.svc_debug_pid.keystore2]: [221]
+[init.svc_debug_pid.life_time]: []
+[init.svc_debug_pid.lmkd]: [189]
+[init.svc_debug_pid.logcatd]: [580]
+[init.svc_debug_pid.logd]: [188]
+[init.svc_debug_pid.logd-auditctl]: []
+[init.svc_debug_pid.logd-reinit]: []
+[init.svc_debug_pid.mdnsd]: [561]
+[init.svc_debug_pid.media]: [542]
+[init.svc_debug_pid.media.swcodec]: [560]
+[init.svc_debug_pid.mediaextractor]: [540]
+[init.svc_debug_pid.mediametrics]: [541]
+[init.svc_debug_pid.netd]: [416]
+[init.svc_debug_pid.odsign]: []
+[init.svc_debug_pid.preinstall]: []
+[init.svc_debug_pid.prng_seeder]: [171]
+[init.svc_debug_pid.rockchip_rkp_factory_service]: []
+[init.svc_debug_pid.servicemanager]: [190]
+[init.svc_debug_pid.simple_bugreportd]: []
+[init.svc_debug_pid.statsd]: [415]
+[init.svc_debug_pid.storaged]: [553]
+[init.svc_debug_pid.surfaceflinger]: [225]
+[init.svc_debug_pid.system_suspend]: [220]
+[init.svc_debug_pid.tee-supplicant]: [204]
+[init.svc_debug_pid.tombstoned]: [263]
+[init.svc_debug_pid.traced]: [522]
+[init.svc_debug_pid.traced_perf]: []
+[init.svc_debug_pid.traced_probes]: [521]
+[init.svc_debug_pid.ueventd]: [120]
+[init.svc_debug_pid.up_eth0]: []
+[init.svc_debug_pid.usbd]: []
+[init.svc_debug_pid.vendor.audio-hal]: [425]
+[init.svc_debug_pid.vendor.bluetooth-1-0]: [426]
+[init.svc_debug_pid.vendor.box_early_sh]: []
+[init.svc_debug_pid.vendor.camera-provider-2-4]: [433]
+[init.svc_debug_pid.vendor.camera-provider-2-4-ext]: [427]
+[init.svc_debug_pid.vendor.cas-default]: [451]
+[init.svc_debug_pid.vendor.cec-default]: [445]
+[init.svc_debug_pid.vendor.drm-clearkey-service]: []
+[init.svc_debug_pid.vendor.drm-widevine-hal]: []
+[init.svc_debug_pid.vendor.gatekeeper_default]: [434]
+[init.svc_debug_pid.vendor.gralloc-2-0]: [365]
+[init.svc_debug_pid.vendor.hdmi-default]: [446]
+[init.svc_debug_pid.vendor.health-rockchip]: [440]
+[init.svc_debug_pid.vendor.insmod_sh]: []
+[init.svc_debug_pid.vendor.keymint-default]: [205]
+[init.svc_debug_pid.vendor.light-rockchip]: [452]
+[init.svc_debug_pid.vendor.outputmanager-1-0]: [454]
+[init.svc_debug_pid.vendor.power-aidl-rockchip]: [453]
+[init.svc_debug_pid.vendor.rockit-hal-1-0]: [457]
+[init.svc_debug_pid.vendor.scandvfs]: []
+[init.svc_debug_pid.vendor.thermal-rockchip]: [444]
+[init.svc_debug_pid.vendor.usb]: [447]
+[init.svc_debug_pid.vendor.usb_gadget_default]: [448]
+[init.svc_debug_pid.vendor.weaver_default]: [449]
+[init.svc_debug_pid.vendor.wifi_hal_legacy]: [450]
+[init.svc_debug_pid.vendor_flash_recovery]: []
+[init.svc_debug_pid.vndservicemanager]: [192]
+[init.svc_debug_pid.vold]: [207]
+[init.svc_debug_pid.wificond]: [555]
+[init.svc_debug_pid.wpa_supplicant]: [849]
+[init.svc_debug_pid.zygote]: [417]
+[keyguard.no_require_sim]: [true]
+[keystore.boot_level]: [1000000000]
+[khungtask.enable]: [false]
+[llk.enable]: [false]
+[lmkd.reinit]: []
+[log.tag.APM_AudioPolicyManager]: [D]
+[log.tag.stats_log]: [I]
+[logd.logpersistd]: [logcatd]
+[logd.logpersistd.enable]: [true]
+[logd.logpersistd.rotate_kbytes]: [2048]
+[logd.logpersistd.size]: [5]
+[logd.ready]: [true]
+[net.bt.name]: [Android]
+[net.tcp_def_init_rwnd]: [60]
+[odsign.key.done]: [1]
+[odsign.verification.done]: [1]
+[odsign.verification.success]: [1]
+[persist.adb.tls_server.enable]: [0]
+[persist.adb.wifi.guid]: [adb-REDACTED-edj25K]
+[persist.bleRemote.open]: [1]
+[persist.bluetooth.btsnoopdefaultmode]: [disabled]
+[persist.bluetooth.profile.state]: [1]
+[persist.dbg.keep_debugfs_mounted]: [1]
+[persist.debug.dalvik.vm.core_platform_api_policy]: [just-warn]
+[persist.device_config.activity_manager_native_boot.modern_queue_enabled]: [true]
+[persist.device_config.attempted_boot_count]: [0]
+[persist.device_config.configuration.flag]: [true]
+[persist.device_config.configuration.flag_five]: [false]
+[persist.device_config.configuration.flag_four]: [false]
+[persist.device_config.configuration.flag_six]: [false]
+[persist.device_config.configuration.flag_three]: [false]
+[persist.device_config.configuration.flag_two]: [false]
+[persist.device_config.configuration.rescue_party_throttle_duration_min]: [10]
+[persist.device_config.connectivity.data_stall_consecutive_dns_timeout_threshold]: [5]
+[persist.device_config.connectivity.dhcp_init_reboot_enabled]: [false]
+[persist.device_config.connectivity.dhcp_init_reboot_version]: [0]
+[persist.device_config.connectivity.dhcp_ip_conflict_detect_version]: [0]
+[persist.device_config.connectivity.dhcp_rapid_commit_enabled]: [false]
+[persist.device_config.connectivity.dhcp_rapid_commit_version]: [1]
+[persist.device_config.connectivity.dhcp_restart_configuration_delay]: [1000]
+[persist.device_config.connectivity.dhcp_server_decline_version]: [0]
+[persist.device_config.connectivity.ipclient_accept_ipv6_link_local_dns_version]: [0]
+[persist.device_config.connectivity.ipclient_multicast_ns_version]: [0]
+[persist.device_config.edgetpu_native.allowlist_app1]: []
+[persist.device_config.edgetpu_native.allowlist_app2]: []
+[persist.device_config.edgetpu_native.allowlist_app3]: []
+[persist.device_config.edgetpu_native.allowlist_num_apps]: [0]
+[persist.device_config.edgetpu_native.allowlist_version]: [0]
+[persist.device_config.lmkd_native.thrashing_limit_critical]: [300]
+[persist.device_config.media_native.render_metrics_are_skipped_frames_dropped]: [true]
+[persist.device_config.media_native.render_metrics_enable]: [true]
+[persist.device_config.media_native.render_metrics_enabled]: [true]
+[persist.device_config.media_native.render_metrics_frame_detection_tolerance_us]: [2000]
+[persist.device_config.media_native.render_metrics_freeze_distance_ms_histogram_buckets]: [0,20,100,400,1000,2000,3000,4000,8000,15000,30000,60000]
+[persist.device_config.media_native.render_metrics_freeze_duration_ms_histogram_buckets]: [0,20,40,60,80,100,120,150,175,225,300,400,500]
+[persist.device_config.media_native.render_metrics_freeze_duration_ms_histogram_to_score]: [1,1,50,50,100,100,100,100,100,100,250,250,500]
+[persist.device_config.media_native.render_metrics_freeze_event_details_max]: [20]
+[persist.device_config.media_native.render_metrics_freeze_event_distance_ms_max]: [60000]
+[persist.device_config.media_native.render_metrics_freeze_event_max]: [0]
+[persist.device_config.media_native.render_metrics_judder_error_tolerance_us]: [2000]
+[persist.device_config.media_native.render_metrics_judder_event_details_max]: [20]
+[persist.device_config.media_native.render_metrics_judder_event_distance_ms_max]: [5000]
+[persist.device_config.media_native.render_metrics_judder_event_max]: [0]
+[persist.device_config.media_native.render_metrics_judder_score_histogram_buckets]: [0,4,5,9,11,20,30,40,50,60,70,80]
+[persist.device_config.media_native.render_metrics_judder_score_histogram_to_score]: [1,1,1,1,1,1,1,1,1,1,1,1]
+[persist.device_config.media_native.render_metrics_live_content_frame_drop_tolerance_us]: [200000]
+[persist.device_config.media_native.render_metrics_max_expected_content_frame_duration_us]: [400000]
+[persist.device_config.media_native.render_metrics_trace_maximum_freeze_duration_ms]: [1500]
+[persist.device_config.media_native.render_metrics_trace_minimum_freeze_duration_ms]: [400]
+[persist.device_config.media_native.render_metrics_trace_trigger_enabled]: [false]
+[persist.device_config.media_native.render_metrics_trace_trigger_throttle_ms]: [300000]
+[persist.device_config.netd_native.dns_event_subsample_map]: [default:1 0:100 7:10]
+[persist.device_config.netd_native.doh]: [1]
+[persist.device_config.netd_native.dot_query_timeout_ms]: [-1]
+[persist.device_config.netd_native.dot_validation_latency_factor]: [-1]
+[persist.device_config.netd_native.dot_validation_latency_offset_ms]: [-1]
+[persist.device_config.netd_native.parallel_lookup]: [0]
+[persist.device_config.netd_native.sort_nameservers]: [0]
+[persist.device_config.nnapi_native.current_feature_level]: [7]
+[persist.device_config.nnapi_native.telemetry_enable]: [false]
+[persist.device_config.remote_key_provisioning_native.enable_rkpd]: [false]
+[persist.device_config.runtime_native.metrics.reporting-mods]: [2]
+[persist.device_config.runtime_native.metrics.reporting-mods-server]: [2]
+[persist.device_config.runtime_native.metrics.reporting-num-mods]: [100]
+[persist.device_config.runtime_native.metrics.reporting-num-mods-server]: [100]
+[persist.device_config.runtime_native.metrics.reporting-spec]: [1,5,30,60,600]
+[persist.device_config.runtime_native.metrics.reporting-spec-server]: [1,10,60,3600,*]
+[persist.device_config.runtime_native.metrics.write-to-statsd]: [true]
+[persist.device_config.runtime_native.use_app_image_startup_cache]: [true]
+[persist.device_config.runtime_native_boot.disable_lock_profiling]: [false]
+[persist.device_config.runtime_native_boot.enable_uffd_gc_2]: [false]
+[persist.device_config.runtime_native_boot.force_disable_uffd_gc]: [false]
+[persist.device_config.runtime_native_boot.iorap_blacklisted_packages]: []
+[persist.device_config.runtime_native_boot.iorap_perfetto_enable]: [false]
+[persist.device_config.runtime_native_boot.iorap_readahead_enable]: [false]
+[persist.device_config.runtime_native_boot.iorapd_options]: []
+[persist.device_config.runtime_native_boot.use_generational_gc]: [true]
+[persist.device_config.storage_native_boot.charging_required]: [false]
+[persist.device_config.storage_native_boot.dirty_reclaim_rate]: [0.5]
+[persist.device_config.storage_native_boot.fuse_enabled]: [1]
+[persist.device_config.storage_native_boot.lifetime_threshold]: [70]
+[persist.device_config.storage_native_boot.low_battery_level]: [20.0]
+[persist.device_config.storage_native_boot.min_gc_sleeptime]: [5000]
+[persist.device_config.storage_native_boot.min_segments_threshold]: [512]
+[persist.device_config.storage_native_boot.segment_reclaim_weight]: [2.0]
+[persist.device_config.storage_native_boot.smart_idle_maint_enabled]: [true]
+[persist.device_config.storage_native_boot.smart_idle_maint_period]: [60]
+[persist.device_config.storage_native_boot.take_over_get_content]: [false]
+[persist.device_config.storage_native_boot.target_dirty_ratio]: [80]
+[persist.device_config.storage_native_boot.transcode_compat_stale]: []
+[persist.device_config.surface_flinger_native_boot.SkiaTracingFeature__use_skia_tracing]: [false]
+[persist.graphics.egl]: []
+[persist.internet_adb_enable]: [1]
+[persist.laohua.count]: [1]
+[persist.laohua.flag]: [false]
+[persist.led.status]: [4]
+[persist.led.switch]: [1]
+[persist.life.time.val]: [0x01 0x05]
+[persist.netd.stable_secret]: [9cbd:9407:f705:773e:3a5e:3eed:e177:211d]
+[persist.service.bdroid.bdaddr]: [22:22:01:f2:00:00]
+[persist.sys.app.rotation]: [force_land]
+[persist.sys.app.wzf]: [4]
+[persist.sys.audio.enforce_safevolume]: [false]
+[persist.sys.boot.reason]: []
+[persist.sys.boot.reason.history]: [reboot,1230768007
+reboot,1230768006
+reboot,normal_reboot,1230768007]
+[persist.sys.bootvideo.enable]: [true]
+[persist.sys.dalvik.vm.lib.2]: [libart.so]
+[persist.sys.device_provisioned]: [1]
+[persist.sys.displayinset.top]: [0]
+[persist.sys.ext_ram]: [256]
+[persist.sys.fuse]: [true]
+[persist.sys.fuse.passthrough.enable]: [true]
+[persist.sys.hdmi.addr.playback]: [4]
+[persist.sys.hdmi.keep_awake]: [false]
+[persist.sys.lmk.reportkills]: [true]
+[persist.sys.locale]: [en-US]
+[persist.sys.media.avsync]: [true]
+[persist.sys.modelkey]: [VJOGXESNZ23O]
+[persist.sys.power_key]: [1]
+[persist.sys.secretkey]: [f63d6aa9b3394fcd5c752ab4bff15a78b7b122e72e0ae48108dd12c8166d0d9e]
+[persist.sys.sf.color_saturation]: [1.0]
+[persist.sys.shutdown.off_hdmi]: [true]
+[persist.sys.strictmode.visual]: [false]
+[persist.sys.theme]: [1]
+[persist.sys.timezone]: [America/New_York]
+[persist.sys.timezone_confidence]: [100]
+[persist.sys.usb.config]: [adb]
+[persist.sys.zram_enabled]: [1]
+[persist.traced.enable]: [1]
+[persist.vendor.bootperf.delay]: [10]
+[persist.vendor.camera.debug.logfile]: [0]
+[persist.vendor.framebuffer.aux]: [1920x1080@60]
+[persist.vendor.framebuffer.main]: [1920x1080@60]
+[persist.xhsx.security]: [true]
+[persist.xhsx.service_count]: [2]
+[pm.dexopt.ab-ota]: [speed-profile]
+[pm.dexopt.bg-dexopt]: [speed-profile]
+[pm.dexopt.boot-after-mainline-update]: [verify]
+[pm.dexopt.boot-after-ota]: [verify]
+[pm.dexopt.cmdline]: [verify]
+[pm.dexopt.downgrade_after_inactive_days]: [30]
+[pm.dexopt.first-boot]: [verify]
+[pm.dexopt.inactive]: [verify]
+[pm.dexopt.install]: [speed-profile]
+[pm.dexopt.install-bulk]: [speed-profile]
+[pm.dexopt.install-bulk-downgraded]: [verify]
+[pm.dexopt.install-bulk-secondary]: [verify]
+[pm.dexopt.install-bulk-secondary-downgraded]: [extract]
+[pm.dexopt.install-fast]: [skip]
+[pm.dexopt.post-boot]: [extract]
+[pm.dexopt.shared]: [quicken]
+[product.ftest.te]: [0]
+[ril.function.dataonly]: [1]
+[ro.actionable_compatible_property.enabled]: [true]
+[ro.allow.mock.location]: [0]
+[ro.apex.updatable]: [true]
+[ro.audio.monitorOrientation]: [true]
+[ro.baseband]: [unknown]
+[ro.bionic.2nd_arch]: []
+[ro.bionic.2nd_cpu_variant]: [cortex-a53]
+[ro.bionic.arch]: [arm]
+[ro.bionic.cpu_variant]: [cortex-a53]
+[ro.bleRemote.auto_remove_bound_device]: [1]
+[ro.bleRemote.dev.name]: [Bluetooth remote]
+[ro.bleRemote.pair.mode]: [0]
+[ro.bleRemote.remove_bound_device.reboot_count]: [2]
+[ro.board.first_api_level]: [34]
+[ro.board.platform]: [rk3528]
+[ro.boot.boot_devices]: [ffbf0000.mmc]
+[ro.boot.bootreason]: [reboot]
+[ro.boot.console]: [ttyFIQ0]
+[ro.boot.dtb_idx]: [0]
+[ro.boot.dtbo_idx]: [0]
+[ro.boot.dynamic_partitions]: [true]
+[ro.boot.flash.locked]: [0]
+[ro.boot.fwver]: [ddr-v1.11-56f70fd2ad,bl31-v1.20,bl32-v1.06,uboot-05/28/2026]
+[ro.boot.hardware]: [rk30board]
+[ro.boot.mode]: [normal]
+[ro.boot.noril]: [true]
+[ro.boot.selinux]: [permissive]
+[ro.boot.serialno]: [REDACTED]
+[ro.boot.storagemedia]: [emmc]
+[ro.boot.verifiedbootstate]: [orange]
+[ro.boot.wificountrycode]: [00]
+[ro.bootimage.build.date]: [Thu May 28 15:59:58 CST 2026]
+[ro.bootimage.build.date.utc]: [1779955198]
+[ro.bootimage.build.fingerprint]: [google/redfin/redfin:12/SP1A.210812.015/7679548:user/release-keys__2021-10-05]
+[ro.bootimage.build.id]: [UTT2.241219.001]
+[ro.bootimage.build.tags]: [release-keys]
+[ro.bootimage.build.type]: [userdebug]
+[ro.bootimage.build.version.incremental]: [eng.wncc.20260528.160107]
+[ro.bootimage.build.version.release]: [14]
+[ro.bootimage.build.version.release_or_codename]: [14]
+[ro.bootimage.build.version.sdk]: [34]
+[ro.bootloader]: [unknown]
+[ro.bootmode]: [normal]
+[ro.boottime.adbd]: [9298393547]
+[ro.boottime.android-hardware-media-c2-hal-1-1]: [8097698302]
+[ro.boottime.apexd]: [4951057694]
+[ro.boottime.apexd-bootstrap]: [1780451418]
+[ro.boottime.apexd-snapshotde]: [6960266146]
+[ro.boottime.art_boot]: [6352359251]
+[ro.boottime.artd]: [2473308187456]
+[ro.boottime.audioserver]: [8314706198]
+[ro.boottime.bootanim]: [3536941177]
+[ro.boottime.boringssl_self_test32]: [3034525460]
+[ro.boottime.boringssl_self_test32_vendor]: [2404640897]
+[ro.boottime.boringssl_self_test_apex32]: [8630873772]
+[ro.boottime.bpfloader]: [7074084115]
+[ro.boottime.cameraserver]: [9435353811]
+[ro.boottime.console]: [3138124303]
+[ro.boottime.credstore]: [8347812118]
+[ro.boottime.daemon12138]: [27729950024]
+[ro.boottime.derive_classpath]: [6263859409]
+[ro.boottime.derive_sdk]: [6031385594]
+[ro.boottime.drm]: [9321483341]
+[ro.boottime.dump_kernel_panic]: [7039976904]
+[ro.boottime.gatekeeperd]: [9750231051]
+[ro.boottime.gpu]: [8386845289]
+[ro.boottime.hidl_memory]: [8012229168]
+[ro.boottime.hwcomposer-3]: [3516352425]
+[ro.boottime.hwservicemanager]: [3015733083]
+[ro.boottime.idmap2d]: [9444790104]
+[ro.boottime.incidentd]: [9461419480]
+[ro.boottime.init]: [529586459]
+[ro.boottime.init.cold_boot_wait]: [376]
+[ro.boottime.init.first_stage]: [259137692]
+[ro.boottime.init.fsck.cache]: [141]
+[ro.boottime.init.fsck.data]: [1034]
+[ro.boottime.init.mount.cache]: [3]
+[ro.boottime.init.mount.data]: [4]
+[ro.boottime.init.mount_all.early]: [155]
+[ro.boottime.init.mount_all.late]: [1143]
+[ro.boottime.init.selinux]: [693708945]
+[ro.boottime.installd]: [9481494899]
+[ro.boottime.keystore2]: [3467392378]
+[ro.boottime.life_time]: [9419484809]
+[ro.boottime.lmkd]: [2997999164]
+[ro.boottime.logcatd]: [10078646876]
+[ro.boottime.logd]: [2988561413]
+[ro.boottime.logd-auditctl]: [27407380950]
+[ro.boottime.logd-reinit]: [4940210609]
+[ro.boottime.mdnsd]: [9692924962]
+[ro.boottime.media]: [9537550321]
+[ro.boottime.media.swcodec]: [9678683461]
+[ro.boottime.mediaextractor]: [9506363860]
+[ro.boottime.mediametrics]: [9517147361]
+[ro.boottime.netd]: [7741818849]
+[ro.boottime.odsign]: [6407406382]
+[ro.boottime.preinstall]: [28662994993]
+[ro.boottime.prng_seeder]: [2394144979]
+[ro.boottime.rockchip_rkp_factory_service]: [28769544920]
+[ro.boottime.servicemanager]: [3006621415]
+[ro.boottime.simple_bugreportd]: [24162995249]
+[ro.boottime.statsd]: [7732389557]
+[ro.boottime.storaged]: [9604717953]
+[ro.boottime.surfaceflinger]: [3528196718]
+[ro.boottime.system_suspend]: [3460556294]
+[ro.boottime.tee-supplicant]: [3149928055]
+[ro.boottime.tombstoned]: [4850514934]
+[ro.boottime.traced]: [9375218847]
+[ro.boottime.traced_probes]: [9360401012]
+[ro.boottime.ueventd]: [1764486458]
+[ro.boottime.up_eth0]: [9409849600]
+[ro.boottime.usbd]: [9772554637]
+[ro.boottime.vendor.audio-hal]: [8020923169]
+[ro.boottime.vendor.bluetooth-1-0]: [8031742545]
+[ro.boottime.vendor.box_early_sh]: [2369903394]
+[ro.boottime.vendor.camera-provider-2-4]: [8054268547]
+[ro.boottime.vendor.camera-provider-2-4-ext]: [8042933505]
+[ro.boottime.vendor.cas-default]: [8211713730]
+[ro.boottime.vendor.cec-default]: [8118309804]
+[ro.boottime.vendor.drm-clearkey-service]: [74380361670]
+[ro.boottime.vendor.drm-widevine-hal]: [74677080616]
+[ro.boottime.vendor.gatekeeper_default]: [8065221215]
+[ro.boottime.vendor.gralloc-2-0]: [5553262213]
+[ro.boottime.vendor.hdmi-default]: [8129371847]
+[ro.boottime.vendor.health-rockchip]: [8085530550]
+[ro.boottime.vendor.insmod_sh]: [2333433098]
+[ro.boottime.vendor.keymint-default]: [3157805389]
+[ro.boottime.vendor.light-rockchip]: [8223709398]
+[ro.boottime.vendor.outputmanager-1-0]: [8254433567]
+[ro.boottime.vendor.power-aidl-rockchip]: [8232560899]
+[ro.boottime.vendor.rockit-hal-1-0]: [8303276947]
+[ro.boottime.vendor.scandvfs]: [27207366430]
+[ro.boottime.vendor.thermal-rockchip]: [8108970053]
+[ro.boottime.vendor.usb]: [8138385222]
+[ro.boottime.vendor.usb_gadget_default]: [8153634432]
+[ro.boottime.vendor.weaver_default]: [8174954101]
+[ro.boottime.vendor.wifi_hal_legacy]: [8191387478]
+[ro.boottime.vendor_flash_recovery]: [9669585793]
+[ro.boottime.vndservicemanager]: [3023665542]
+[ro.boottime.vold]: [3206778852]
+[ro.boottime.wificond]: [9648631291]
+[ro.boottime.wpa_supplicant]: [22961165420]
+[ro.boottime.zygote]: [7750745308]
+[ro.bt.bdaddr_path]: [/data/misc/bluetooth/bdaddr]
+[ro.build.characteristics]: [tv]
+[ro.build.date]: [Thu May 28 15:59:58 CST 2026]
+[ro.build.date.utc]: [1779955198]
+[ro.build.description]: [rk3518_box_32-userdebug 14 UTT2.241219.001 eng.wncc.20260528.160107 release-keys]
+[ro.build.display.id]: [DR822.R1.1.1.C1.02.V1.1.1.260528.GTV]
+[ro.build.fingerprint]: [google/Google_TV/Google_TV:16/UTT2.241219.001/eng.wncc.20260528.160107:userdebug/release-keys]
+[ro.build.flavor]: [rk3518_box_32-userdebug]
+[ro.build.host]: [wncc]
+[ro.build.id]: [UTT2.241219.001]
+[ro.build.product]: [rk3518_box_32]
+[ro.build.tags]: [release-keys]
+[ro.build.type]: [userdebug]
+[ro.build.user]: [wncc]
+[ro.build.version.all_codenames]: [REL]
+[ro.build.version.base_os]: []
+[ro.build.version.codename]: [REL]
+[ro.build.version.incremental]: [eng.wncc.20260528.160107]
+[ro.build.version.known_codenames]: [Base,Base11,Cupcake,Donut,Eclair,Eclair01,EclairMr1,Froyo,Gingerbread,GingerbreadMr1,Honeycomb,HoneycombMr1,HoneycombMr2,IceCreamSandwich,IceCreamSandwichMr1,JellyBean,JellyBeanMr1,JellyBeanMr2,Kitkat,KitkatWatch,Lollipop,LollipopMr1,M,N,NMr1,O,OMr1,P,Q,R,S,Sv2,Tiramisu,UpsideDownCake]
+[ro.build.version.min_supported_target_sdk]: [28]
+[ro.build.version.preview_sdk]: [0]
+[ro.build.version.preview_sdk_fingerprint]: [REL]
+[ro.build.version.release]: [16]
+[ro.build.version.release_or_codename]: [16]
+[ro.build.version.release_or_preview_display]: [14]
+[ro.build.version.sdk]: [34]
+[ro.build.version.security_patch]: [2025-01-01]
+[ro.carrier]: [unknown]
+[ro.cold_boot_done]: [true]
+[ro.com.android.dataroaming]: [true]
+[ro.com.google.clientidbase]: [android-rockchip-tv]
+[ro.config.enable.remotecontrol]: [false]
+[ro.config.low_ram]: [true]
+[ro.config.per_app_memcg]: [false]
+[ro.crypto.state]: [encrypted]
+[ro.crypto.type]: [file]
+[ro.crypto.uses_fs_ioc_add_encryption_key]: [true]
+[ro.dalvik.vm.enable_uffd_gc]: [true]
+[ro.dalvik.vm.native.bridge]: [0]
+[ro.debuggable]: [1]
+[ro.enable_boot_charger_mode]: [0]
+[ro.factory.hasUMS]: [false]
+[ro.factory.storage_suppntfs]: [true]
+[ro.factory.without_battery]: [false]
+[ro.flash_img.enable]: [true]
+[ro.force.debuggable]: [0]
+[ro.fota.app]: [5]
+[ro.fota.battery]: [0]
+[ro.fota.device]: [XR822_A50_T1MAX_SU]
+[ro.fota.oem]: [XHSX_RK_14.0]
+[ro.fota.platform]: [RK_14.0]
+[ro.fota.type]: [box]
+[ro.fota.version]: [DR822.R1.1.1.C1.02.V1.1.1.260528.GTV]
+[ro.fuse.bpf.is_running]: [true]
+[ro.gsid.image_running]: [0]
+[ro.hardware]: [rk30board]
+[ro.hardware.egl]: [mali]
+[ro.hdmi.device_type]: [4]
+[ro.hwui.drop_shadow_cache_size]: [4.0]
+[ro.hwui.gradient_cache_size]: [0.8]
+[ro.hwui.layer_cache_size]: [32.0]
+[ro.hwui.path_cache_size]: [24.0]
+[ro.hwui.text_large_cache_height]: [1024]
+[ro.hwui.text_large_cache_width]: [2048]
+[ro.hwui.text_small_cache_height]: [512]
+[ro.hwui.text_small_cache_width]: [1024]
+[ro.hwui.texture_cache_flushrate]: [0.4]
+[ro.hwui.texture_cache_size]: [72.0]
+[ro.hwui.use_vulkan]: []
+[ro.incremental.enable]: [yes]
+[ro.kernel.android.checkjni]: [0]
+[ro.kernel.version]: [6.1]
+[ro.kernel.watermark_scale_factor]: [10]
+[ro.llk.enable]: [false]
+[ro.lmk.critical]: [0]
+[ro.lmk.critical_upgrade]: [true]
+[ro.lmk.downgrade_pressure]: [60]
+[ro.lmk.kill_heaviest_task]: [false]
+[ro.lmk.low]: [1001]
+[ro.lmk.medium]: [800]
+[ro.lmk.psi_partial_stall_ms]: [200]
+[ro.lmk.thrashing_limit]: [70]
+[ro.lmk.thrashing_limit_decay]: [50]
+[ro.lmk.upgrade_pressure]: [40]
+[ro.lmk.use_minfree_levels]: [false]
+[ro.lmk.use_psi]: [true]
+[ro.logd.kernel]: [1]
+[ro.logd.size.stats]: [64K]
+[ro.mem_optimise.enable]: [true]
+[ro.minui.default_rotation]: [ROTATION_NONE]
+[ro.minui.overscan_percent]: [2]
+[ro.minui.pixel_format]: [RGBX_8888]
+[ro.odm.build.date]: [Thu May 28 15:59:58 CST 2026]
+[ro.odm.build.date.utc]: [1779955198]
+[ro.odm.build.fingerprint]: [google/redfin/redfin:12/SP1A.210812.015/7679548:user/release-keys__2021-10-05]
+[ro.odm.build.id]: [UTT2.241219.001]
+[ro.odm.build.tags]: [release-keys]
+[ro.odm.build.type]: [userdebug]
+[ro.odm.build.version.incremental]: [eng.wncc.20260528.160107]
+[ro.odm.build.version.release]: [14]
+[ro.odm.build.version.release_or_codename]: [14]
+[ro.odm.build.version.sdk]: [34]
+[ro.odm.product.cpu.abilist]: [armeabi-v7a,armeabi]
+[ro.odm.product.cpu.abilist32]: [armeabi-v7a,armeabi]
+[ro.odm.product.cpu.abilist64]: []
+[ro.odm_dlkm.build.date]: [Thu May 28 15:59:58 CST 2026]
+[ro.odm_dlkm.build.date.utc]: [1779955198]
+[ro.odm_dlkm.build.fingerprint]: [google/redfin/redfin:12/SP1A.210812.015/7679548:user/release-keys__2021-10-05]
+[ro.odm_dlkm.build.id]: [UTT2.241219.001]
+[ro.odm_dlkm.build.tags]: [release-keys]
+[ro.odm_dlkm.build.type]: [userdebug]
+[ro.odm_dlkm.build.version.incremental]: [eng.wncc.20260528.160107]
+[ro.odm_dlkm.build.version.release]: [14]
+[ro.odm_dlkm.build.version.release_or_codename]: [14]
+[ro.odm_dlkm.build.version.sdk]: [34]
+[ro.oem_unlock_supported]: [1]
+[ro.opengles.version]: [131072]
+[ro.organization_owned]: [false]
+[ro.persistent_properties.ready]: [true]
+[ro.postinstall.fstab.prefix]: [/system]
+[ro.product.board]: [RK3528]
+[ro.product.bootimage.brand]: [google]
+[ro.product.bootimage.device]: [Google_TV]
+[ro.product.bootimage.manufacturer]: [Google]
+[ro.product.bootimage.model]: [Google_TV]
+[ro.product.bootimage.name]: [Google_TV]
+[ro.product.brand]: [google]
+[ro.product.build.date]: [Thu May 28 15:59:58 CST 2026]
+[ro.product.build.date.utc]: [1779955198]
+[ro.product.build.fingerprint]: [google/redfin/redfin:12/SP1A.210812.015/7679548:user/release-keys__2021-10-05]
+[ro.product.build.id]: [UTT2.241219.001]
+[ro.product.build.tags]: [release-keys]
+[ro.product.build.type]: [userdebug]
+[ro.product.build.version.incremental]: [eng.wncc.20260528.160107]
+[ro.product.build.version.release]: [14]
+[ro.product.build.version.release_or_codename]: [14]
+[ro.product.build.version.sdk]: [34]
+[ro.product.cpu.abi]: [armeabi-v7a]
+[ro.product.cpu.abi2]: [armeabi]
+[ro.product.cpu.abilist]: [armeabi-v7a,armeabi]
+[ro.product.cpu.abilist32]: [armeabi-v7a,armeabi]
+[ro.product.cpu.abilist64]: []
+[ro.product.cpu.pagesize.max]: [4096]
+[ro.product.debugfs_restrictions.enabled]: [true]
+[ro.product.device]: [Google_TV]
+[ro.product.first_api_level]: [34]
+[ro.product.manufacturer]: [Google]
+[ro.product.model]: [Google_TV]
+[ro.product.name]: [Google_TV]
+[ro.product.odm.brand]: [google]
+[ro.product.odm.device]: [Google_TV]
+[ro.product.odm.manufacturer]: [Google]
+[ro.product.odm.model]: [Google_TV]
+[ro.product.odm.name]: [Google_TV]
+[ro.product.odm_dlkm.brand]: [google]
+[ro.product.odm_dlkm.device]: [Google_TV]
+[ro.product.odm_dlkm.manufacturer]: [Google]
+[ro.product.odm_dlkm.model]: [Google_TV]
+[ro.product.odm_dlkm.name]: [Google_TV]
+[ro.product.payload.name]: [newboard]
+[ro.product.platform]: [homlet]
+[ro.product.product.brand]: [google]
+[ro.product.product.device]: [Google_TV]
+[ro.product.product.manufacturer]: [Google]
+[ro.product.product.model]: [Google_TV]
+[ro.product.product.name]: [Google_TV]
+[ro.product.system.brand]: [RockChip]
+[ro.product.system.device]: [rk3518_box_32]
+[ro.product.system.manufacturer]: [RockChip]
+[ro.product.system.model]: [rk3518_box_32]
+[ro.product.system.name]: [rk3518_box_32]
+[ro.product.system_dlkm.brand]: [google]
+[ro.product.system_dlkm.device]: [Google_TV]
+[ro.product.system_dlkm.manufacturer]: [Google]
+[ro.product.system_dlkm.model]: [Google_TV]
+[ro.product.system_dlkm.name]: [Google_TV]
+[ro.product.system_ext.brand]: [google]
+[ro.product.system_ext.device]: [Google_TV]
+[ro.product.system_ext.manufacturer]: [Google]
+[ro.product.system_ext.model]: [Google_TV]
+[ro.product.system_ext.name]: [Google_TV]
+[ro.product.usbfactory]: [rockchip_usb]
+[ro.product.vendor.brand]: [google]
+[ro.product.vendor.device]: [Google_TV]
+[ro.product.vendor.manufacturer]: [Google]
+[ro.product.vendor.model]: [Google_TV]
+[ro.product.vendor.name]: [Google_TV]
+[ro.product.vendor_dlkm.brand]: [google]
+[ro.product.vendor_dlkm.device]: [Google_TV]
+[ro.product.vendor_dlkm.manufacturer]: [Google]
+[ro.product.vendor_dlkm.model]: [Google_TV]
+[ro.product.vendor_dlkm.name]: [Google_TV]
+[ro.product.vndk.version]: [34]
+[ro.prop.cmcc_split_cnt]: [4_6]
+[ro.property_service.version]: [2]
+[ro.radio.noril]: [true]
+[ro.recovery.usb.adb.pid]: [D001]
+[ro.recovery.usb.fastboot.pid]: [4EE0]
+[ro.recovery.usb.vid]: [18D1]
+[ro.revision]: [0]
+[ro.rk.bt_enable]: [true]
+[ro.rk.ethernet_settings]: [true]
+[ro.rk.flash_enable]: [true]
+[ro.rk.hdmi_enable]: [true]
+[ro.rk.screenoff_time]: [2147483647]
+[ro.rk.screenshot_enable]: [true]
+[ro.rksdk.version]: [ANDROID14_MS_RKR1]
+[ro.runtime.firstboot]: [1795928681718]
+[ro.safemode.disabled]: [true]
+[ro.secure]: [1]
+[ro.serialno]: [REDACTED]
+[ro.sf.lcd_density]: [320]
+[ro.soc.manufacturer]: [Rockchip]
+[ro.soc.model]: [RK3528]
+[ro.statsd.enable]: [true]
+[ro.surface_flinger.game_default_frame_rate_override]: [60]
+[ro.surface_flinger.has_HDR_display]: [false]
+[ro.sys.extraFreeKbytes]: [65536]
+[ro.sys.host_unhide_charge_notify]: [true]
+[ro.sys.minfreeAbsKbytes]: [65536]
+[ro.system.build.date]: [Thu May 28 15:59:58 CST 2026]
+[ro.system.build.date.utc]: [1779955198]
+[ro.system.build.fingerprint]: [google/redfin/redfin:12/SP1A.210812.015/7679548:user/release-keys__2021-10-05]
+[ro.system.build.id]: [UTT2.241219.001]
+[ro.system.build.tags]: [release-keys]
+[ro.system.build.type]: [userdebug]
+[ro.system.build.version.incremental]: [eng.wncc.20260528.160107]
+[ro.system.build.version.release]: [14]
+[ro.system.build.version.release_or_codename]: [14]
+[ro.system.build.version.sdk]: [34]
+[ro.system.product.cpu.abilist]: [armeabi-v7a,armeabi]
+[ro.system.product.cpu.abilist32]: [armeabi-v7a,armeabi]
+[ro.system.product.cpu.abilist64]: []
+[ro.system_dlkm.build.date]: [Thu May 28 15:59:58 CST 2026]
+[ro.system_dlkm.build.date.utc]: [1779955198]
+[ro.system_dlkm.build.fingerprint]: [google/redfin/redfin:12/SP1A.210812.015/7679548:user/release-keys__2021-10-05]
+[ro.system_dlkm.build.id]: [UTT2.241219.001]
+[ro.system_dlkm.build.tags]: [release-keys]
+[ro.system_dlkm.build.type]: [userdebug]
+[ro.system_dlkm.build.version.incremental]: [eng.wncc.20260528.160107]
+[ro.system_dlkm.build.version.release]: [14]
+[ro.system_dlkm.build.version.release_or_codename]: [14]
+[ro.system_dlkm.build.version.sdk]: [34]
+[ro.system_ext.build.date]: [Thu May 28 15:59:58 CST 2026]
+[ro.system_ext.build.date.utc]: [1779955198]
+[ro.system_ext.build.fingerprint]: [google/redfin/redfin:12/SP1A.210812.015/7679548:user/release-keys__2021-10-05]
+[ro.system_ext.build.id]: [UTT2.241219.001]
+[ro.system_ext.build.tags]: [release-keys]
+[ro.system_ext.build.type]: [userdebug]
+[ro.system_ext.build.version.incremental]: [eng.wncc.20260528.160107]
+[ro.system_ext.build.version.release]: [14]
+[ro.system_ext.build.version.release_or_codename]: [14]
+[ro.system_ext.build.version.sdk]: [34]
+[ro.target.product]: [box]
+[ro.tee.storage]: [rkss]
+[ro.tether.denied]: [false]
+[ro.treble.enabled]: [true]
+[ro.vendor.api_level]: [34]
+[ro.vendor.build.date]: [Thu May 28 15:59:58 CST 2026]
+[ro.vendor.build.date.utc]: [1779955198]
+[ro.vendor.build.fingerprint]: [google/redfin/redfin:12/SP1A.210812.015/7679548:user/release-keys__2021-10-05]
+[ro.vendor.build.id]: [UTT2.241219.001]
+[ro.vendor.build.security_patch]: [2025-01-01]
+[ro.vendor.build.tags]: [release-keys]
+[ro.vendor.build.type]: [userdebug]
+[ro.vendor.build.version.incremental]: [eng.wncc.20260528.160107]
+[ro.vendor.build.version.release]: [14]
+[ro.vendor.build.version.release_or_codename]: [14]
+[ro.vendor.build.version.sdk]: [34]
+[ro.vendor.hdmi_settings]: [true]
+[ro.vendor.mpp_buf_type]: [1]
+[ro.vendor.nrdp.modelgroup]: [NEXUSPLAYERFUGU]
+[ro.vendor.product.cpu.abilist]: [armeabi-v7a,armeabi]
+[ro.vendor.product.cpu.abilist32]: [armeabi-v7a,armeabi]
+[ro.vendor.product.cpu.abilist64]: []
+[ro.vendor.rk_sdk]: [1]
+[ro.vendor.sdkversion]: [rk3528_ANDROID14.0_MS_V1.0]
+[ro.vendor.storagemedia]: [emmc]
+[ro.vendor.udisk.visible]: [true]
+[ro.vendor_dlkm.build.date]: [Thu May 28 15:59:58 CST 2026]
+[ro.vendor_dlkm.build.date.utc]: [1779955198]
+[ro.vendor_dlkm.build.fingerprint]: [google/redfin/redfin:12/SP1A.210812.015/7679548:user/release-keys__2021-10-05]
+[ro.vendor_dlkm.build.id]: [UTT2.241219.001]
+[ro.vendor_dlkm.build.tags]: [release-keys]
+[ro.vendor_dlkm.build.type]: [userdebug]
+[ro.vendor_dlkm.build.version.incremental]: [eng.wncc.20260528.160107]
+[ro.vendor_dlkm.build.version.release]: [14]
+[ro.vendor_dlkm.build.version.release_or_codename]: [14]
+[ro.vendor_dlkm.build.version.sdk]: [34]
+[ro.vndk.version]: [34]
+[ro.wifi.channels]: []
+[ro.wncc.status]: [1]
+[ro.xrota.chiptype]: [rk3518]
+[ro.xrota.device]: [Googletv]
+[ro.xrota.oem]: [XR]
+[ro.xrota.version]: [DR822.R1.1.1.C1.02.V1.1.1.260528.GTV]
+[ro.zram.mark_idle_delay_mins]: [60]
+[ro.zygote]: [zygote32]
+[rt_player_cache_size]: [10485760]
+[rt_retriever_max_size]: [4096]
+[rt_vtunnel_enable]: [1]
+[security.perf_harden]: [1]
+[selinux.restorecon_recursive]: [/data/misc_ce/0]
+[service.adb.tcp.port]: [2025]
+[service.bootanim.exit]: [1]
+[service.bootanim.progress]: [0]
+[service.sf.present_timestamp]: [1]
+[servicemanager.ready]: [true]
+[sf.power.control]: [2073600]
+[sys.ID.mID]: [6]
+[sys.boot.reason]: [reboot]
+[sys.boot.reason.last]: [reboot]
+[sys.boot_completed]: [1]
+[sys.bootstat.first_boot_completed]: [1]
+[sys.bootvideo.closed]: [1]
+[sys.bugreport_reason]: [system_app_anr]
+[sys.camera.callprocess]: [com.android.tv.settings]
+[sys.fuse.transcode_enabled]: [true]
+[sys.ime_shown]: [0]
+[sys.init.perf_lsm_hooks]: [1]
+[sys.lmk.minfree_levels]: [8192:0,10240:100,12288:200,14336:250,16384:900,20480:950]
+[sys.lmk.reportkills]: [1]
+[sys.lmk_top_app]: [com.android.tv.settings]
+[sys.pms.ready]: [1]
+[sys.rescue_boot_count]: [1]
+[sys.resolution.changed]: [false]
+[sys.retaildemo.enabled]: [0]
+[sys.status.hidebar_enable]: [false]
+[sys.sysctl.extra_free_kbytes]: [24300]
+[sys.system_server.start_count]: [1]
+[sys.system_server.start_elapsed]: [12985]
+[sys.system_server.start_uptime]: [12985]
+[sys.top_package]: [com.android.tv.settings]
+[sys.trace.traced_started]: [1]
+[sys.usb.config]: [adb]
+[sys.usb.configfs]: [2]
+[sys.usb.controller]: [fe500000.dwc3]
+[sys.usb.ffs.ready]: [1]
+[sys.usb.mtp.batchcancel]: [true]
+[sys.usb.mtp.device_type]: [3]
+[sys.use_memfd]: [false]
+[sys.user.0.ce_available]: [true]
+[sys.video.afbc]: [1]
+[sys.video.refFrameMode]: [1]
+[sys.wifi.leddisplay]: [true]
+[sys.wifitracing.started]: [1]
+[sys.wncc.hdmi_ctl]: [false]
+[testing.mediascanner.skiplist]: [/mnt/shell/emulated/Android/]
+[tombstoned.max_tombstone_count]: [50]
+[vendor.all.modules.ready]: [1]
+[vendor.boot_completed]: [1]
+[vendor.cam.hal3.ver]: [v3.2.0]
+[vendor.cam.librkisp.aec.ver]: [v0.0.e]
+[vendor.cam.librkisp.af.ver]: [v0.2.17]
+[vendor.cam.librkisp.awb.ver]: [v0.0.f]
+[vendor.cam.librkisp.ver]: [v2.3.0]
+[vendor.ext_ram]: [256]
+[vendor.ggralloc.commit]: [commit-id:b21ffda]
+[vendor.ghwc.version]: [HWC2-1.5.178]
+[vendor.gmali.version]: [r7p0-00rel1-8]
+[vendor.gralloc.disable_afbc]: [1]
+[vendor.gralloc.no_afbc_for_fb_target_layer]: [1]
+[vendor.hwc.compose_policy]: [1]
+[vendor.hwc.device.display-0]: [HDMI-A-1:89:connected]
+[vendor.hwc.device.display-1]: [TV-1:115:disconnected]
+[vendor.hwc.device.primary]: [HDMI-A,TV]
+[vendor.hwc.hdr_state]: [NORMAL]
+[vendor.hwc.resolution_mode]: [720x576p50]
+[vendor.hwc.video_buf_cache_max_size]: [29491199]
+[vendor.security.tee_supplicant]: [1]
+[vendor.shutdown_anim.orien]: [0]
+[vendor.sys.hdmicec.version]: [1.0]
+[vendor.usb.rndis.config]: [rndis.gs4]
+[vendor.wifi.direct.interface]: [p2p-dev-wlan0]
+[vold.has_adoptable]: [0]
+[vold.has_compress]: [0]
+[vold.has_quota]: [1]
+[vold.has_reserved]: [1]
+[wifi.active.interface]: [wlan0]
+[wifi.direct.interface]: [p2p-dev-wlan0]
+[wifi.interface]: [wlan0]
+[wifi.supplicant_scan_interval]: [15]
+[wlan.driver.status]: [ok]
+=== ACCESSIBILITY === 
+
+=== PROXY === 
+null
+null
+=== UNKNOWN SOURCES / VERIFIER === 
+1
+0
+0
+=== DEVICE ADMIN === 
+Current Device Policy Manager state:
+  Immutable state:
+    mHasFeature=true
+    mIsWatch=false
+    mIsAutomotive=false
+    mHasTelephonyFeature=false
+    mSafetyChecker=null
+  
+  
+  
+  Enabled Device Admins (User 0, provisioningState: 0):
+  
+    mPasswordOwner=-1
+    mPasswordTokenHandle=0
+    mAppsSuspended=false
+    mUserSetupComplete=true
+    mAffiliationIds={}
+    mNewUserDisclaimer=null
+  
+  
+  Constants:
+    DAS_DIED_SERVICE_RECONNECT_BACKOFF_SEC: 3600
+    DAS_DIED_SERVICE_RECONNECT_BACKOFF_INCREASE: 2.0
+    DAS_DIED_SERVICE_RECONNECT_MAX_BACKOFF_SEC: 86400
+    DAS_DIED_SERVICE_STABLE_CONNECTION_THRESHOLD_SEC: 120
+  
+  Stats:
+    LockGuard.guard(): count=2519, total=29.5ms, avg=0.012ms, max calls/s=193 max dur/s=3.6ms max time=3.6ms
+  
+  Encryption Status: per-user
+  Logout user: -10000
+  
+  no pending user created callback tokens
+  
+  Keep profiles running: false
+  
+  Device policy cache:
+    Screen capture disallowed users: []
+    Password quality: {0=0}
+    Permission policy: {0=0}
+    Admin can grant sensors permission: false
+    Shortcuts overrides: {}
+  
+  Device state cache:
+    Device provisioned: true
+    Device Owner Type: -1
+    Has PO:
+  
+  PersonalAppsSuspensionHelper
+    critical packages: empty
+    launcher packages: 2 apps
+      0: com.google.android.apps.tv.launcherx
+      1: com.android.tv.settings
+    accessibility services: empty
+    input method packages: 1 app
+      0: com.android.inputmethod.latin
+    SMS package: null
+    Settings package: com.android.tv.settings
+    Packages subject to suspension: 18 apps
+      0: com.android.chensen.fota
+      1: com.xhsx.launcherstart
+      2: com.android.camera2
+      3: com.liajt.otaapk
+      4: com.liajt.setkey
+      5: com.droidlogic.FileBrower
+      6: com.amazon.amazonvideo.livingroom
+      7: com.charon.rocketfly
+      8: com.rockchips.mediacenter
+      9: com.rockchip.wfd
+      10: com.android.chrome
+      11: com.netflix.mediaclient
+      12: com.andoridxh.store
+      13: com.android.calculator2
+      14: com.google.android.youtube.tv
+      15: com.rockchip.mediacenter
+      16: com.ionitech.airscreen
+      17: com.liajt.appstore
+  Subscription changed listener : null
+  DPM global setting ALLOW_WORK_PROFILE_TELEPHONY_FOR_NON_DPM_ROLE_HOLDERS : null
+  OverlayPackagesProvider
+    required_apps_managed_device: 9 apps
+      0: com.android.settings
+      1: com.android.systemui
+      2: com.android.contacts
+      3: com.android.dialer
+      4: com.android.stk
+      5: com.android.providers.downloads
+      6: com.android.providers.downloads.ui
+      7: com.android.documentsui
+      8: com.android.cellbroadcastreceiver
+    required_apps_managed_user: 8 apps
+      0: com.android.settings
+      1: com.android.systemui
+      2: com.android.contacts
+      3: com.android.dialer
+      4: com.android.stk
+      5: com.android.providers.downloads
+      6: com.android.providers.downloads.ui
+      7: com.android.documentsui
+    required_apps_managed_profile: 6 apps
+      0: com.android.contacts
+      1: com.android.settings
+      2: com.android.systemui
+      3: com.android.providers.downloads
+      4: com.android.providers.downloads.ui
+      5: com.android.documentsui
+    disallowed_apps_managed_device: empty
+    disallowed_apps_managed_user: empty
+    disallowed_apps_managed_device: empty
+    vendor_required_apps_managed_device: empty
+    vendor_required_apps_managed_user: empty
+    vendor_required_apps_managed_profile: empty
+    vendor_disallowed_apps_managed_user: empty
+    vendor_disallowed_apps_managed_device: empty
+    vendor_disallowed_apps_managed_profile: empty
+  
+  Other overlayable app resources
+    cross_profile_apps: empty
+    vendor_cross_profile_apps: empty
+    config_packagesExemptFromSuspension: empty
+    policy_exempt_apps: empty
+    vendor_policy_exempt_apps: empty
+  
+=== THIRD PARTY APPS === 
+package:/data/app/~~02YY_U0vEWrR0R0PMieqDg==/com.ionitech.airscreen-LXKfXr0oKHpvukH8UkTH5Q==/base.apk=com.ionitech.airscreen  installer=null
+package:/data/app/~~zEj1O6PqWkCt1kJGCYh7lQ==/com.amazon.amazonvideo.livingroom-DQuU8XkRGLKCWwi4DQJg4A==/base.apk=com.amazon.amazonvideo.livingroom  installer=null
+package:/data/app/~~7Nba83ZCsTkxGFEuDiJibw==/com.netflix.mediaclient-ZtoZh-SeddbP6ntCRkypcg==/base.apk=com.netflix.mediaclient  installer=null
+package:/data/app/~~AsYKKrfhJIpfqbyqGQZLvg==/com.android.chrome-Uu6cajosrGZNBy5TsPgVtA==/base.apk=com.android.chrome  installer=null
+package:/data/app/~~dKp0dF3QPqJG-g1zYx8f2w==/com.google.android.youtube.tv-qxYegPGQq0GYitYrbm2NJQ==/base.apk=com.google.android.youtube.tv  installer=null
+=== ALL PACKAGES === 
+package:/apex/com.android.rkpd/priv-app/rkpdapp@UTT2.241219.001/rkpdapp.apk=com.android.rkpdapp  installer=null uid:10054
+package:/product/app/webview/webview.apk=com.android.webview  installer=null uid:10044
+package:/apex/com.android.virt/app/android.system.virtualmachine.res@UTT2.241219.001/android.system.virtualmachine.res.apk=com.android.virtualmachine.res  installer=null uid:10065
+package:/apex/com.android.extservices/priv-app/AdExtServicesApk@UTT2.241219.001/AdExtServicesApk.apk=com.android.ext.adservices.api  installer=null uid:10062
+package:/apex/com.android.permission/priv-app/SafetyCenterResources@UTT2.241219.001/SafetyCenterResources.apk=com.android.safetycenter.resources  installer=null uid:10049
+package:/apex/com.android.uwb/priv-app/ServiceUwbResources@UTT2.241219.001/ServiceUwbResources.apk=com.android.uwb.resources  installer=null uid:10064
+package:/system/app/bt/bt.apk=com.swe.myapplication  installer=null uid:1000
+package:/system/priv-app/DownloadProvider/DownloadProvider.apk=com.android.providers.downloads  installer=null uid:10005
+package:/system/priv-app/PackageInstaller/PackageInstaller.apk=com.android.packageinstaller  installer=null uid:10019
+package:/data/app/~~dKp0dF3QPqJG-g1zYx8f2w==/com.google.android.youtube.tv-qxYegPGQq0GYitYrbm2NJQ==/base.apk=com.google.android.youtube.tv  installer=null uid:10071
+package:/system/priv-app/FusedLocation/FusedLocation.apk=com.android.location.fused  installer=null uid:1000
+package:/data/app/~~7Nba83ZCsTkxGFEuDiJibw==/com.netflix.mediaclient-ZtoZh-SeddbP6ntCRkypcg==/base.apk=com.netflix.mediaclient  installer=null uid:10074
+package:/system/app/SkyFileBrowser/SkyFileBrowser.apk=com.droidlogic.FileBrower  installer=null uid:1000
+package:/system/app/ft/ft.apk=com.xhsx.agingcheckservice  installer=null uid:10033
+package:/system/app/BoxLatinIME/BoxLatinIME.apk=com.android.inputmethod.latin  installer=null uid:10041
+package:/system/app/RKUpdateService/RKUpdateService.apk=android.rockchip.update.service  installer=null uid:1000
+package:/system/priv-app/SoundPicker/SoundPicker.apk=com.android.soundpicker  installer=null uid:10005
+package:/system/app/GoogleContactsSyncAdapter/GoogleContactsSyncAdapter.apk=com.google.android.syncadapters.contacts  installer=null uid:10030
+package:/apex/com.android.wifi/app/OsuLogin@UTT2.241219.001/OsuLogin.apk=com.android.hotspot2.osulogin  installer=null uid:10052
+package:/system/framework/framework-res.apk=android  installer=null uid:1000
+package:/apex/com.android.tethering/app/HalfSheetUX@UTT2.241219.001/HalfSheetUX.apk=com.android.nearby.halfsheet  installer=null uid:10047
+package:/system/priv-app/LeanbackLauncher/LeanbackLauncher.apk=com.google.android.leanbacklauncher  installer=null uid:10015
+package:/system/priv-app/ConfigUpdater/ConfigUpdater.apk=com.google.android.configupdater  installer=null uid:10008
+package:/system/priv-app/ChihiUpdate/ChihiUpdate.apk=com.android.chensen.fota  installer=null uid:1000
+package:/system/app/WifiDisplay/WifiDisplay.apk=com.rockchip.wfd  installer=null uid:1000
+package:/apex/com.android.btservices/app/Bluetooth@UTT2.241219.001/Bluetooth.apk=com.android.bluetooth  installer=null uid:1002
+package:/apex/com.android.extservices/priv-app/ExtServices@UTT2.241219.001/ExtServices.apk=android.ext.services  installer=null uid:10061
+package:/system/app/Camera2/Camera2.apk=com.android.camera2  installer=null uid:10031
+package:/system/priv-app/Netflix_shortcut/Netflix_shortcut.apk=com.example.urlindexshop  installer=null uid:1000
+package:/system_ext/priv-app/TvSystemUI/TvSystemUI.apk=com.android.systemui  installer=null uid:10045
+package:/apex/com.android.mediaprovider/priv-app/MediaProvider@UTT2.241219.001/MediaProvider.apk=com.android.providers.media.module  installer=null uid:10063
+package:/system/priv-app/LocalTransport/LocalTransport.apk=com.android.localtransport  installer=null uid:1000
+package:/system/priv-app/MediaCenter/MediaCenter.apk=com.rockchips.mediacenter  installer=null uid:1000
+package:/apex/com.android.devicelock/priv-app/DeviceLockController@UTT2.241219.001/DeviceLockController.apk=com.android.devicelockcontroller  installer=null uid:10048
+package:/system/priv-app/StatementService/StatementService.apk=com.android.statementservice  installer=null uid:10020
+package:/system/app/LandscapeWallpaper/LandscapeWallpaper.apk=com.google.android.landscape  installer=null uid:10029
+package:/system/priv-app/TvProvider/TvProvider.apk=com.android.providers.tv  installer=null uid:10013
+package:/system/app/CaptivePortalLogin/CaptivePortalLogin.apk=com.android.captiveportallogin  installer=null uid:10028
+package:/system/priv-app/AtvRemoteService/AtvRemoteService.apk=com.google.android.tv.remote.service  installer=null uid:10004
+package:/system/app/switch/switch.apk=com.xhsx.launcherstart  installer=null uid:1000
+package:/apex/com.android.healthfitness/app/HealthConnectBackupRestore@UTT2.241219.001/HealthConnectBackupRestore.apk=com.android.health.connect.backuprestore  installer=null uid:10056
+package:/system/priv-app/SettingsProvider/SettingsProvider.apk=com.android.providers.settings  installer=null uid:1000
+package:/data/app/~~02YY_U0vEWrR0R0PMieqDg==/com.ionitech.airscreen-LXKfXr0oKHpvukH8UkTH5Q==/base.apk=com.ionitech.airscreen  installer=null uid:10075
+package:/system/priv-app/ExternalStorageProvider/ExternalStorageProvider.apk=com.android.externalstorage  installer=null uid:10023
+package:/system/app/GoogleExtShared/GoogleExtShared.apk=com.google.android.ext.shared  installer=null uid:10027
+package:/system/priv-app/MediaProviderLegacy/MediaProviderLegacy.apk=com.android.providers.media  installer=null uid:10005
+package:/apex/com.android.wifi/priv-app/ServiceWifiResources@UTT2.241219.001/ServiceWifiResources.apk=com.android.wifi.resources  installer=null uid:10051
+package:/system/priv-app/Backdrop/Backdrop.apk=com.google.android.backdrop  installer=null uid:10009
+package:/apex/com.android.ondevicepersonalization/app/FederatedCompute@UTT2.241219.001/FederatedCompute.apk=com.android.federatedcompute.services  installer=null uid:10066
+package:/apex/com.android.healthfitness/priv-app/HealthConnectController@UTT2.241219.001/HealthConnectController.apk=com.android.healthconnect.controller  installer=null uid:10055
+package:/system/priv-app/AndroidTvCustomizer/AndroidTvCustomizer.apk=com.sv.tvcustomizer  installer=null uid:10016
+package:/data/app/~~smGxi5_iltL15TD-hXEr6A==/com.android.vending-JFnk950GOCKdOA_6I6-YEg==/base.apk=com.android.vending  installer=com.android.vending uid:10011
+package:/system/app/SecureElement/SecureElement.apk=com.android.se  installer=null uid:1068
+package:/apex/com.android.apex.cts.shim/priv-app/CtsShimPriv@MASTER/CtsShimPriv.apk=com.android.cts.priv.ctsshim  installer=null uid:10059
+package:/data/app/~~zEj1O6PqWkCt1kJGCYh7lQ==/com.amazon.amazonvideo.livingroom-DQuU8XkRGLKCWwi4DQJg4A==/base.apk=com.amazon.amazonvideo.livingroom  installer=null uid:10072
+package:/system/priv-app/GoogleBackupTransport/GoogleBackupTransport.apk=com.google.android.backuptransport  installer=null uid:10010
+package:/system/app/ota/ota.apk=com.liajt.otaapk  installer=null uid:1000
+package:/system/priv-app/GoogleOneTimeInitializer/GoogleOneTimeInitializer.apk=com.google.android.onetimeinitializer  installer=null uid:10003
+package:/apex/com.android.adservices/priv-app/AdServicesApk@UTT2.241219.001/AdServicesApk.apk=com.android.adservices.api  installer=null uid:10057
+package:/system/app/ExtShared/ExtShared.apk=android.ext.shared  installer=null uid:10037
+package:/apex/com.android.apex.cts.shim/app/CtsShim@MASTER/CtsShim.apk=com.android.cts.ctsshim  installer=null uid:10060
+package:/system/app/AtvWidget/AtvWidget.apk=com.google.android.atv.widget  installer=null uid:10034
+package:/system_ext/priv-app/TvSettingsTwoPanel/TvSettingsTwoPanel.apk=com.android.tv.settings  installer=null uid:1000
+package:/system/app/ExactCalculator/ExactCalculator.apk=com.android.calculator2  installer=null uid:10032
+package:/system/priv-app/SetupWizard/SetupWraith.apk=com.google.android.tungsten.setupwraith  installer=null uid:10007
+package:/system/app/ftest/ftest.apk=com.ftest  installer=null uid:1000
+package:/system/app/KeyChain/KeyChain.apk=com.android.keychain  installer=null uid:1000
+package:/apex/com.android.adservices/app/SdkSandbox@UTT2.241219.001/SdkSandbox.apk=com.android.sdksandbox  installer=null uid:10058
+package:/system/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk=com.google.android.gsf  installer=null uid:10010
+package:/system/priv-app/VpnDialogs/VpnDialogs.apk=com.android.vpndialogs  installer=null uid:10022
+package:/system/priv-app/DynamicSystemInstallationService/DynamicSystemInstallationService.apk=com.android.dynsystem  installer=null uid:1000
+package:/system/priv-app/PrebuiltGmsCorePano/PrebuiltGmsCorePano.apk=com.google.android.gms  installer=null uid:10010
+package:/apex/com.android.tethering/priv-app/TetheringNext@UTT2.241219.001/TetheringNext.apk=com.android.networkstack.tethering  installer=null uid:1073
+package:/apex/com.android.wifi/app/WifiDialog@UTT2.241219.001/WifiDialog.apk=com.android.wifi.dialog  installer=null uid:10053
+package:/apex/com.android.tethering/priv-app/ServiceConnectivityResources@UTT2.241219.001/ServiceConnectivityResources.apk=com.android.connectivity.resources  installer=null uid:10046
+package:/system/priv-app/ProxyHandler/ProxyHandler.apk=com.android.proxyhandler  installer=null uid:10002
+package:/system/priv-app/MtpService/MtpService.apk=com.android.mtp  installer=null uid:10005
+package:/system/priv-app/UserDictionaryProvider/UserDictionaryProvider.apk=com.android.providers.userdictionary  installer=null uid:10018
+package:/system/app/setkey/setkey.apk=com.liajt.setkey  installer=null uid:10035
+package:/system/priv-app/SharedStorageBackup/SharedStorageBackup.apk=com.android.sharedstoragebackup  installer=null uid:10025
+package:/system/priv-app/Shell/Shell.apk=com.android.shell  installer=null uid:2000
+package:/product/overlay/ATVOverlay.apk=com.opengapps.atvoverlay  installer=null uid:10001
+package:/system/priv-app/GoogleExtServices/GoogleExtServices.apk=com.google.android.ext.services  installer=null uid:10021
+package:/system/app/CertInstaller/CertInstaller.apk=com.android.certinstaller  installer=null uid:10040
+package:/system/app/AppStor-LG/AppStor-LG.apk=com.liajt.appstore  installer=null uid:10036
+package:/system/priv-app/TVRecommendations/TVRecommendations.apk=com.google.android.tvrecommendations  installer=null uid:10024
+package:/system/priv-app/StressTest/StressTest.apk=com.cghs.stresstest  installer=null uid:1000
+package:/system/priv-app/GooglePartnerSetup/GooglePartnerSetup.apk=com.google.android.partnersetup  installer=null uid:10017
+package:/system/priv-app/TVLauncher/TVLauncher.apk=com.google.android.tvlauncher  installer=null uid:10012
+package:/apex/com.android.ondevicepersonalization/app/OnDevicePersonalization@UTT2.241219.001/OnDevicePersonalization.apk=com.android.ondevicepersonalization.services  installer=null uid:10067
+package:/system/app/AppStore/AppStore.apk=com.andoridxh.store  installer=null uid:1000
+package:/product/priv-app/SettingsIntelligence/SettingsIntelligence.apk=com.android.settings.intelligence  installer=null uid:10042
+package:/system/app/NFXAccessibility/NFXAccessibility.apk=com.android.nfx  installer=null uid:10038
+package:/data/app/~~AsYKKrfhJIpfqbyqGQZLvg==/com.android.chrome-Uu6cajosrGZNBy5TsPgVtA==/base.apk=com.android.chrome  installer=null uid:10070
+package:/product/overlay/TvLowRamOverlay.apk=com.android.tv.overlay.lowram  installer=null uid:10000
+package:/apex/com.android.permission/priv-app/PermissionController@UTT2.241219.001/PermissionController.apk=com.android.permissioncontroller  installer=null uid:10050
+package:/system/priv-app/IntentResolver/IntentResolver.apk=com.android.intentresolver  installer=null uid:10006
+package:/system/priv-app/Katniss/Katniss.apk=com.google.android.katniss  installer=null uid:10014
+package:/system/app/GoogleCalendarSyncAdapter/GoogleCalendarSyncAdapter.apk=com.google.android.syncadapters.calendar  installer=null uid:10039
+package:/system/priv-app/NetworkStack/NetworkStack.apk=com.android.networkstack  installer=null uid:1073
+package:/system/priv-app/TVLauncherXPrebuilt/TVLauncherXPrebuilt.apk=com.google.android.apps.tv.launcherx  installer=null uid:10026
+package:/system/priv-app/DLNA/DLNA.apk=com.rockchip.mediacenter  installer=null uid:1000
+package:/system/priv-app/InputDevices/InputDevices.apk=com.android.inputdevices  installer=null uid:1000
+package:/product/app/ModuleMetadata/ModuleMetadata.apk=com.android.modulemetadata  installer=null uid:10043
+package:/system/priv-app/SetupCustomization/SetupCustomization.apk=com.yui.setupcustomization  installer=null uid:1000
+package:/system/app/SkyRocketFly/SkyRocketFly.apk=com.charon.rocketfly  installer=null uid:1000
+=== DISABLED === 
+package:com.google.android.tvlauncher
+=== PROCESSES === 
+USER           PID  PPID NAME                       
+root             1     0 init
+root             2     0 [kthreadd]
+root             3     2 [rcu_gp]
+root             4     2 [rcu_par_gp]
+root             5     2 [slub_flushwq]
+root             6     2 [netns]
+root            10     2 [mm_percpu_wq]
+root            11     2 [rcu_tasks_kthread]
+root            12     2 [rcu_tasks_trace_kthread]
+root            13     2 [ksoftirqd/0]
+root            14     2 [rcu_preempt]
+root            15     2 [migration/0]
+root            17     2 [cpuhp/0]
+root            18     2 [cpuhp/1]
+root            19     2 [migration/1]
+root            20     2 [ksoftirqd/1]
+root            21     2 [kworker/1:0-events_power_efficient]
+root            23     2 [cpuhp/2]
+root            24     2 [migration/2]
+root            25     2 [ksoftirqd/2]
+root            28     2 [cpuhp/3]
+root            29     2 [migration/3]
+root            30     2 [ksoftirqd/3]
+root            31     2 [kworker/3:0-events]
+root            33     2 [kdevtmpfs]
+root            34     2 [inet_frag_wq]
+root            35     2 [kauditd]
+root            36     2 [khungtaskd]
+root            37     2 [oom_reaper]
+root            38     2 [kworker/u8:1-ext4-rsv-conversion]
+root            39     2 [writeback]
+root            40     2 [kcompactd0]
+root            41     2 [cryptd]
+root            42     2 [kblockd]
+root            43     2 [blkcg_punt_bio]
+root            44     2 [kconsole]
+root            45     2 [devfreq_wq]
+root            48     2 [cfinteractive]
+root            50     2 [cfg80211]
+root            52     2 [irq/37-rockchip_thermal]
+root            53     2 [kswapd0]
+root            55     2 [kworker/u9:0-fscrypt_read_queue]
+root            56     2 [irq/38-ffe00000.hdmiphy]
+root            57     2 [irq/39-rockchip_usb2phy_ls]
+root            59     2 [mpp_worker_0]
+root            60     2 [mpp_worker_1]
+root            61     2 [mpp_worker_2]
+root            62     2 [mpp_worker_3]
+root            63     2 [mpp_worker_4]
+root            64     2 [hwrng]
+root            65     2 [post_buf_empty_]
+root            66     2 [irq/59-hdmi-hpd]
+root            67     2 [hpd_queue]
+root            68     2 [irq/60-ff8d0000.hdmi]
+root            69     2 [cec-dw_hdmi]
+root            70     2 [irq/60-dw-hdmi-cec]
+root            71     2 [irq/61-cec-wakeup]
+root            72     2 [card0-crtc0]
+root            73     2 [card0-crtc1]
+root            74     2 [dmabuf-deferred-free-worker]
+root            75     2 [stmmac_wq]
+root            76     2 [display-error-event-thread]
+root            77     2 [goodix_wq]
+root            78     2 [dm_bufio_cache]
+root            82     2 [sdhci]
+root            83     2 [irq/70-mmc0]
+root            84     2 [cryptodev_queue]
+root            85     2 [mld]
+root            86     2 [ipv6_addrconf]
+root            87     2 [krfcommd]
+root            89     2 [irq/56-rga2]
+root            90     2 [iommu_wq]
+root            91     2 [kworker/2:2-events]
+root            94     2 [mmc_complete]
+root            99     2 [jbd2/mmcblk0p11-8]
+root           100     2 [ext4-rsv-conver]
+root           101     2 [kdmflush/253:0]
+root           102     2 [kdmflush/253:1]
+root           103     2 [kdmflush/253:2]
+root           104     2 [kdmflush/253:3]
+root           105     2 [kdmflush/253:4]
+root           106     2 [kdmflush/253:5]
+root           107     2 [kdmflush/253:6]
+root           108     2 [kdmflush/253:7]
+root           109     2 [ext4-rsv-conver]
+root           110     2 [ext4-rsv-conver]
+root           111     2 [ext4-rsv-conver]
+root           112     2 [ext4-rsv-conver]
+root           113     2 [ext4-rsv-conver]
+root           114     2 [ext4-rsv-conver]
+root           115     2 [ext4-rsv-conver]
+root           117     2 [ext4-rsv-conver]
+root           119     1 init
+root           120     1 ueventd
+root           128     2 [kdmflush/253:9]
+root           129     2 [kdmflush/253:10]
+root           130     2 [kdmflush/253:11]
+root           131     2 [kdmflush/253:12]
+root           134     2 [kdmflush/253:15]
+root           136     2 [kdmflush/253:17]
+root           139     2 [kdmflush/253:20]
+root           140     2 [kdmflush/253:21]
+root           144     2 [kdmflush/253:25]
+root           145     2 [kdmflush/253:26]
+root           146     2 [kdmflush/253:27]
+root           147     2 [kdmflush/253:28]
+root           148     2 [kdmflush/253:29]
+root           149     2 [kdmflush/253:30]
+root           150     2 [kdmflush/253:31]
+root           151     2 [kdmflush/253:32]
+root           155     2 [kdmflush/253:36]
+root           156     2 [kdmflush/253:37]
+root           157     2 [kdmflush/253:38]
+root           163     2 [ext4-rsv-conver]
+root           164     2 [ext4-rsv-conver]
+root           165     2 [ext4-rsv-conver]
+root           166     2 [ext4-rsv-conver]
+prng_seeder    171     1 prng_seeder
+logd           188     1 logd
+lmkd           189     1 lmkd
+system         190     1 servicemanager
+system         191     1 hwservicemanager
+system         192     1 vndservicemanager
+root           193     2 [psimon]
+shell          203     1 sh
+root           204     1 tee-supplicant
+nobody         205     1 android.hardware.security.keymint-service.optee
+root           206     2 [optee_bus_scan]
+root           207     1 vold
+root           217     2 [jbd2/mmcblk0p10-8]
+root           218     2 [ext4-rsv-conver]
+system         220     1 android.system.suspend-service
+keystore       221     1 keystore2
+system         223     1 android.hardware.graphics.composer3-service.rockchip
+system         225     1 surfaceflinger
+root           255     2 [jbd2/mmcblk0p14-8]
+root           256     2 [ext4-rsv-conver]
+tombstoned     263     1 tombstoned
+root           307     2 [ext4-rsv-conver]
+root           308     2 [ext4-rsv-conver]
+root           309     2 [ext4-rsv-conver]
+root           310     2 [kverityd]
+root           311     2 [ext4-rsv-conver]
+root           312     2 [ext4-rsv-conver]
+root           313     2 [ext4-rsv-conver]
+root           314     2 [ext4-rsv-conver]
+root           315     2 [ext4-rsv-conver]
+root           316     2 [ext4-rsv-conver]
+root           317     2 [ext4-rsv-conver]
+root           318     2 [kverityd]
+root           319     2 [ext4-rsv-conver]
+root           320     2 [ext4-rsv-conver]
+root           321     2 [kverityd]
+root           322     2 [kverityd]
+root           323     2 [ext4-rsv-conver]
+root           324     2 [kverityd]
+root           325     2 [kverityd]
+root           326     2 [ext4-rsv-conver]
+root           327     2 [kverityd]
+root           328     2 [kverityd]
+root           329     2 [kverityd]
+root           330     2 [kverityd]
+root           331     2 [kverityd]
+root           332     2 [ext4-rsv-conver]
+root           333     2 [kverityd]
+root           334     2 [kverityd]
+root           335     2 [kverityd]
+root           336     2 [kverityd]
+root           337     2 [kverityd]
+root           338     2 [kverityd]
+root           339     2 [kverityd]
+root           340     2 [ext4-rsv-conver]
+root           341     2 [kverityd]
+root           342     2 [ext4-rsv-conver]
+root           343     2 [ext4-rsv-conver]
+root           344     2 [ext4-rsv-conver]
+root           345     2 [ext4-rsv-conver]
+root           346     2 [ext4-rsv-conver]
+root           347     2 [ext4-rsv-conver]
+root           348     2 [ext4-rsv-conver]
+root           351     2 [ext4-rsv-conver]
+root           358     2 [ext4-rsv-conver]
+root           359     2 [ext4-rsv-conver]
+root           361     2 [ext4-rsv-conver]
+system         365     1 android.hardware.graphics.allocator@2.0-service
+root           367     2 [ext4-rsv-conver]
+root           368     2 [ext4-rsv-conver]
+root           369     2 [ext4-rsv-conver]
+root           370     2 [ext4-rsv-conver]
+root           371     2 [ext4-rsv-conver]
+statsd         415     1 statsd
+root           416     1 netd
+root           417     1 zygote
+root           421   416 iptables-restore
+root           422   416 ip6tables-restore
+system         424     1 android.hidl.allocator@1.0-service
+audioserver    425     1 android.hardware.audio.service
+bluetooth      426     1 android.hardware.bluetooth@1.0-service
+cameraserver   427     1 android.hardware.camera.provider@2.4-external-service
+cameraserver   433     1 android.hardware.camera.provider@2.4-service
+system         434     1 android.hardware.gatekeeper-service.optee
+system         440     1 android.hardware.health-service.rockchip
+mediacodec     443     1 android.hardware.media.c2@1.1-service
+system         444     1 android.hardware.thermal-service.rockchip
+system         445     1 android.hardware.tv.hdmi.cec-service
+system         446     1 android.hardware.tv.hdmi.connection-service
+system         447     1 android.hardware.usb-service.rockchip
+system         448     1 android.hardware.usb.gadget-service.rockchip
+hsm            449     1 android.hardware.weaver-service.optee
+wifi           450     1 android.hardware.wifi-service
+media          451     1 android.hardware.cas-service.example
+system         452     1 android.hardware.lights-service.rockchip
+root           453     1 android.hardware.power-service.rockchip
+system         454     1 rockchip.hardware.outputmanager@1.0-service
+media          457     1 rockchip.hardware.rockit.hw@1.0-service
+audioserver    460     1 audioserver
+credstore      461     1 credstore
+gpu_service    464     1 gpuservice
+root           474     2 [aicwf_bustx_thread]
+root           475     2 [aicwf_busrx_thread]
+root           499     2 [kworker/2:4H-kblockd]
+shell          518     1 adbd
+drm            520     1 drmserver
+nobody         521     1 traced_probes
+nobody         522     1 traced
+root           523     2 [aicwf_pwrctl]
+root           524     2 [aicwf_bustx_thread]
+root           525     2 [aicwf_busrx_thread]
+root           527     2 [cmd_wq]
+root           529     2 [apmStaloss_wq]
+cameraserver   530     1 cameraserver
+incidentd      532     1 incidentd
+root           535     1 installd
+mediaex        540     1 media.extractor
+media          541     1 media.metrics
+media          542     1 mediaserver
+root           553     1 storaged
+wifi           555     1 wificond
+mediacodec     560     1 media.swcodec
+mdnsr          561     1 mdnsd
+system         567     1 gatekeeperd
+logd           580     1 logcat
+system         614   417 system_server
+wifi           849     1 wpa_supplicant
+network_stack  884   417 com.android.networkstack.process
+webview_zygote 914   417 webview_zygote
+bluetooth      929   417 com.android.bluetooth
+system         966   417 com.android.tv.settings
+u0_a45         985   417 com.android.systemui
+secure_element 1008  417 com.android.se
+u0_a4         1054   417 com.google.android.tv.remote.service
+root          1076     2 [kworker/3:2-events]
+u0_a61        1143   417 android.ext.services
+root          1177     1 daemon12138
+u0_a63        1236   417 com.android.providers.media.module
+u0_a10        1300   417 com.google.android.gms.persistent
+u0_a26        1321   417 com.google.android.apps.tv.launcherx
+u0_a24        1338   417 com.google.android.tvrecommendations
+u0_a33        1357   417 com.xhsx.agingcheckservice
+system        1360   417 com.cghs.stresstest
+system        1536   417 com.liajt.otaapk
+system        1774   417 com.swe.myapplication
+u0_a14        1955   417 com.google.android.katniss:interactor
+system        2036   417 com.ftest
+u0_a26        2099   417 com.google.android.apps.tv.launcherx:coreservices
+system        2977   417 android.rockchip.update.service
+root          3453     2 [kworker/1:1H-fsverity_read_queue]
+root          3471     2 [kworker/3:3H-fsverity_read_queue]
+root          3843     2 [kworker/1:1-pm]
+root          4170     2 [kworker/0:2H-kblockd]
+root          4292     2 [kworker/0:0-events]
+root          4881     2 [kworker/0:1H-kblockd]
+root          4922     2 [kworker/u8:0-ext4-rsv-conversion]
+root          5036     2 [kworker/1:2H-kblockd]
+root          5078     2 [kworker/u9:2-fscrypt_read_queue]
+root          5110     2 [kworker/2:1H]
+root          5326     2 [kworker/0:1-cgroup_destroy]
+root          5405     2 [kworker/3:0H-kblockd]
+root          5419     2 [kworker/2:0-mm_percpu_wq]
+root          5448     2 [kworker/1:0H-fsverity_read_queue]
+root          5678     2 [kworker/u8:2-events_unbound]
+root          5712     2 [kworker/0:0H-kblockd]
+root          5728     2 [kworker/2:1-events_freezable]
+root          5751     2 [kworker/0:2+events]
+root          5752     2 [kworker/u9:1-fscrypt_read_queue]
+root          5753     2 [kworker/3:1H-kblockd]
+root          5755     2 [kworker/3:2H]
+root          5779     2 [kworker/u8:3-events_unbound]
+root          5781     2 [kworker/u8:4]
+root          5782     2 [kworker/u9:3-fscrypt_read_queue]
+root          5783     2 [kworker/2:0H-kblockd]
+root          6237     2 [kworker/1:3H]
+u0_a10        6595   417 com.google.android.gms
+shell         6714   518 ps
+=== TMP === 
+total 16
+drwxrwx--x 2 shell  shell  4096 2026-05-28 04:02 .
+drwxrwxr-x 5 system system 4096 2008-12-31 19:00 ..
+-rw------- 1 root   root      2 2026-05-28 04:02 apks_installed_tcnt
+-rw------- 1 root   root      0 2026-05-28 04:02 symbol_thirdpart_apks_installed
+-rw------- 1 root   root     27 2026-05-28 04:00 webview-command-line
+=== SU === 
+/system/xbin/su
+ls: /system/bin/su: No such file or directory
+total 28
+drwxr-x---  2 root shell 4096 2008-12-31 19:00 .
+drwxr-xr-x 14 root root  4096 2008-12-31 19:00 ..
+-rwxr-xr-x  1 root shell 8588 2008-12-31 19:00 io
+-rwsr-x---  1 root shell 5788 2008-12-31 19:00 su
+=== NET TCP === 
+  sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode                                                     
+  sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode
+   0: 00000000000000000000000000000000:07E9 00000000000000000000000000000000:0000 0A 00000000:00000000 00:00000000 00000000  2000        0 23638 1 00000000 99 0 0 10 0
+   1: 00000000000000000000000000000000:1942 00000000000000000000000000000000:0000 0A 00000000:00000000 00:00000000 00000000 10004        0 46118 1 00000000 99 0 0 10 0
+   2: 00000000000000000000000000000000:1943 00000000000000000000000000000000:0000 0A 00000000:00000000 00:00000000 00000000 10004        0 46121 1 00000000 99 0 0 10 0
+   3: 80700326BA4F00768F15400F5D8E0677:9B36 60480120007826480000000000000000:01BB 08 00000000:00000082 00:00000000 00000000 10014        0 110921 1 00000000 22 3 28 10 -1
+   4: 0000000000000000FFFF00003B00A8C0:07E9 0000000000000000FFFF00000300A8C0:F408 01 00000000:00000000 00:00000000 00000000  2000        0 23639 2 00000000 20 4 1 26 26
+   5: 80700326BA4F00768F15400F5D8E0677:AA2E 60480120007826480000000000000000:01BB 06 00000000:00000000 03:0000043C 00000000     0        0 0 3 00000000
+   6: 80700326BA4F00768F15400F5D8E0677:81C6 60480120000440480000000000000000:01BB 08 00000000:00000082 00:00000000 00000000 10014        0 122746 1 00000000 22 3 28 14 -1
+   7: 80700326BA4F00768F15400F5D8E0677:E2F6 B0F807262D0C044000000000BC000000:146C 01 00000000:00000000 00:00000000 00000000 10014        0 110900 1 00000000 23 3 31 10 -1
+   8: 80700326BA4F00768F15400F5D8E0677:BD4E B0F80726170C044000000000BC000000:146C 01 00000000:00000000 00:00000000 00000000 10010        0 74291 1 00000000 23 3 31 10 -1
+   9: 80700326BA4F00768F15400F5D8E0677:CEE6 60480120000444480000000000000000:01BB 08 00000000:00000082 00:00000000 00000000 10026        0 64696 1 00000000 22 3 28 10 -1
+  10: 80700326BA4F00768F15400F5D8E0677:D402 60480120000445480000000000000000:01BB 08 00000000:00000082 00:00000000 00000000 10010        0 132824 1 00000000 22 3 28 10 -1
+  11: 80700326BA4F00768F15400F5D8E0677:AA34 60480120007826480000000000000000:01BB 06 00000000:00000000 03:0000043C 00000000     0        0 0 3 00000000
+=== DONE === 

@@ -1,0 +1,268 @@
+=== ENABLE WIRELESS DEBUGGING TOGGLE === 
+0
+=== ROOT CHECK === 
+uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:su:s0
+=== DT MODEL === 
+Rockchip RK3518 EVB1 DDR4 V10 Board
+rockchip,rk3518-evb1-ddr4-v10 rockchip,rk3528a  
+=== CMDLINE === 
+storagemedia=emmc androidboot.storagemedia=emmc androidboot.mode=normal  androidboot.dtb_idx=0 androidboot.dtbo_idx=0  androidboot.verifiedbootstate=orange androidboot.serialno=REDACTED console=ttyFIQ0 firmware_class.path=/vendor/etc/firmware init=/init rootwait ro loop.max_part=7 printk.devkmsg=on kvm-arm.mode=none androidboot.console=ttyFIQ0 androidboot.wificountrycode=00 androidboot.hardware=rk30board androidboot.boot_devices=ffbf0000.mmc androidboot.selinux=permissive earlycon=uart8250,mmio32,0xff9f0000 driver_async_probe=dwmmc_rockchip,rockchip-drm drm_kms_helper.fbdev_emulation=0 androidboot.fwver=ddr-v1.11-56f70fd2ad,bl31-v1.20,bl32-v1.06,uboot-05/28/2026
+=== PARTITIONS BY NAME === 
+total 0
+lrwxrwxrwx 1 root root 20 1969-12-31 19:00 backup -> /dev/block/mmcblk0p9
+lrwxrwxrwx 1 root root 21 1969-12-31 19:00 baseparameter -> /dev/block/mmcblk0p12
+lrwxrwxrwx 1 root root 20 1969-12-31 19:00 boot -> /dev/block/mmcblk0p7
+lrwxrwxrwx 1 root root 21 1969-12-31 19:00 cache -> /dev/block/mmcblk0p10
+lrwxrwxrwx 1 root root 20 1969-12-31 19:00 dtbo -> /dev/block/mmcblk0p5
+lrwxrwxrwx 1 root root 21 1969-12-31 19:00 metadata -> /dev/block/mmcblk0p11
+lrwxrwxrwx 1 root root 20 1969-12-31 19:00 misc -> /dev/block/mmcblk0p4
+lrwxrwxrwx 1 root root 18 1969-12-31 19:00 mmcblk0 -> /dev/block/mmcblk0
+lrwxrwxrwx 1 root root 23 1969-12-31 19:00 mmcblk0boot0 -> /dev/block/mmcblk0boot0
+lrwxrwxrwx 1 root root 23 1969-12-31 19:00 mmcblk0boot1 -> /dev/block/mmcblk0boot1
+lrwxrwxrwx 1 root root 20 1969-12-31 19:00 recovery -> /dev/block/mmcblk0p8
+lrwxrwxrwx 1 root root 20 1969-12-31 19:00 security -> /dev/block/mmcblk0p1
+lrwxrwxrwx 1 root root 21 1969-12-31 19:00 super -> /dev/block/mmcblk0p13
+lrwxrwxrwx 1 root root 20 1969-12-31 19:00 trust -> /dev/block/mmcblk0p3
+lrwxrwxrwx 1 root root 20 1969-12-31 19:00 uboot -> /dev/block/mmcblk0p2
+lrwxrwxrwx 1 root root 21 1969-12-31 19:00 userdata -> /dev/block/mmcblk0p14
+lrwxrwxrwx 1 root root 20 1969-12-31 19:00 vbmeta -> /dev/block/mmcblk0p6
+=== PARTITION SIZES === 
+major minor  #blocks  name
+
+   1        0       8192 ram0
+   1        1       8192 ram1
+   1        2       8192 ram2
+   1        3       8192 ram3
+   1        4       8192 ram4
+   1        5       8192 ram5
+   1        6       8192 ram6
+   1        7       8192 ram7
+   1        8       8192 ram8
+   1        9       8192 ram9
+   1       10       8192 ram10
+   1       11       8192 ram11
+   1       12       8192 ram12
+   1       13       8192 ram13
+   1       14       8192 ram14
+   1       15       8192 ram15
+   7        0      34036 loop0
+   7        8      12052 loop1
+   7       16       3512 loop2
+   7       24        804 loop3
+   7       32        804 loop4
+   7       40       2144 loop5
+   7       48       3124 loop6
+   7       56       3512 loop7
+   7       64      21100 loop8
+   7       72      34036 loop9
+   7       80      12052 loop10
+   7       88        524 loop11
+   7       96        288 loop12
+   7      104      10952 loop13
+   7      112        268 loop14
+   7      120       1096 loop15
+ 254        0    1535776 zram0
+ 179        0    7634944 mmcblk0
+ 179        1       4096 mmcblk0p1
+ 179        2       4096 mmcblk0p2
+ 179        3       4096 mmcblk0p3
+ 179        4       4096 mmcblk0p4
+ 179        5       4096 mmcblk0p5
+ 179        6       1024 mmcblk0p6
+ 179        7      65536 mmcblk0p7
+ 179        8      98304 mmcblk0p8
+ 179        9     393216 mmcblk0p9
+ 179       10     393216 mmcblk0p10
+ 179       11      65536 mmcblk0p11
+ 179       12       1024 mmcblk0p12
+ 179       13    2457600 mmcblk0p13
+ 179       14    4134880 mmcblk0p14
+ 179       32       4096 mmcblk0boot0
+ 179       64       4096 mmcblk0boot1
+ 253        0    1612732 dm-0
+ 253        1        256 dm-1
+ 253        2      47952 dm-2
+ 253        3     134360 dm-3
+ 253        4       7612 dm-4
+ 253        5        788 dm-5
+ 253        6        256 dm-6
+ 253        7     102600 dm-7
+   7      128       5216 loop16
+   7      136       8980 loop17
+   7      144       3008 loop18
+   7      152      19356 loop19
+   7      160       2960 loop20
+   7      168        268 loop21
+   7      176        268 loop22
+   7      184       8532 loop23
+   7      192      18444 loop24
+   7      200       2828 loop25
+   7      208      25292 loop26
+   7      216      15180 loop27
+   7      224       3248 loop28
+   7      232        760 loop29
+   7      240       2312 loop30
+   7      248       3348 loop31
+   7      256       4284 loop32
+   7      264       4448 loop33
+   7      272      25152 loop34
+   7      280      20888 loop35
+ 253       36      20924 dm-36
+ 253       32       2924 dm-32
+ 253       37       2972 dm-37
+ 253       29        256 dm-29
+ 253       31        256 dm-31
+ 253       38       8896 dm-38
+ 253       17        740 dm-17
+ 253       30       8452 dm-30
+ 253       11       4400 dm-11
+ 253       10       4236 dm-10
+ 253       20       2280 dm-20
+ 253       26       3208 dm-26
+ 253       27      18288 dm-27
+ 253       21      15048 dm-21
+ 253        9      20712 dm-9
+ 253       25      25084 dm-25
+ 253       12      24944 dm-12
+ 253       15       3308 dm-15
+ 253       28       2792 dm-28
+=== STORAGE FREE === 
+Filesystem            Size Used Avail Use% Mounted on
+/dev/block/mmcblk0p14 3.7G 1.1G  2.5G  32% /data/user/0
+/dev/fuse             3.7G 1.1G  2.5G  32% /storage/emulated
+=== MEMORY === 
+MemTotal:        8190816 kB
+=== WIFI / BT CHIP === 
+Module                  Size  Used by
+aic8800_fdrv          438272  0 
+aic8800_bsp            77824  1 aic8800_fdrv
+/sys/bus/sdio/devices/mmc2:390b:1
+0xc8a1
+0x0082
+/sys/bus/sdio/devices/mmc2:390b:2
+0xc8a1
+0x0182
+[bluetooth.core.gap.le.privacy.enabled]: [false]
+[bluetooth.profile.a2dp.source.enabled]: [true]
+[bluetooth.profile.asha.central.enabled]: [true]
+[bluetooth.profile.avrcp.target.enabled]: [true]
+[bluetooth.profile.bas.client.enabled]: [true]
+[bluetooth.profile.gatt.enabled]: [true]
+[bluetooth.profile.hfp.ag.enabled]: [false]
+[bluetooth.profile.hid.device.enabled]: [true]
+[bluetooth.profile.hid.host.enabled]: [true]
+[bluetooth.profile.map.server.enabled]: [false]
+[bluetooth.profile.opp.enabled]: [true]
+[bluetooth.profile.pan.nap.enabled]: [true]
+[bluetooth.profile.pan.panu.enabled]: [true]
+[bluetooth.profile.pbap.server.enabled]: [false]
+[bluetooth.profile.sap.server.enabled]: [true]
+[cache_key.bluetooth.bluetooth_adapter_get_connection_state]: [4978340285694116433]
+[cache_key.bluetooth.bluetooth_adapter_get_profile_connection_state]: [4978340285694116434]
+[cache_key.bluetooth.bluetooth_adapter_get_state]: [4978340285694116435]
+[cache_key.bluetooth.bluetooth_adapter_is_offloaded_filtering_supported]: [4978340285694116429]
+[cache_key.bluetooth.bluetooth_device_get_bond_state]: [4978340285694116426]
+[cache_key.bluetooth.bluetooth_map_get_connection_state]: [4978340285694116427]
+[cache_key.bluetooth.bluetooth_sap_get_connection_state]: [4978340285694116432]
+[debug.tracing.battery_stats.wifi]: [1]
+[debug.tracing.battery_stats.wifi_radio]: [1]
+[debug.tracing.battery_stats.wifi_scan]: [0]
+[debug.tracing.battery_stats.wifi_signal_strength]: [4]
+[debug.tracing.battery_stats.wifi_suppl]: [10]
+[init.svc.vendor.bluetooth-1-0]: [running]
+[init.svc.vendor.wifi_hal_legacy]: [running]
+[init.svc.wificond]: [running]
+[init.svc_debug_pid.vendor.bluetooth-1-0]: [426]
+[init.svc_debug_pid.vendor.wifi_hal_legacy]: [450]
+[init.svc_debug_pid.wificond]: [555]
+[net.bt.name]: [Android]
+[persist.adb.wifi.guid]: [adb-REDACTED-edj25K]
+[persist.bluetooth.btsnoopdefaultmode]: [disabled]
+[persist.bluetooth.profile.state]: [1]
+[ro.bleRemote.dev.name]: [Bluetooth remote]
+[ro.boot.wificountrycode]: [00]
+[ro.boottime.vendor.bluetooth-1-0]: [8031742545]
+[ro.boottime.vendor.wifi_hal_legacy]: [8191387478]
+[ro.boottime.wificond]: [9648631291]
+[ro.bt.bdaddr_path]: [/data/misc/bluetooth/bdaddr]
+[ro.wifi.channels]: []
+[sys.wifi.leddisplay]: [true]
+[sys.wifitracing.started]: [1]
+[vendor.wifi.direct.interface]: [p2p-dev-wlan0]
+[wifi.active.interface]: [wlan0]
+[wifi.direct.interface]: [p2p-dev-wlan0]
+[wifi.interface]: [wlan0]
+[wifi.supplicant_scan_interval]: [15]
+[wlan.driver.status]: [ok]
+[ 2951.732316] AICWFDBG(LOGTRACE)	rwnx_send_msg (118)MM_GET_STA_INFO_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[ 2951.732346] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:c1028c04 
+[ 2951.732652] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x76 
+[ 2951.732678] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:c1028c04 
+[ 2951.732689] AICWFDBG(LOGDEBUG)	rwnx_fill_station_info ModTx(1):4 TxIndex:8 ModRx(0):0 RxHTIndex:0 RxVHTIndex:0 RxHEIndex:0 RSSI:-38 
+[ 2954.738996] AICWFDBG(LOGTRACE)	rwnx_send_msg (118)MM_GET_STA_INFO_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[ 2954.739029] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:c1028c04 
+[ 2954.739306] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x76 
+[ 2954.739331] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:c1028c04 
+[ 2954.739341] AICWFDBG(LOGDEBUG)	rwnx_fill_station_info ModTx(1):4 TxIndex:8 ModRx(1):4 RxHTIndex:0 RxVHTIndex:9 RxHEIndex:0 RSSI:-38 
+[ 2957.744959] AICWFDBG(LOGTRACE)	rwnx_send_msg (118)MM_GET_STA_INFO_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[ 2957.744989] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:c1028c04 
+[ 2957.745276] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x76 
+[ 2957.745301] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:c1028c04 
+[ 2957.745313] AICWFDBG(LOGDEBUG)	rwnx_fill_station_info ModTx(1):4 TxIndex:8 ModRx(1):4 RxHTIndex:0 RxVHTIndex:9 RxHEIndex:0 RSSI:-39 
+[ 2960.750398] AICWFDBG(LOGTRACE)	rwnx_send_msg (118)MM_GET_STA_INFO_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[ 2960.750428] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:c1028c04 
+[ 2960.750737] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x76 
+[ 2960.750776] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:c1028c04 
+[ 2960.750789] AICWFDBG(LOGDEBUG)	rwnx_fill_station_info ModTx(1):4 TxIndex:8 ModRx(1):4 RxHTIndex:0 RxVHTIndex:9 RxHEIndex:0 RSSI:-38 
+[ 2963.756883] AICWFDBG(LOGTRACE)	rwnx_send_msg (118)MM_GET_STA_INFO_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[ 2963.756914] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:c1028c04 
+[ 2963.757214] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x76 
+[ 2963.757242] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:c1028c04 
+[ 2963.757252] AICWFDBG(LOGDEBUG)	rwnx_fill_station_info ModTx(1):4 TxIndex:8 ModRx(1):4 RxHTIndex:0 RxVHTIndex:9 RxHEIndex:0 RSSI:-38 
+[ 2966.762328] AICWFDBG(LOGTRACE)	rwnx_send_msg (118)MM_GET_STA_INFO_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[ 2966.762358] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:c1028c04 
+[ 2966.762631] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x76 
+[ 2966.762657] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:c1028c04 
+[ 2966.762667] AICWFDBG(LOGDEBUG)	rwnx_fill_station_info ModTx(1):4 TxIndex:8 ModRx(1):4 RxHTIndex:0 RxVHTIndex:9 RxHEIndex:0 RSSI:-39 
+[ 2969.768970] AICWFDBG(LOGTRACE)	rwnx_send_msg (118)MM_GET_STA_INFO_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[ 2969.769000] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:c1028c04 
+[ 2969.769283] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x76 
+[ 2969.769311] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:c1028c04 
+[ 2969.769321] AICWFDBG(LOGDEBUG)	rwnx_fill_station_info ModTx(1):4 TxIndex:8 ModRx(1):4 RxHTIndex:0 RxVHTIndex:9 RxHEIndex:0 RSSI:-39 
+[ 2972.773161] AICWFDBG(LOGTRACE)	rwnx_send_msg (118)MM_GET_STA_INFO_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[ 2972.773190] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:c1028c04 
+[ 2972.773440] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x76 
+[ 2972.773467] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:c1028c04 
+[ 2972.773478] AICWFDBG(LOGDEBUG)	rwnx_fill_station_info ModTx(1):4 TxIndex:8 ModRx(0):0 RxHTIndex:0 RxVHTIndex:0 RxHEIndex:0 RSSI:-38 
+[ 2975.779700] AICWFDBG(LOGTRACE)	rwnx_send_msg (118)MM_GET_STA_INFO_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[ 2975.779730] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:c1028c04 
+[ 2975.780014] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x76 
+[ 2975.780040] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:c1028c04 
+[ 2975.780051] AICWFDBG(LOGDEBUG)	rwnx_fill_station_info ModTx(1):4 TxIndex:8 ModRx(1):4 RxHTIndex:0 RxVHTIndex:9 RxHEIndex:0 RSSI:-37 
+[ 2978.786254] AICWFDBG(LOGTRACE)	rwnx_send_msg (118)MM_GET_STA_INFO_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[ 2978.786284] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:c1028c04 
+[ 2978.786563] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x76 
+[ 2978.786589] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:c1028c04 
+[ 2978.786600] AICWFDBG(LOGDEBUG)	rwnx_fill_station_info ModTx(1):4 TxIndex:8 ModRx(1):4 RxHTIndex:0 RxVHTIndex:9 RxHEIndex:0 RSSI:-39 
+[ 2981.792831] AICWFDBG(LOGTRACE)	rwnx_send_msg (118)MM_GET_STA_INFO_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[ 2981.792861] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:c1028c04 
+[ 2981.793138] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x76 
+[ 2981.793164] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:c1028c04 
+[ 2981.793175] AICWFDBG(LOGDEBUG)	rwnx_fill_station_info ModTx(1):4 TxIndex:8 ModRx(1):4 RxHTIndex:0 RxVHTIndex:9 RxHEIndex:0 RSSI:-38 
+[ 2984.798357] AICWFDBG(LOGTRACE)	rwnx_send_msg (118)MM_GET_STA_INFO_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[ 2984.798388] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:c1028c04 
+[ 2984.798622] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x76 
+[ 2984.798649] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:c1028c04 
+[ 2984.798659] AICWFDBG(LOGDEBUG)	rwnx_fill_station_info ModTx(1):4 TxIndex:8 ModRx(1):4 RxHTIndex:0 RxVHTIndex:9 RxHEIndex:0 RSSI:-38 
+=== ETHERNET === 
+dummy0
+eth0
+ip6_vti0
+ip6tnl0
+ip_vti0
+lo
+sit0
+wlan0
+=== KERNEL === 
+Linux localhost 6.1.118 #149 SMP PREEMPT Thu May 28 10:04:59 CST 2026 armv7l Toybox
+=== DONE === 

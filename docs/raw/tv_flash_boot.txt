@@ -1,0 +1,7 @@
+image sha256: 4eb8dd7101896ba595a14b6fc02ce3bace7d63d55adf785a18b0fc6ca2c84fa3
+current boot sha256: 134d9c62868cbf6abba10cca541614c0ba0647fe7f962829cb777df3f803a736
+16+0 records in
+16+0 records out
+67108864 bytes (64 M) copied, 2.178 s, 29 M/s
+boot partition now: 4eb8dd7101896ba595a14b6fc02ce3bace7d63d55adf785a18b0fc6ca2c84fa3
+OK: boot partition written and verified. Reboot to use it.

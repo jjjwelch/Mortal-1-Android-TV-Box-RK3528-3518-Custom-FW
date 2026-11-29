@@ -1,0 +1,59 @@
+=== IDLE ===
+--- GPU: governor=simple_ondemand cur=700000000 min=700000000 max=800000000 avail=[700000000 800000000] load=0@700000000Hz
+--- DDR: governor=dmc_ondemand cur=780000000 min=324000000 max=780000000 avail=[324000000 528000000 780000000] status=0x801
+--- CPU: governor=performance cur=1416000 avail=[1200000 1416000 ] hw_max=1416000
+=== GPU time-in-state BEFORE ===
+     From  :   To
+           : 700000000 800000000   time(ms)
+* 700000000:         0        48    147193
+  800000000:        48         0     30080
+Total transition : 96
+=== DDR time-in-state BEFORE ===
+     From  :   To
+           : 324000000 528000000 780000000   time(ms)
+  324000000:         0         0         0         0
+  528000000:         0         0         0         0
+* 780000000:         0         0         0    438183
+Total transition : 0
+=== generating UI load for ~25 s (Settings, scrolling, home rows) ===
+   during load: GPU cur=700000000 load=0@700000000Hz  DDR cur=780000000  CPU cur=1416000
+   during load: GPU cur=700000000 load=53@700000000Hz  DDR cur=780000000  CPU cur=1416000
+   during load: GPU cur=700000000 load=83@700000000Hz  DDR cur=780000000  CPU cur=1416000
+   during load: GPU cur=700000000 load=87@700000000Hz  DDR cur=780000000  CPU cur=1416000
+   during load: GPU cur=700000000 load=87@700000000Hz  DDR cur=780000000  CPU cur=1416000
+=== GPU time-in-state AFTER ===
+     From  :   To
+           : 700000000 800000000   time(ms)
+* 700000000:         0        53    163353
+  800000000:        53         0     31613
+Total transition : 106
+=== DDR time-in-state AFTER ===
+     From  :   To
+           : 324000000 528000000 780000000   time(ms)
+  324000000:         0         0         0         0
+  528000000:         0         0         0         0
+* 780000000:         0         0         0    455463
+Total transition : 0
+=== DDR details ===
+available_frequencies
+available_governors
+cur_freq
+device
+downdifferential
+governor
+load
+max_freq
+min_freq
+name
+power
+subsystem
+system_status
+target_freq
+trans_stat
+uevent
+upthreshold
+[   48.441881] binder_alloc: 1168: binder_alloc_buf size 1056768 failed, no address space
+rockchip,rk3528-dmc
+=== GPU driver / temps ===
+temp: 52653
+=== DONE ===

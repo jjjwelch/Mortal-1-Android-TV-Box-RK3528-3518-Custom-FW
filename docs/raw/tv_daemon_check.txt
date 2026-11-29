@@ -1,0 +1,39 @@
+=== RUNNING BEFORE === 
+root          1177     1     822336   5784 0                   0 S daemon12138
+=== STOPPING daemon12138 (until next reboot) === 
+=== RUNNING AFTER === 
+=== /data/adb/prebuilt === 
+/data/adb/prebuilt:
+total 8
+drwx------ 2 root root 4096 2026-05-28 04:00 .
+drwx------ 3 root root 4096 2026-05-28 04:00 ..
+=== /data/local/tmp === 
+total 16
+drwxrwx--x 2 shell  shell  4096 2026-05-28 04:02 .
+drwxrwxr-x 5 system system 4096 2008-12-31 19:00 ..
+-rw------- 1 root   root      2 2026-05-28 04:02 apks_installed_tcnt
+-rw------- 1 root   root      0 2026-05-28 04:02 symbol_thirdpart_apks_installed
+-rw------- 1 root   root     27 2026-05-28 04:00 webview-command-line
+=== /data/log.log tail === 
+tail: /data/log.log: No such file or directory
+=== NETWORK (all, with owners) === 
+Active Internet connections (servers and established)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program Name
+tcp6       0      0 [::]:2025               [::]:*                  LISTEN      518/adbd
+tcp6       0      0 [::]:6466               [::]:*                  LISTEN      1054/com.google.android.tv.remote.service
+tcp6       0      0 [::]:6467               [::]:*                  LISTEN      1054/com.google.android.tv.remote.service
+tcp6     130      0 2603:7080:7600:4f:39734 2001:4860:4826:7800:443 CLOSE_WAIT  1955/com.google.android.katniss:interactor
+tcp6       0      0 ::ffff:192.168.0.5:2025 ::ffff:192.168.0.:62472 ESTABLISHED 518/adbd
+tcp6     130      0 2603:7080:7600:4f:49776 2001:4860:4844:400::443 CLOSE_WAIT  1300/com.google.android.gms.persistent
+tcp6     130      0 2603:7080:7600:4f:33222 2001:4860:4840:400::443 CLOSE_WAIT  1955/com.google.android.katniss:interactor
+tcp6       0      0 2603:7080:7600:4f:58102 2607:f8b0:4004:c2d:5228 ESTABLISHED 1955/com.google.android.katniss:interactor
+tcp6       0      0 2603:7080:7600:4f:48462 2607:f8b0:4004:c17:5228 ESTABLISHED 1300/com.google.android.gms.persistent
+tcp6     130      0 2603:7080:7600:4f:52966 2001:4860:4844:400::443 CLOSE_WAIT  1321/com.google.android.apps.tv.launcherx
+udp        0      0 0.0.0.0:5353            0.0.0.0:*                           561/mdnsd
+udp        0      0 0.0.0.0:49060           0.0.0.0:*                           561/mdnsd
+udp     1216      0 192.168.0.59:68         192.168.0.1:67          ESTABLISHED 884/com.android.networkstack.process
+udp6       0      0 [::]:5353               [::]:*                              614/system_server
+udp6       0      0 [::]:5353               [::]:*                              561/mdnsd
+udp6       0      0 [::]:5353               [::]:*                              561/mdnsd
+udp6       0      0 [::]:50152              [::]:*                              561/mdnsd
+udp6       0      0 [::]:5228               [::]:*                              1300/com.google.android.gms.persistent

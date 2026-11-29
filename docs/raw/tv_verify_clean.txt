@@ -1,0 +1,57 @@
+=== FILES THAT SHOULD BE GONE === 
+gone /system/bin/daemon12138
+gone /system/etc/init/vendor.daemon12138.rc
+gone /system/bin/preinstall.sh
+gone /system/preinstall
+gone /vendor/etc/init/init.box.rc
+gone /system/app/AppStore
+gone /system/app/AppStor-LG
+gone /system/app/ota
+gone /system/priv-app/ChihiUpdate
+gone /system/app/RKUpdateService
+gone /system/app/NFXAccessibility
+gone /system/priv-app/Netflix_shortcut
+gone /system/app/bt
+=== PROCESSES === 
+(blank above = nothing suspicious running) 
+=== PACKAGES THAT SHOULD BE GONE === 
+(blank above = all gone) 
+=== THIRD PARTY APPS === 
+=== VERIFIER / UNKNOWN SOURCES === 
+null
+null
+1
+=== /data/adb and /data/local/tmp === 
+/data/adb:
+total 8
+drwx------  2 root   root   4096 2008-12-31 19:01 .
+drwxrwx--x 50 system system 4096 2026-05-28 04:00 ..
+
+/data/local/tmp:
+total 12
+drwxrwx--x 2 shell  shell  4096 2026-05-28 04:00 .
+drwxrwxr-x 5 system system 4096 2008-12-31 19:00 ..
+-rw------- 1 root   root     27 2026-05-28 04:00 webview-command-line
+=== NETWORK === 
+Active Internet connections (servers and established)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program Name
+tcp        0      0 127.0.0.1:8872          0.0.0.0:*               LISTEN      1158/com.android.bluetooth
+tcp6       0      0 [::]:2025               [::]:*                  LISTEN      636/adbd
+tcp6       0      0 2603:7080:7600:4f:49436 2607:f8b0:4004:c1f:5228 ESTABLISHED 1250/com.google.android.gms.persistent
+tcp6       0      0 2603:7080:7600:4f:40328 2001:4860:4826:7800:443 ESTABLISHED 5992/com.google.android.katniss:interactor
+tcp6       0      0 ::ffff:192.168.0.6:2025 ::ffff:192.168.0.:63238 ESTABLISHED 636/adbd
+tcp6      39      0 2603:7080:7600:4f:37578 2001:4860:4845:400::443 ESTABLISHED 5992/com.google.android.katniss:interactor
+tcp6       0      0 2603:7080:7600:4f:54078 2607:f8b0:4006:80f::443 ESTABLISHED 1250/com.google.android.gms.persistent
+tcp6       0      0 2603:7080:7600:4f:42822 2600:1901:0:75fb:::443  TIME_WAIT   -
+tcp6       0      0 2603:7080:7600:4f:45852 2001:4860:4844:400::443 ESTABLISHED 5992/com.google.android.katniss:interactor
+tcp6       0      0 2603:7080:7600:4f:49668 2607:f8b0:4004:c21:5228 ESTABLISHED 5992/com.google.android.katniss:interactor
+tcp6       0      0 2603:7080:7600:4f:36768 2001:4860:4826:7800:443 ESTABLISHED 7012/com.android.vending:background
+udp        0      0 0.0.0.0:51026           0.0.0.0:*                           682/mdnsd
+udp        0      0 192.168.0.61:68         192.168.0.1:67          ESTABLISHED 1098/com.android.networkstack.process
+udp        0      0 0.0.0.0:5353            0.0.0.0:*                           682/mdnsd
+udp6       0      0 [::]:54470              [::]:*                              682/mdnsd
+udp6       0      0 [::]:5353               [::]:*                              682/mdnsd
+udp6       0      0 [::]:5353               [::]:*                              682/mdnsd
+=== BUILD === 
+google/Google_TV/Google_TV:16/UTT2.241219.001/eng.wncc.20260528.160107:userdebug/release-keys
+ 03:39:57 up 14 min,  0 users,  load average: 0.98, 2.50, 2.40

@@ -1,0 +1,17 @@
+=== GPU governor: simple_ondemand  freq: 700000000 ===
+Total frames rendered: 247
+Janky frames: 41 (16.60%)
+50th percentile: 32ms
+90th percentile: 57ms
+95th percentile: 65ms
+99th percentile: 93ms
+temp: 51403
+=== GPU governor: performance  freq: 800000000 ===
+Total frames rendered: 90
+Janky frames: 19 (21.11%)
+50th percentile: 25ms
+90th percentile: 57ms
+95th percentile: 73ms
+99th percentile: 77ms
+temp: 51403
+=== GPU left at: performance 800000000 (resets on reboot) ===

@@ -1,0 +1,23 @@
+=== KERNEL ===
+Linux version 6.1.118 (wncc@wncc) (Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.2) #149 SMP PREEMPT Thu May 28 10:04:59 CST 2026
+=== MEMINFO ===
+MemTotal:        1523416 kB
+MemFree:           79184 kB
+MemAvailable:     399448 kB
+HighTotal:        784384 kB
+LowTotal:         739032 kB
+SwapTotal:       1142556 kB
+=== ZONE MANAGED PAGES (x4 KB) ===
+Normal 184758 739032 KB
+HighMem 196096 784384 KB
+Movable 0 0 KB
+=== IOMEM ===
+00200000-083fffff : System RAM
+08c00000-5fffffff : System RAM
+=== ANDROID VIEW ===
+Total RAM: 1,523,416K (status normal)
+ Free RAM:   730,828K (  527,232K cached pss +   126,040K cached kernel +    77,556K free)
+ Used RAM:   731,354K (  602,870K used pss +   128,484K kernel)
+ Lost RAM:   197,556K
+     ZRAM:    74,312K physical used for   216,320K in swap (1,142,556K total swap)
+   Tuning: 128 (large 256), oom    81,920K, restore limit    27,306K (low-ram)

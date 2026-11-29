@@ -1,0 +1,196 @@
+=== REAL RAM (device tree memory node, hex base/size pairs) === 
+000000000020000000000000082000000000000008c00000000000005740 
+000000000000000000000000000000000000000000000000000000000000 
+000000000000000000000000000000000000000000000000000000000000 
+000000000000000000000000000000000000000000000000000000000000 
+000000000000000000000000000000000000000000000000000000000000 
+000000000000000000000000000000000000000000000000000000000000 
+000000000000000000000000
+=== KERNEL BOOT MEMORY LINE === 
+=== MEMINFO === 
+MemTotal:        8190816 kB
+MemFree:         2844992 kB
+MemAvailable:    1236300 kB
+Buffers:           47704 kB
+Cached:           529812 kB
+SwapCached:        15716 kB
+Active:           528816 kB
+Inactive:         395664 kB
+Active(anon):     298688 kB
+Inactive(anon):    63080 kB
+Active(file):     230128 kB
+Inactive(file):   332584 kB
+Unevictable:        9340 kB
+Mlocked:            9340 kB
+HighTotal:        784384 kB
+HighFree:          46392 kB
+LowTotal:        1263320 kB
+LowFree:          664856 kB
+SwapTotal:       1535772 kB
+SwapFree:        1338140 kB
+          0K: EGL mtrack
+          0K: GL mtrack
+          0K: Other mtrack
+
+Total RAM: 8,190,816K (status normal)
+ Free RAM: 3,332,465K (   90,697K cached pss +   399,800K cached kernel + 2,841,968K free)
+DMA-BUF Heaps pool:    59,116K
+      GPU:         0K
+ Used RAM:   833,399K (  725,347K used pss +   108,052K kernel)
+ Lost RAM: 4,143,310K
+     ZRAM:    71,196K physical used for   196,096K in swap (1,535,772K total swap)
+   Tuning: 128 (large 256), oom    81,920K, restore limit    27,306K (low-ram)
+=== ZRAM / SWAP === 
+Filename				Type		Size		Used		Priority
+/dev/block/zram0                        partition	1535772		196096		-2
+1572634624
+[lz4] 
+=== CPU === 
+processor	: 0
+model name	: ARMv7 Processor rev 4 (v7l)
+BogoMIPS	: 56.00
+Features	: half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt vfpd32 lpae evtstrm aes pmull sha1 sha2 crc32 
+CPU implementer	: 0x41
+CPU architecture: 7
+CPU variant	: 0x0
+CPU part	: 0xd03
+CPU revision	: 4
+
+processor	: 1
+model name	: ARMv7 Processor rev 4 (v7l)
+cat: /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq: Permission denied
+cpu0 interactive 1416000 max=
+cat: /sys/devices/system/cpu/cpu1/cpufreq/scaling_max_freq: Permission denied
+cpu1 interactive 1416000 max=
+cat: /sys/devices/system/cpu/cpu2/cpufreq/scaling_max_freq: Permission denied
+cpu2 interactive 1416000 max=
+cat: /sys/devices/system/cpu/cpu3/cpufreq/scaling_max_freq: Permission denied
+cpu3 interactive 1416000 max=
+1200000 1416000 
+interactive conservative ondemand userspace powersave performance 
+=== GPU === 
+/sys/class/devfreq/dmc dmc_ondemand cur=780000000 avail=324000000 528000000 780000000
+/sys/class/devfreq/ff700000.gpu simple_ondemand cur=700000000 avail=700000000 800000000
+=== THERMAL === 
+/sys/class/thermal/thermal_zone0 soc-thermal 43278
+=== DISPLAY / UI === 
+Physical size: 1920x1080
+Physical density: 320
+  mSafeMode=false
+  mDefaultDisplayDefaultColorMode=0
+  mHdrConversionMode=HdrConversionMode{ConversionMode=HDR_CONVERSION_SYSTEM, PreferredHdrOutputType=HDR_TYPE_INVALID}
+Failed to write while dumping service display: Broken pipe
+0.5
+0.0
+0.5
+=== LMK / RAM CONFIG === 
+[dalvik.vm.boot-dex2oat-threads]: [4]
+[dalvik.vm.dex2oat-Xms]: [64m]
+[dalvik.vm.dex2oat-Xmx]: [512m]
+[dalvik.vm.dex2oat-max-image-block-size]: [524288]
+[dalvik.vm.dex2oat-minidebuginfo]: [true]
+[dalvik.vm.dex2oat-resolve-startup-strings]: [true]
+[dalvik.vm.dex2oat-threads]: [4]
+[dalvik.vm.heapgrowthlimit]: [128m]
+[dalvik.vm.heapmaxfree]: [8m]
+[dalvik.vm.heapminfree]: [512k]
+[dalvik.vm.heapsize]: [256m]
+[dalvik.vm.heapstartsize]: [16m]
+[dalvik.vm.heaptargetutilization]: [0.75]
+[dalvik.vm.image-dex2oat-Xms]: [64m]
+[dalvik.vm.image-dex2oat-Xmx]: [64m]
+[dalvik.vm.usejit]: [true]
+[init.svc.lmkd]: [running]
+[init.svc_debug_pid.lmkd]: [189]
+[persist.sys.lmk.reportkills]: [true]
+[persist.sys.zram_enabled]: [1]
+[ro.boottime.lmkd]: [3001229457]
+[ro.config.low_ram]: [true]
+[ro.lmk.critical]: [0]
+[ro.lmk.critical_upgrade]: [true]
+[ro.lmk.downgrade_pressure]: [60]
+[ro.lmk.kill_heaviest_task]: [false]
+[ro.lmk.low]: [1001]
+[ro.lmk.medium]: [800]
+[ro.lmk.psi_partial_stall_ms]: [200]
+[ro.lmk.thrashing_limit]: [70]
+[ro.lmk.thrashing_limit_decay]: [50]
+[ro.lmk.upgrade_pressure]: [40]
+[ro.lmk.use_minfree_levels]: [false]
+[ro.lmk.use_psi]: [true]
+[ro.zram.mark_idle_delay_mins]: [60]
+[sys.lmk.minfree_levels]: [8192:0,10240:100,12288:200,14336:250,16384:900,20480:950]
+[sys.lmk.reportkills]: [1]
+[sys.lmk_top_app]: [com.android.vending]
+=== STORAGE SPEED (read 64MB from super) === 
+64+0 records in
+64+0 records out
+67108864 bytes (64 M) copied, 0.740 s, 86 M/s
+    0m00.81s real     0m00.02s user     0m00.13s system
+=== TOP CPU / MEMORY USERS === 
+Tasks: 280 total,   1 running, 279 sleeping,   0 stopped,   0 zombie
+  Mem:  8190816K total,  4042640K used,  4148176K free,    66928K buffers
+ Swap:  1535772K total,   196096K used,  1339676K free,   283992K cached
+400%cpu  13%user   0%nice   6%sys 381%idle   0%iow   0%irq   0%sirq   0%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+10608 shell        20   0  17M 3.9M 3.2M R 21.8   0.1   0:00.10 top -b -n 1 -m 15
+  574 system       20   0  20M 2.2M 2.1M S  3.1   0.1   0:15.09 android.hardware.thermal-service.rockchip
+10607 root          0 -20    0    0    0 I  0.0   0.0   0:00.00 [kworker/u9:1-fscrypt_read_queue]
+10604 root         20   0    0    0    0 I  0.0   0.0   0:00.00 [kworker/u8:2-loop11]
+10520 root         20   0    0    0    0 I  0.0   0.0   0:00.01 [kworker/0:0-events]
+10487 root         20   0    0    0    0 I  0.0   0.0   0:00.02 [kworker/2:1-events_freezable]
+10422 root          0 -20    0    0    0 I  0.0   0.0   0:00.00 [kworker/3:2H]
+10405 root          0 -20    0    0    0 I  0.0   0.0   0:00.00 [kworker/2:2H]
+10190 root         20   0    0    0    0 I  0.0   0.0   0:00.19 [kworker/2:0-events_freezable]
+10148 root         20   0    0    0    0 I  0.0   0.0   0:00.17 [kworker/0:1-mm_percpu_wq]
+ 9999 root          0 -20    0    0    0 I  0.0   0.0   0:00.00 [kworker/0:1H]
+ 9988 root          0 -20    0    0    0 I  0.0   0.0   0:00.00 [kworker/2:0H]
+ 9872 root          0 -20    0    0    0 I  0.0   0.0   0:00.00 [kworker/3:0H]
+ 9827 root          0 -20    0    0    0 I  0.0   0.0   0:00.00 [kworker/1:1H]
+ 9629 root         20   0    0    0    0 I  0.0   0.0   0:00.01 [kworker/u8:0-events_unbound]
+Applications Memory Usage (in Kilobytes):
+Uptime: 31829626 Realtime: 31829626
+
+** MEMINFO in pid 23460 [com.google.android.katniss:interactor] **
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:        0                            156
+         Native Heap:        0                              0
+                Code:    32320                         122052
+               Stack:       56                             60
+            Graphics:        0                              0
+       Private Other:    43148
+              System:    24145
+             Unknown:                                   58472
+ 
+           TOTAL PSS:    99669            TOTAL RSS:   180740       TOTAL SWAP PSS:      574
+ 
+ Objects
+               Views:        0         ViewRootImpl:        0
+         AppContexts:       20           Activities:        0
+              Assets:        9        AssetManagers:        0
+       Local Binders:       39        Proxy Binders:       45
+       Parcel memory:       33         Parcel count:       62
+    Death Recipients:        1             WebViews:        0
+ 
+ SQL
+         MEMORY_USED:       40
+  PAGECACHE_OVERFLOW:       28          MALLOC_SIZE:       46
+ 
+ DATABASES
+      pgsz     dbsz   Lookaside(b) cache hits cache misses cache size  Dbname
+PER CONNECTION STATS
+         4       24                   23    16     2  /data/user/0/com.google.android.katniss/databases/katniss_hotwordstate.db
+POOL STATS
+     cache hits  cache misses    cache size  Dbname
+             23            17            40  /data/user/0/com.google.android.katniss/databases/katniss_hotwordstate.db
+
+** MEMINFO in pid 9479 [com.android.vending] **
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:        0                            164
+Failed to write while dumping service meminfo: Broken pipe

@@ -1,0 +1,19 @@
+=== BEFORE ===
+com.android.systemui: status=verify
+com.google.android.gms: status=verify
+/sys/devices/system/cpu/cpufreq/policy0 governor=interactive cur=1416000 max=1416000
+temp: 52028
+=== COMPILING SystemUI (speed) ===
+Sun Nov 29 13:25:05 EST 2026
+Success
+=== COMPILING Google Play services (speed-profile; can take several minutes) ===
+Sun Nov 29 13:25:23 EST 2026
+Success
+Sun Nov 29 13:25:27 EST 2026
+=== CPU GOVERNOR -> performance ===
+=== AFTER ===
+com.android.systemui: status=speed
+com.google.android.gms: status=verify
+/sys/devices/system/cpu/cpufreq/policy0 governor=performance cur=1416000
+temp: 53278
+=== DONE (run tv_bench.bat next) ===

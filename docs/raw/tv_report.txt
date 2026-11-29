@@ -1,0 +1,8 @@
+=== APPS === 
+package:com.google.android.youtube.tv  installer=null
+package:cm.aptoidetv.pt  installer=null
+package:com.android.chrome  installer=null
+package:com.android.mgstv  installer=null
+package:com.ionitech.airscreen  installer=null
+package:com.netflix.mediaclient  installer=null
+package:com.amazon.amazonvideo.livingroom  installer=null

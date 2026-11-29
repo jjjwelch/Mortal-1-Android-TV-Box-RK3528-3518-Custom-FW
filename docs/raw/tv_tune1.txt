@@ -1,0 +1,48 @@
+=== HOME CANDIDATES ===
+3 activities found:
+  Activity #0:
+    priority=2 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+    com.google.android.apps.tv.launcherx/.home.HomeActivity
+  Activity #1:
+    priority=2 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+    com.google.android.tvlauncher/.MainActivity
+  Activity #2:
+    priority=-1000 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+    com.android.tv.settings/.system.FallbackHome
+Chosen: com.google.android.tvlauncher/.MainActivity
+Success
+Success
+Success
+=== REMOVED? (blank = gone) ===
+=== HOME NOW ===
+com.google.android.tvlauncher/.MainActivity
+=== LAUNCH: Home (cold) ===
+Activity: com.google.android.tvlauncher/.MainActivity
+TotalTime: 6364
+WaitTime: 6399
+=== LAUNCH: Settings (cold) ===
+TotalTime: 1673
+WaitTime: 1708
+=== PSS TOP 15 ===
+Total PSS by process:
+    113,549K: system (pid 727)
+    100,158K: com.google.android.tvlauncher (pid 13739 / activities)
+     78,171K: com.android.vending (pid 11393 / activities)
+     73,901K: com.google.android.katniss:interactor (pid 23460)
+     66,683K: com.google.android.gms.persistent (pid 1250)
+     62,060K: com.google.android.katniss:search (pid 13435)
+     51,522K: com.liajt.setkey (pid 9705 / activities)
+     41,932K: com.android.systemui (pid 1120)
+     38,304K: com.google.android.gms (pid 13347)
+     27,066K: com.google.android.tvrecommendations (pid 1435)
+     25,224K: com.android.bluetooth (pid 1158)
+     22,054K: com.android.providers.media.module (pid 1392)
+     20,594K: com.google.android.tv.remote.service:primes_lifeboat (pid 14222)
+     20,594K: com.android.networkstack.process (pid 1098)
+     19,120K: com.google.process.gservices (pid 13716)
+     19,007K: android.ext.services (pid 1276)
+=== RAM SUMMARY ===
+ Free RAM: 2,736,235K (   72,023K cached pss +   243,636K cached kernel + 2,420,576K free)
+ Used RAM: 1,007,493K (  894,705K used pss +   112,788K kernel)
+     ZRAM:    47,816K physical used for   143,616K in swap (1,535,772K total swap)
+=== DONE ===

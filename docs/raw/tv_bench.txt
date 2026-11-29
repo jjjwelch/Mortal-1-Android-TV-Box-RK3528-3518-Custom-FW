@@ -1,0 +1,7 @@
+home cold launch ms: 1986 1591 1585
+settings cold launch ms: 680 731 704
+ Free RAM:   708,007K (  450,231K cached pss +   151,444K cached kernel +   106,332K free)
+ Used RAM:   754,135K (  631,439K used pss +   122,696K kernel)
+     ZRAM:    62,636K physical used for   183,808K in swap (1,142,556K total swap)
+governor: performance  freq: 1416000  temp: 50153
+uptime:  14:34:29 up 2 min,  0 users,  load average: 3.40, 2.54, 1.06
