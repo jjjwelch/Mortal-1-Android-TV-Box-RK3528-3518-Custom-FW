@@ -36,3 +36,10 @@
 - sets every cpufreq policy to the `performance` governor (1.416 GHz)
 
 The governor setting only lasts until the next reboot. It will be made permanent with an init `.rc` in the next image build. `tune3_undo.sh` puts the governor back to `interactive`. `bench.sh` now also logs the governor, frequency and SoC temperature. If temperatures climb long term, the user can add active cooling.
+
+### Step 3 result (22 min uptime)
+- **SystemUI** is now `speed`. GMS stayed at `verify`: `speed-profile` compiled nothing because GMS has no usable profile yet. A full `speed` compile of GMS is very large and was skipped.
+- **Settings cold launch:** 725 / 750 / 719 ms. That's within noise of step 2 (~737 ms), so the **performance governor gave no measurable gain**. The `interactive` governor already reaches 1.416 GHz during launches. Recommendation: revert to `interactive`.
+- **Home cold launch** (first valid measurement): 1795 / 1783 / 1864 ms.
+- **Temperature:** 52 °C → 55 °C with the performance governor. **Used RAM:** 816 MB (unchanged).
+- **Conclusion:** CPU clock isn't the bottleneck. The remaining levers are memory (the fake 4× MemTotal), launcher weight, and resident vendor/Google services.
