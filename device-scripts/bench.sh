@@ -16,4 +16,5 @@ for app in home settings; do
 done
 input keyevent KEYCODE_HOME; sleep 8
 dumpsys meminfo | grep -E 'Used RAM|Free RAM|ZRAM'
+echo "governor: $(cat /sys/devices/system/cpu/cpufreq/policy0/scaling_governor)  freq: $(cat /sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq)  temp: $(cat /sys/class/thermal/thermal_zone0/temp)"
 echo "uptime: $(uptime)"

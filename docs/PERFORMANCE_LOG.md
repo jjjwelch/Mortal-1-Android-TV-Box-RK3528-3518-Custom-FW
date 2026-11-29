@@ -28,3 +28,11 @@
 - **Used RAM:** 815 MB, down from 1.0 GB after step 1.
 - **Home timing:** the first bench version measured 0 ms for Home, because the intent was delivered to the already-running launcher. `bench.sh` now opens Settings first so the Home launch is truly cold.
 - The box now has a static IP of 192.168.0.62, and all scripts use it.
+
+## Step 3: compile SystemUI and GMS, run the CPU at full speed
+`device-scripts/tune3.sh` does three things:
+- compiles SystemUI with `speed`
+- compiles GMS with `speed-profile`
+- sets every cpufreq policy to the `performance` governor (1.416 GHz)
+
+The governor setting only lasts until the next reboot. It will be made permanent with an init `.rc` in the next image build. `tune3_undo.sh` puts the governor back to `interactive`. `bench.sh` now also logs the governor, frequency and SoC temperature. If temperatures climb long term, the user can add active cooling.
