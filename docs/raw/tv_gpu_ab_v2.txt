@@ -1,0 +1,21 @@
+round governor workload frames janky% p50ms p90ms p99ms temp
+1 simple_ondemand settings 119 15.13 percentile: percentile: percentile: 53833
+1 simple_ondemand home 279 18.64 percentile: percentile: percentile: 54944
+2 performance settings 91 14.29 percentile: percentile: percentile: 53833
+2 performance home 333 10.81 percentile: percentile: percentile: 54944
+3 performance settings 86 13.95 percentile: percentile: percentile: 53833
+3 performance home 343 11.37 percentile: percentile: percentile: 54944
+4 simple_ondemand settings 84 11.90 percentile: percentile: percentile: 54389
+4 simple_ondemand home 322 13.35 percentile: percentile: percentile: 55500
+5 simple_ondemand settings 84 10.71 percentile: percentile: percentile: 54944
+5 simple_ondemand home 323 11.46 percentile: percentile: percentile: 56055
+6 performance settings 82 12.20 percentile: percentile: percentile: 54944
+6 performance home 333 10.81 percentile: percentile: percentile: 56611
+
+=== AVERAGES (per governor, per workload) ===
+governor         workload   frames  janky%    p50    p90    p99
+performance      home          336    11.0    0.0    0.0    0.0
+performance      settings       86    13.5    0.0    0.0    0.0
+simple_ondemand  home          308    14.5    0.0    0.0    0.0
+simple_ondemand  settings       96    12.6    0.0    0.0    0.0
+GPU set back to stock: simple_ondemand

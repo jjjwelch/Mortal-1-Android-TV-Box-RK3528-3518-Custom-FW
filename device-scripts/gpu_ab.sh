@@ -4,7 +4,7 @@
 G=/sys/class/devfreq/ff700000.gpu
 S=com.android.tv.settings; L=com.google.android.tvlauncher
 stats() { # pkg -> "frames janky% p50 p90 p99"
-  dumpsys gfxinfo $1 | awk '/Total frames rendered/{f=$4} /Janky frames:/{gsub(/[()%]/,"",$4); j=$4} /^50th/{p50=$3} /^90th/{p90=$3} /^99th/{p99=$3}
+  dumpsys gfxinfo $1 | awk '/Total frames rendered/{f=$4} /Janky frames:/{gsub(/[()%]/,"",$4); j=$4} /^50th percentile:/{p50=$3} /^90th percentile:/{p90=$3} /^99th percentile:/{p99=$3}
     END{gsub(/ms/,"",p50);gsub(/ms/,"",p90);gsub(/ms/,"",p99); print f, j, p50, p90, p99}'
 }
 settings_list() {

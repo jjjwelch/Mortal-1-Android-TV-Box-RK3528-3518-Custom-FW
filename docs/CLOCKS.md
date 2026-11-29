@@ -24,3 +24,20 @@ The CPU table also has `rockchip,video-4k-freq` / `video-1080p-freq` = 1.2 GHz: 
 | performance (800 MHz) | 90 | 21.1% | 25 ms | 57 ms | 73 ms | 77 ms |
 
 The median and worst-case frame times improved at 800 MHz, but the second run rendered far fewer frames (the rows were already loaded), so the jank percentages aren't comparable. A repeated, alternating test is needed before changing the default.
+
+## GPU A/B v2 (6 alternating rounds, ABBAAB, cold starts)
+Janky-frame % per round (frame-time percentiles weren't captured: the awk also matched Android 14's `gpu percentile` lines. Fixed for next time).
+
+| Round | Governor | Settings list | Home rows | Home frames |
+|---|---|---|---|---|
+| 1 | stock | 15.1 | 18.6 | 279 |
+| 2 | 800 MHz | 14.3 | 10.8 | 333 |
+| 3 | 800 MHz | 14.0 | 11.4 | 343 |
+| 4 | stock | 11.9 | 13.4 | 322 |
+| 5 | stock | 10.7 | 11.5 | 323 |
+| 6 | 800 MHz | 12.2 | 10.8 | 333 |
+
+- **Home rows:** 800 MHz is consistently best (10.8–11.4% jank, about 336 frames). Stock reached 11.5–18.6% (12.4% without the cold-start round 1). That's a small but repeatable gain.
+- **Settings list:** no benefit. Jank falls over time regardless of governor, which is a warm-up effect.
+- **Temperature:** 53.8–56.6 °C over the whole run, with no measurable difference between the governors.
+- **Conclusion:** pinning the GPU at 800 MHz (a stock OPP at the stock voltage) gives a modest improvement on the graphics-heavy screen and no downside, so it goes into the next super build. The GPU isn't the main bottleneck. The launcher and CPU are.
