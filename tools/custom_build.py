@@ -20,20 +20,36 @@ REMOVE = {
 }
 
 # Files added to the image: partition -> [(path, content, selinux label)]
-ADD = {
-  'vendor': [('/etc/init/init.mortal.perf.rc',
-              '# Mortal T1 custom firmware: run the CPU at full speed (1.416 GHz) once boot completes.\n'
-              'on property:sys.boot_completed=1\n'
-              '    write /sys/devices/system/cpu/cpufreq/policy0/scaling_governor performance\n',
-              'u:object_r:vendor_configs_file:s0')],
+ADD = {}
+
+# In-place text edits: partition -> [(path, old text, new text)]. Mode, owner and
+# SELinux label of the original file are kept.
+EDIT = {
+  'vendor': [
+    # Rockchip's boot-completed script switches the CPU back to 'interactive';
+    # keep it at full speed (1.416 GHz) instead.
+    ('/bin/rk_scan_dvfs.sh',
+     'echo interactive > /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor',
+     'echo performance > /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor'),
+  ],
 }
 
-def add_file(img, path, content, label, work):
+def edit_file(img, path, old, new, work):
+    st = dfs(img, f'stat {path}')
+    import re
+    mode = re.search(r'Mode:\s+(\d+)', st).group(1); uid = re.search(r'User:\s+(\d+)', st).group(1)
+    gid = re.search(r'Group:\s+(\d+)', st).group(1)
+    label = re.search(r'security.selinux \(\d+\) = "([^"\\]+)', st).group(1)
+    content = dfs(img, f'cat {path}')
+    if old not in content: return False
+    return add_file(img, path, content.replace(old, new), label, work, mode, uid, gid)
+
+def add_file(img, path, content, label, work, mode='0644', uid='0', gid='0'):
     tmp = os.path.join(work, 'add.tmp'); lab = os.path.join(work, 'label.tmp')
     open(tmp, 'w').write(content); open(lab, 'wb').write(label.encode() + b'\0')
     if exists(img, path): dfs(img, f'rm {path}', True)
     dfs(img, f'write {tmp} {path}', True)
-    for field, val in (('mode', '0100644'), ('uid', '0'), ('gid', '0')):
+    for field, val in (('mode', '0100' + mode[-3:]), ('uid', uid), ('gid', gid)):
         dfs(img, f'set_inode_field {path} {field} {val}', True)
     dfs(img, f'ea_set -f {lab} {path} security.selinux', True)
     ok = content == dfs(img, f'cat {path}') and label in dfs(img, f'ea_list {path}')
@@ -78,7 +94,7 @@ def main(src, work, dst):
     log = []
     with open(src, 'rb') as f:
         parts = lp_parts(f)
-        for name in sorted(set(REMOVE) | set(ADD)):
+        for name in sorted(set(REMOVE) | set(ADD) | set(EDIT)):
             (sectors, ttype, start, _), = parts[name]
             img = os.path.join(work, name + '.img')
             f.seek(start*512)
@@ -92,19 +108,21 @@ def main(src, work, dst):
                     log.append(f'{name}: removed {p}' if not exists(img, p) else f'{name}: FAILED {p}')
                 else:
                     log.append(f'{name}: not present {p}')
+            for path, old, new in EDIT.get(name, []):
+                log.append(f'{name}: edited {path}' if edit_file(img, path, old, new, work) else f'{name}: FAILED to edit {path}')
             for path, content, label in ADD.get(name, []):
                 log.append(f'{name}: added {path}' if add_file(img, path, content, label, work) else f'{name}: FAILED to add {path}')
             fsck = subprocess.run(['e2fsck', '-fn', img], capture_output=True, text=True)
             log.append(f'{name}: e2fsck exit {fsck.returncode}')
     shutil.copyfile(src, dst)
     with open(dst, 'r+b') as o:
-        for name in sorted(set(REMOVE) | set(ADD)):
+        for name in sorted(set(REMOVE) | set(ADD) | set(EDIT)):
             (sectors, ttype, start, _), = parts[name]
             data = open(os.path.join(work, name + '.img'), 'rb').read()
             assert len(data) == sectors*512
             o.seek(start*512); o.write(data)
     h = hashlib.sha256(open(dst, 'rb').read()).hexdigest()
-    log.append(f'super_clean.img sha256 {h}')
+    log.append(f'{os.path.basename(dst)} sha256 {h}')
     print('\n'.join(log))
 
 if __name__ == '__main__':

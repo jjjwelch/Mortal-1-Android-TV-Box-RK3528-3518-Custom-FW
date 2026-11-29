@@ -76,3 +76,12 @@ The governor setting only lasts until the next reboot. It will be made permanent
 - a new `vendor/etc/init/init.mortal.perf.rc` (labelled `vendor_configs_file`) that sets the `performance` governor at `sys.boot_completed`, so the CPU boost now survives reboots
 
 The LP metadata is identical and both partitions pass `e2fsck`. sha256 `3050d96de5cd4a2699d23ebb63974d5e06c1167bd93a18d093e8253391707fb1` (log in `builds/`). Flash it at `super` (`0x001FD000`).
+
+### Step 4 v3 + super v1 result (flashed with RKDevTool)
+- **Memory is now correct:** MemTotal is 1,523,416 kB, matching the zone managed pages and `/proc/iomem` exactly. LowTotal is 739,032 kB and HighTotal is 784,384 kB. Android reports Total RAM 1.52 GB.
+- **zram resized itself** from 1.5 GB to 1.14 GB (about 75% of the now-correct RAM).
+- **Bench (9 min uptime):** Home 2041 / 1610 / 1599 ms, Settings 707 / 730 / 718 ms, Used RAM 773 MB, 50.8 °C.
+- **The performance governor did not stick.** Vendor `/vendor/bin/rk_scan_dvfs.sh` (service `vendor.scandvfs`, started on `sys.boot_completed` by `init.rk3528.rc`) writes `interactive` back after Rockchip's boot-time boost. It also pins the background cpuset to cores 0-1, switches the GPU from `performance` to `simple_ondemand`, and sets the touchboost to 1.416 GHz for 5 s.
+
+## super v2
+`custom_build.py` gained in-place `EDIT`s that keep the original mode, owner and label. `rk_scan_dvfs.sh` now writes `performance` instead of `interactive`. That's a one-line diff of the same size, still 0755 root:shell with label `rk-scandvfs_exec`. The redundant `init.mortal.perf.rc` was dropped. sha256 `0e145798e011d7dce5ceeddd23d23e07e4e5766043f2b4a82148ab3528677aef`.

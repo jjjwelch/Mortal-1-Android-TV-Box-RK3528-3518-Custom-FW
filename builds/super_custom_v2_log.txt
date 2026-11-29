@@ -1,0 +1,8 @@
+system: removed /system/app/SkyRocketFly
+system: removed /system/priv-app/TVLauncherXPrebuilt
+system: removed /system/priv-app/LeanbackLauncher
+system: e2fsck exit 0
+vendor: removed /etc/init/init.box.rc
+vendor: edited /bin/rk_scan_dvfs.sh
+vendor: e2fsck exit 0
+super_custom_v2.img sha256 0e145798e011d7dce5ceeddd23d23e07e4e5766043f2b4a82148ab3528677aef
