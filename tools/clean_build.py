@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a cleaned super.img for the Mortal T1 (RK3528/RK3518) Google_TV box.
+"""Build a cleaned/customized super.img for the Mortal T1 (RK3528/RK3518) Google_TV box.
 Removes the daemon12138 proxy/botnet service, the first-boot preinstaller,
 vendor app stores/updaters and disguised system apps. Partition sizes are
 unchanged, so each modified partition is written back over its own extent.
@@ -14,6 +14,7 @@ REMOVE = {
     '/system/app/ota', '/system/priv-app/ChihiUpdate', '/system/app/RKUpdateService',  # vendor OTA updaters
     '/system/app/NFXAccessibility', '/system/priv-app/Netflix_shortcut', '/system/app/bt',  # disguised apps
     '/system/app/ft', '/system/app/ftest', '/system/priv-app/StressTest', '/system/app/SkyRocketFly',  # factory test apps
+    '/system/priv-app/TVLauncherXPrebuilt', '/system/priv-app/LeanbackLauncher',  # unused launchers (Android TV Home is the default)
   ],
   'vendor': ['/etc/init/init.box.rc'],                                     # starts preinstall.sh
 }

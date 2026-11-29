@@ -11,4 +11,4 @@
 - **Idle PSS (top):** system 109 MB, katniss (Assistant hotword) 80 MB, Play Store 75 MB, GMS persistent 61 MB, `com.liajt.setkey` (vendor remote-key app) 44 MB, Settings 39 MB, SystemUI 38 MB.
 
 ## Step 1: default launcher
-`device-scripts/tune1.sh` sets Android TV Home (`com.google.android.tvlauncher`) as the default and disables Google TV (`launcherx`) and Leanback. `tune1_undo.sh` reverts this. Voice search is kept, by choice.
+`device-scripts/tune1.sh` sets Android TV Home (`com.google.android.tvlauncher`) as the default and removes Google TV (`launcherx`) and Leanback for the user (`pm uninstall --user 0`). `tune1_undo.sh` restores them with `install-existing`. `tools/clean_build.py` now also drops both launchers from `/system` in the next image build. Voice search is kept, by choice.
