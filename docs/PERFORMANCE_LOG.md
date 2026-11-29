@@ -43,3 +43,10 @@ The governor setting only lasts until the next reboot. It will be made permanent
 - **Home cold launch** (first valid measurement): 1795 / 1783 / 1864 ms.
 - **Temperature:** 52 °C → 55 °C with the performance governor. **Used RAM:** 816 MB (unchanged).
 - **Conclusion:** CPU clock isn't the bottleneck. The remaining levers are memory (the fake 4× MemTotal), launcher weight, and resident vendor/Google services.
+
+## Step 4: fix the fake RAM in the kernel
+- **The cause:** `meminfo_proc_show` in the vendor kernel (Image offset `0x3a21a0` and `0x3a21d8`) shifts MemTotal and MemFree by `<< 4` instead of `<< 2`, so both show 4× their real value. Every other field is correct.
+- **The fix:** `tools/kernel_memfix.py` patches those 2 bytes and recompresses the LZ4 kernel into the same space (5 bytes to spare). Only the kernel region of `boot.img` changes. Output sha256: `4eb8dd7101896ba595a14b6fc02ce3bace7d63d55adf785a18b0fc6ca2c84fa3`.
+- **Flashing:** `scripts/tv_flash_memfix.bat` pushes the image, checks its sha256, `dd`s it to `boot` and verifies the readback. `scripts/tv_memcheck.bat` then compares `/proc/meminfo` with the zone managed pages and `/proc/iomem`.
+- **Recovery:** if the box doesn't boot, write `stock_backup/boot.img` at LBA `0x0000C800` with RKDevTool.
+- **Open question:** the patched kernel should show about 2.0 GB, but `/proc/iomem` lists only about 1.5 GB of System RAM. `memcheck.sh` will settle this.
