@@ -46,7 +46,13 @@ The governor setting only lasts until the next reboot. It will be made permanent
 
 ## Step 4: fix the fake RAM in the kernel
 - **The cause:** `meminfo_proc_show` in the vendor kernel (Image offset `0x3a21a0` and `0x3a21d8`) shifts MemTotal and MemFree by `<< 4` instead of `<< 2`, so both show 4× their real value. Every other field is correct.
-- **The fix:** `tools/kernel_memfix.py` patches those 2 bytes and recompresses the LZ4 kernel into the same space (5 bytes to spare). Only the kernel region of `boot.img` changes. Output sha256: `4eb8dd7101896ba595a14b6fc02ce3bace7d63d55adf785a18b0fc6ca2c84fa3`.
+- **The fix:** `tools/kernel_memfix.py` patches those 2 bytes and recompresses the LZ4 kernel into the same space (5 bytes to spare). Only the kernel region of `boot.img` changes. Output sha256 (v2, with the corrected header id): `364e0e08e95e144077fc69aec5f3df609cbb913198920ba279a8e6a31bda7cb0`.
 - **Flashing:** `scripts/tv_flash_memfix.bat` pushes the image, checks its sha256, `dd`s it to `boot` and verifies the readback. `scripts/tv_memcheck.bat` then compares `/proc/meminfo` with the zone managed pages and `/proc/iomem`.
 - **Recovery:** if the box doesn't boot, write `stock_backup/boot.img` at LBA `0x0000C800` with RKDevTool.
 - **Open question:** the patched kernel should show about 2.0 GB, but `/proc/iomem` lists only about 1.5 GB of System RAM. `memcheck.sh` will settle this.
+
+### Step 4, first attempt: did not boot
+- The first image (sha256 `4eb8dd71…`) stopped at the boot logo. The boot.img v2 header `id` (offset 576) is a SHA-1 over kernel, ramdisk, second, recovery_dtbo and dtb, each followed by its le32 size. **Rockchip U-Boot checks it** and refuses to boot on a mismatch. The stock image's id matches its contents, which confirms U-Boot enforces it.
+- `kernel_memfix.py` now recomputes the id (and checks the algorithm against the stock image first), producing v2.
+- **Recovery:** the box can't boot, so the ADB route is out. Write `boot_memfix_v2.img` (or `stock_backup/boot.img`) at `0x0000C800` with RKDevTool over USB in loader mode.
+- **Lesson:** any future boot/recovery image edit must update the header id.

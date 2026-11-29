@@ -25,6 +25,16 @@ PATCHES = {0x3a21a0: ('0022a0e1', '0021a0e1'),   # MemTotal
            0x3a21d8: ('0022a0e1', '0021a0e1')}   # MemFree
 CHUNK = 8 << 20
 
+def boot_id(d):
+    ks, _, rs, _, ss, _, _, pg = struct.unpack_from('<8I', d, 8)
+    al = lambda x: (x + pg - 1) // pg * pg
+    ros, = struct.unpack_from('<I', d, 1632); ds, = struct.unpack_from('<I', d, 1648)
+    ko = pg; ro = ko + al(ks); so = ro + al(rs); rdo = so + al(ss); dto = rdo + al(ros)
+    h = hashlib.sha1()
+    for o, sz in ((ko, ks), (ro, rs), (so, ss), (rdo, ros), (dto, ds)):
+        h.update(d[o:o+sz]); h.update(struct.pack('<I', sz))
+    return h.digest()
+
 def main(src, dst):
     b = bytearray(open(src, 'rb').read())
     if hashlib.sha256(b).hexdigest() != STOCK_BOOT_SHA:
@@ -53,6 +63,11 @@ def main(src, dst):
     assert len(stream) + 4 <= E - S, 'recompressed kernel does not fit'
     k[S:E] = stream + b'\0' * (E - S - len(stream))
     b[pg:pg+ks] = k
+    # The header 'id' is a SHA-1 over kernel, ramdisk, second, recovery_dtbo and
+    # dtb (each followed by its 32-bit size). Rockchip U-Boot checks it and refuses
+    # to boot on a mismatch (the box just sits on the logo), so it must be updated.
+    assert boot_id(STOCK := open(src, 'rb').read()) == STOCK[576:596], 'id algorithm mismatch'
+    b[576:608] = boot_id(b) + b'\0' * 12
     open(dst, 'wb').write(b)
     print(dst, hashlib.sha256(b).hexdigest())
 
