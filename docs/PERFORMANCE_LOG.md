@@ -21,3 +21,10 @@
 
 ## Step 2: compile apps now
 `device-scripts/tune2.sh` runs `cmd package bg-dexopt-job` immediately. `device-scripts/bench.sh` does 3 cold launches each of Home and Settings plus a RAM summary, run after a reboot.
+
+### Step 2 result (after reboot, 12 min uptime)
+- `bg-dexopt-job` finished in about 65 s. Android TV Home, TV Settings and the Play Store went from `run-from-apk`/`verify` to `speed-profile`. GMS and SystemUI stayed at `verify`.
+- **Settings cold launch:** 741 / 736 / 734 ms, down from 1179 ms at baseline (**about −37%**).
+- **Used RAM:** 815 MB, down from 1.0 GB after step 1.
+- **Home timing:** the first bench version measured 0 ms for Home, because the intent was delivered to the already-running launcher. `bench.sh` now opens Settings first so the Home launch is truly cold.
+- The box now has a static IP of 192.168.0.62, and all scripts use it.

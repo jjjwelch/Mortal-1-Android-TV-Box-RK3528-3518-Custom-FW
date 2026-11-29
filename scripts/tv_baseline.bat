@@ -1,6 +1,6 @@
 @echo off
 cd /d C:\platform-tools
-set IP=192.168.0.61:2025
+set IP=192.168.0.62:2025
 adb.exe connect %IP%
 set A=adb.exe -s %IP%
 set R=tv_baseline.txt

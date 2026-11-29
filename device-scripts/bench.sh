@@ -6,7 +6,8 @@ for app in home settings; do
   for i in 1 2 3; do
     input keyevent KEYCODE_HOME; sleep 4
     case $app in
-      home) v=$(launch home com.google.android.tvlauncher "-a android.intent.action.MAIN -c android.intent.category.HOME");;
+      home) am start -a android.settings.SETTINGS >/dev/null 2>&1; sleep 3
+            v=$(launch home com.google.android.tvlauncher "-a android.intent.action.MAIN -c android.intent.category.HOME");;
       settings) v=$(launch settings com.android.tv.settings "-a android.settings.SETTINGS");;
     esac
     t="$t $v"
