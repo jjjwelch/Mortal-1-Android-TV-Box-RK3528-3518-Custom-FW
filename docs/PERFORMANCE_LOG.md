@@ -12,3 +12,12 @@
 
 ## Step 1: default launcher
 `device-scripts/tune1.sh` sets Android TV Home (`com.google.android.tvlauncher`) as the default and removes Google TV (`launcherx`) and Leanback for the user (`pm uninstall --user 0`). `tune1_undo.sh` restores them with `install-existing`. `tools/clean_build.py` now also drops both launchers from `/system` in the next image build. Voice search is kept, by choice.
+
+### Step 1 result
+- Android TV Home is the default HOME. Google TV and Leanback were uninstalled for user 0.
+- **First-run timings (not comparable):** Home cold launch took 6364 ms (the launcher's first ever run). Settings took 1673 ms.
+- **Memory:** the TV launcher uses 100 MB PSS. `katniss:search` (62 MB) started alongside it. Used RAM is 1.0 GB.
+- **Note:** after the factory reset, apps aren't AOT-compiled yet and run under JIT until background dexopt runs.
+
+## Step 2: compile apps now
+`device-scripts/tune2.sh` runs `cmd package bg-dexopt-job` immediately. `device-scripts/bench.sh` does 3 cold launches each of Home and Settings plus a RAM summary, run after a reboot.
