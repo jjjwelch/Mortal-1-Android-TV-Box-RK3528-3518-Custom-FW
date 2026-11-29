@@ -85,3 +85,6 @@ The LP metadata is identical and both partitions pass `e2fsck`. sha256 `3050d96d
 
 ## super v2
 `custom_build.py` gained in-place `EDIT`s that keep the original mode, owner and label. `rk_scan_dvfs.sh` now writes `performance` instead of `interactive`. That's a one-line diff of the same size, still 0755 root:shell with label `rk-scandvfs_exec`. The redundant `init.mortal.perf.rc` was dropped. sha256 `0e145798e011d7dce5ceeddd23d23e07e4e5766043f2b4a82148ab3528677aef`.
+
+## super v3
+super v2 plus the GPU pinned at 800 MHz. The vendor `rk_scan_dvfs.sh` line `echo simple_ondemand > /sys/class/devfreq/ff700000.gpu/governor` becomes `performance`. The script diff is 2 lines (CPU and GPU governor), with mode 0755 root:shell and label `rk-scandvfs_exec` kept. Both partitions pass `e2fsck`, and the LP metadata is identical to stock. sha256 `07d9cffe2abea3e407f66fdd3c7c36a07433ab83e7c7753d1fff0fff8b69111d`.

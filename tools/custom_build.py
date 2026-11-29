@@ -31,6 +31,11 @@ EDIT = {
     ('/bin/rk_scan_dvfs.sh',
      'echo interactive > /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor',
      'echo performance > /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor'),
+    # ...and the GPU back to simple_ondemand, which keeps it at 700 MHz even at ~87% load.
+    # Pin it at its top stock OPP (800 MHz, stock voltage). See docs/CLOCKS.md.
+    ('/bin/rk_scan_dvfs.sh',
+     'echo simple_ondemand > /sys/class/devfreq/ff700000.gpu/governor',
+     'echo performance > /sys/class/devfreq/ff700000.gpu/governor'),
   ],
 }
 
