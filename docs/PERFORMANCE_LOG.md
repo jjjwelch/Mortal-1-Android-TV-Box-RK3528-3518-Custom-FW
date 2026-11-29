@@ -56,3 +56,23 @@ The governor setting only lasts until the next reboot. It will be made permanent
 - `kernel_memfix.py` now recomputes the id (and checks the algorithm against the stock image first), producing v2.
 - **Recovery:** the box can't boot, so the ADB route is out. Write `boot_memfix_v2.img` (or `stock_backup/boot.img`) at `0x0000C800` with RKDevTool over USB in loader mode.
 - **Lesson:** any future boot/recovery image edit must update the header id.
+
+### Step 4, v2 result (booted)
+- **/proc/meminfo:** MemTotal 2,047,704 kB (was 8,190,816). `dumpsys meminfo` Lost RAM went from 4.1 GB to 156 MB.
+- **A second fake showed up:** the zone managed pages total 1,523,416 kB (Normal 739,032 + HighMem 784,384), which matches `/proc/iomem` (about 1.5 GB). That's exactly **512 MB less** than MemTotal.
+- **Cause:** `si_meminfo()` (Image offset `0x2f4d74`). When totalram is between 1 GB and about 1.6 GB, it adds `0x20000` pages (512 MB) to totalram and freeram and sets a flag. `si_mem_available()` reads that flag and adds 512 MB to MemAvailable.
+- **Bench (interactive governor, 3 min uptime):** Home 2090 / 1576 / 1620 ms, Settings 752 / 760 / 736 ms, Used RAM 763 MB.
+
+### Step 4, v3: both fakes removed
+- `tools/kernel_memfix.py` now also changes `bls` to `b` at `0x2f4d8c`, so the fake branch is never taken and the flag stays 0.
+- The kernel differs from stock in 3 bytes. The recompressed stream fits with 5 bytes to spare, and the header id is recomputed.
+- boot image sha256: `fa15e4c769324a095017e26bda544b79a1131b84f8be25d83a20a10a99b846bc`
+- Expected after flashing: MemTotal of about 1,523,416 kB.
+
+## Step 5: custom super image v1
+`tools/custom_build.py`, built from stock `super.img`:
+- all clean-firmware removals
+- the Google TV and Leanback launchers removed from `/system`
+- a new `vendor/etc/init/init.mortal.perf.rc` (labelled `vendor_configs_file`) that sets the `performance` governor at `sys.boot_completed`, so the CPU boost now survives reboots
+
+The LP metadata is identical and both partitions pass `e2fsck`. sha256 `3050d96de5cd4a2699d23ebb63974d5e06c1167bd93a18d093e8253391707fb1` (log in `builds/`). Flash it at `super` (`0x001FD000`).

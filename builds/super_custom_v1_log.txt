@@ -1,0 +1,23 @@
+system: removed /system/bin/daemon12138
+system: removed /system/etc/init/vendor.daemon12138.rc
+system: removed /system/bin/preinstall.sh
+system: removed /system/preinstall
+system: removed /system/app/AppStore
+system: removed /system/app/AppStor-LG
+system: removed /system/app/ota
+system: removed /system/priv-app/ChihiUpdate
+system: removed /system/app/RKUpdateService
+system: removed /system/app/NFXAccessibility
+system: removed /system/priv-app/Netflix_shortcut
+system: removed /system/app/bt
+system: removed /system/app/ft
+system: removed /system/app/ftest
+system: removed /system/priv-app/StressTest
+system: removed /system/app/SkyRocketFly
+system: removed /system/priv-app/TVLauncherXPrebuilt
+system: removed /system/priv-app/LeanbackLauncher
+system: e2fsck exit 0
+vendor: removed /etc/init/init.box.rc
+vendor: added /etc/init/init.mortal.perf.rc
+vendor: e2fsck exit 0
+super_custom_v1.img sha256 3050d96de5cd4a2699d23ebb63974d5e06c1167bd93a18d093e8253391707fb1

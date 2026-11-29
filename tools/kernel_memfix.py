@@ -3,7 +3,10 @@
 
 The vendor kernel (Linux 6.1.118, 32-bit ARM, LZ4-compressed zImage) prints
 MemTotal and MemFree in /proc/meminfo as pages << 4 instead of pages << 2, so
-both read 4x too high (8 GB on a box with about 2 GB). In meminfo_proc_show the two
+both read 4x too high. On top of that, si_meminfo() adds 0x20000 pages
+(512 MB) to totalram and freeram whenever the real total is 1-1.6 GB and sets a
+flag that makes si_mem_available() add 512 MB too. On this 1.5 GB box that gave
+8 GB in /proc/meminfo. In meminfo_proc_show the two
 instructions are `lsl r2, r0, #4` (e1a02200) right before the
 show_val_kb/seq_put_decimal_ull_width calls for "MemTotal:" and "MemFree:".
 Every other field uses #2. This tool changes those two immediates to #2.
@@ -21,8 +24,11 @@ import struct, sys, hashlib
 import lz4.block
 
 STOCK_BOOT_SHA = '134d9c62868cbf6abba10cca541614c0ba0647fe7f962829cb777df3f803a736'
-PATCHES = {0x3a21a0: ('0022a0e1', '0021a0e1'),   # MemTotal
-           0x3a21d8: ('0022a0e1', '0021a0e1')}   # MemFree
+PATCHES = {0x3a21a0: ('0022a0e1', '0021a0e1'),   # meminfo_proc_show MemTotal: <<4 -> <<2
+           0x3a21d8: ('0022a0e1', '0021a0e1'),   # meminfo_proc_show MemFree:  <<4 -> <<2
+           0x2f4d8c: ('1000009a', '100000ea')}   # si_meminfo: 'bls normal' -> 'b normal'; never take the
+                                                  # +512 MB fake branch (1-1.6 GB boxes), so the fake flag
+                                                  # read by si_mem_available (+512 MB MemAvailable) stays 0
 CHUNK = 8 << 20
 
 def boot_id(d):
