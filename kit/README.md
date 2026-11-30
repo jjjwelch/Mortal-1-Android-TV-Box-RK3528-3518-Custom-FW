@@ -9,7 +9,7 @@ It doesn't contain Google's apps or the box maker's software. Those come from yo
 | File | What it does |
 |---|---|
 | `1_backup_box.bat` | Copies your box's original software into `stock_backup\` (needs Network debugging on). |
-| `2_build_firmware.bat` | Checks your backup, applies the patches, checks the result is identical to the tested firmware, and makes `MortalT1_CustomFW_v1.0\`. |
+| `2_build_firmware.bat` | Checks your backup, applies the patches, checks the result is identical to the tested firmware, and makes `MortalT1_CustomFW_v1.1\`. |
 | `build_firmware.py` | The builder (Python 3, standard library only). |
 
 **Safety checks:**

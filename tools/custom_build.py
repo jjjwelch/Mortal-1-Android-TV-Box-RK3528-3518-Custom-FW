@@ -15,6 +15,9 @@ REMOVE = {
     '/system/app/NFXAccessibility', '/system/priv-app/Netflix_shortcut', '/system/app/bt',  # disguised apps
     '/system/app/ft', '/system/app/ftest', '/system/priv-app/StressTest', '/system/app/SkyRocketFly',  # factory test apps
     '/system/priv-app/TVLauncherXPrebuilt', '/system/priv-app/LeanbackLauncher',  # unused launchers (Android TV Home is the default)
+    '/system/app/ExactCalculator', '/system/app/Camera2',                 # Calculator, Camera (the box has no camera)
+    '/system/priv-app/MediaCenter', '/system/priv-app/DLNA',              # Rockchip "Media Center" and "Home Media Center" (DLNA)
+    '/system/app/switch', '/system/app/WifiDisplay',                      # vendor "Dynamic UI" launcher switcher, Rockchip Wi-Fi Display
   ],
   'vendor': ['/etc/init/init.box.rc'],                                     # starts preinstall.sh
 }

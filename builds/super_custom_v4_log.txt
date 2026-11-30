@@ -1,0 +1,30 @@
+system: removed /system/bin/daemon12138
+system: removed /system/etc/init/vendor.daemon12138.rc
+system: removed /system/bin/preinstall.sh
+system: removed /system/preinstall
+system: removed /system/app/AppStore
+system: removed /system/app/AppStor-LG
+system: removed /system/app/ota
+system: removed /system/priv-app/ChihiUpdate
+system: removed /system/app/RKUpdateService
+system: removed /system/app/NFXAccessibility
+system: removed /system/priv-app/Netflix_shortcut
+system: removed /system/app/bt
+system: removed /system/app/ft
+system: removed /system/app/ftest
+system: removed /system/priv-app/StressTest
+system: removed /system/app/SkyRocketFly
+system: removed /system/priv-app/TVLauncherXPrebuilt
+system: removed /system/priv-app/LeanbackLauncher
+system: removed /system/app/ExactCalculator
+system: removed /system/app/Camera2
+system: removed /system/priv-app/MediaCenter
+system: removed /system/priv-app/DLNA
+system: removed /system/app/switch
+system: removed /system/app/WifiDisplay
+system: e2fsck exit 0
+vendor: removed /etc/init/init.box.rc
+vendor: edited /bin/rk_scan_dvfs.sh
+vendor: edited /bin/rk_scan_dvfs.sh
+vendor: e2fsck exit 0
+super_custom_v4.img sha256 7bfa65419762dad7b9086f187929124db31d640d1f5d5e0db4b26b73dad593f8
