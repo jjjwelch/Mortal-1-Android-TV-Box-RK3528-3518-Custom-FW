@@ -78,8 +78,6 @@ The box has a secret mode where it listens to the PC instead of starting Android
 6. Open **RKDevTool**. At the bottom it should say **"Found One LOADER Device"** or **"Found One MASKROM Device"**. Either one is fine. 🎉
 
 **Nothing found?**
-- Try the other USB port.
-- Try holding the button longer.
 - Check the driver is installed (restart the PC after installing it).
 
 ---
@@ -124,23 +122,19 @@ You can add a row by right-clicking the table and choosing **Add Item**.
 
 1. Unplug the USB cable, then unplug and replug the box's power.
 2. The first start goes into a **recovery screen** by itself and wipes the old user data. It does this on purpose, to clean out anything the old software left behind.
-3. Then Android starts and you get the normal setup screens. The first start can take a few minutes. Be patient. ⏳
+3. Then Android starts and you get the normal setup screens. The first start can take a few minutes. Be patient.
 
 ---
 
-## Step 6: make it yours
-
-- Install your apps (Netflix, YouTube, and so on) from the **Play Store**. Apps from the Play Store get checked and updated automatically. Apps from random websites don't.
-- **Don't** install "free TV" apps from unknown app stores. That's exactly how the original box got infected.
-- Want the sci-fi star-map home screen? See [Mortal-1-Custom-TV-Launcher](https://github.com/jjjwelch/Mortal-1-Custom-TV-Launcher).
-- If you turn on **Network debugging** for any reason, **turn it off again** when you're done. While it's on, anyone on your Wi-Fi could control the box.
-
+## Step 6: Test
+-  See [Mortal-1-Custom-TV-Launcher](https://github.com/jjjwelch/Mortal-1-Custom-TV-Launcher) for a custom launcher.
+-  
 ---
 
-## Uh-oh: something went wrong
+## Something went wrong
 
 **The box won't start** (black screen, or stuck on the logo):
-1. Go back to **Step 2** and get into flashing mode again.
+1. Go back to **Step 2** and get into flashing mode. (You can get into maskrom mode by plugging and un-plugging quickly the usb cable, sometimes by un-plugging it barely. The timing has to be just right so keep trying)
 2. Click **Advanced Function**. Next to **Boot**, pick `ddr/loaders/MiniLoader_RK3528_lp3_780MHz.bin` (the safe-speed loader from this repo) and click **Download**.
 3. Flash again (Step 3), but use the 780 MHz loader as the **Loader** row.
 
