@@ -30,3 +30,8 @@ All three loaders (780, 852, 933) report **Download Boot success** in MASKROM. D
 - `scripts/ddr_flash.sh` (run on the box as root through `tv_ddr_flash_<freq>.bat`) writes the idblock **only to the first IDB copy** (sector 64). It checks the file sha256 and reports the current and backup copies, then does a readback check. The other 4 copies stay stock.
 - `scripts/ddr_test.sh start|status|stop` runs `memtester 380M 10` detached on the box and reports the DDR frequency, temperature, loops completed and failures.
 - **Recovery:** MASKROM → RKDevTool with `MiniLoader_RK3528_lp3_780MHz.bin`, then write `idblock_lp3_780MHz.img` at 0x40. Or, if the box still boots, run `tv_ddr_flash_780.bat`.
+
+### Step 3 result (in progress)
+- `idblock_lp3_933MHz.img` was written to sector 64 over ADB and the **box booted**.
+- The kernel DMC now offers **324 / 528 / 780 / 928 MHz** and runs at 928 MHz (the PLL's nearest point to the requested 933 MHz).
+- `memtester 380M 10` started at 19:06 with MemAvailable at 519 MB, SoC at 45.5 °C.
