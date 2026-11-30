@@ -1,0 +1,12 @@
+# Mortal T1 (XR8223518K-V1.0, RK3518) custom firmware: clean + tuned Android 14
+# NAME          Relative path
+package-file    package-file
+bootloader      Image/MiniLoaderAll.bin
+parameter       Image/parameter.txt
+uboot           Image/uboot.img
+misc            Image/misc.img
+dtbo            Image/dtbo.img
+vbmeta          Image/vbmeta.img
+boot            Image/boot.img
+recovery        Image/recovery.img
+super           Image/super.img
