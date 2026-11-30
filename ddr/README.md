@@ -31,7 +31,9 @@ All three loaders (780, 852, 933) report **Download Boot success** in MASKROM. D
 - `scripts/ddr_test.sh start|status|stop` runs `memtester 380M 10` detached on the box and reports the DDR frequency, temperature, loops completed and failures.
 - **Recovery:** MASKROM → RKDevTool with `MiniLoader_RK3528_lp3_780MHz.bin`, then write `idblock_lp3_780MHz.img` at 0x40. Or, if the box still boots, run `tv_ddr_flash_780.bat`.
 
-### Step 3 result (in progress)
+### Step 3 result: PASS at 928 MHz
 - `idblock_lp3_933MHz.img` was written to sector 64 over ADB and the **box booted**.
 - The kernel DMC now offers **324 / 528 / 780 / 928 MHz** and runs at 928 MHz (the PLL's nearest point to the requested 933 MHz).
 - `memtester 380M 10` started at 19:06 with MemAvailable at 519 MB, SoC at 45.5 °C.
+- **memtester 380M × 10 loops: all 10 completed, 0 failures** (all 17 tests ok on every loop). It finished in about 1 h. The SoC was at 55.5 °C at the end.
+- **Decision:** keep LPDDR3 at 928 MHz. IDB copies 2–5 (sectors 1088/2112/3136/4160) stay stock at 780 MHz as untouched fallbacks.
