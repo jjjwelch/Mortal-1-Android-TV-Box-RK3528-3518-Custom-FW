@@ -1,12 +1,12 @@
-# Firmware v1.2 (folder package for RKDevTool)
+# Firmware v1.3 (folder package for RKDevTool)
 
 | Image | Source | sha256 |
 |---|---|---|
 | MiniLoaderAll.bin | `ddr/loaders/MiniLoader_RK3528_lp3_933MHz.bin` (stock DDR v1.11 @ 928 MHz + stock SPL) | 6ffe2965… |
 | uboot, dtbo, vbmeta, recovery | stock dump | as in `stock_sha256` |
 | misc | stock dump: Rockchip `boot-recovery` / `--wipe_all` at 0x4000, so the first boot factory-resets | 485628a1… |
-| boot | `boot_memfix_v3.img` (kernel RAM fakes removed, header id fixed) | fa15e4c7… |
-| super | `super_custom_v5.img` (malware removed, unused vendor apps removed, Mortal-1 launcher as the only home screen, CPU and GPU at performance) | a8402850… |
+| boot | `boot_memfix_logo_v4.img` (kernel RAM fakes removed, Starport boot logos, header id fixed) | dfaf70b6… |
+| super | `super_custom_v6.img` (malware removed, unused vendor apps and ringtones removed, Mortal-1 launcher as the only home screen, Starport boot video, CPU and GPU at performance) | 460a08ff… |
 
 **Deliberately not included:**
 - `security`: Rockchip secure storage (`SSKR`), specific to each device.
@@ -18,7 +18,7 @@
 The partition table (`parameter.txt`) is taken from the stock GPT.
 
 ## Packaging decision
-No update.img was built: the official packers (`afptool`, `rkImageMaker`) couldn't be fetched because gitlab.com is blocked here, so the user chose the folder format. The folder is `MortalT1_CustomFW_v1.2/` with `Image/`, `package-file`, `SHA256SUMS` and `FLASHING.txt`. `package-file` and `parameter.txt` are ready if an update.img is packed later.
+No update.img was built: the official packers (`afptool`, `rkImageMaker`) couldn't be fetched because gitlab.com is blocked here, so the user chose the folder format. The folder is `MortalT1_CustomFW_v1.3/` with `Image/`, `package-file`, `SHA256SUMS` and `FLASHING.txt`. `package-file` and `parameter.txt` are ready if an update.img is packed later.
 
 ## Flash (RKDevTool → Download Image, MASKROM or LOADER mode)
 | Address | Name | File |

@@ -22,9 +22,11 @@ REMOVE = {
     '/system/app/setkey',                                                 # vendor "Apps" drawer (com.liajt.setkey), starts itself at boot
   ],
   'vendor': ['/etc/init/init.box.rc'],                                     # starts preinstall.sh
+  'product': ['/media/audio/ringtones'],                                   # 5.9 MB of phone ringtones (makes room for the boot video)
 }
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+BOOT_VIDEO = os.environ.get('MORTAL1_BOOT_VIDEO', os.path.join(HERE, '..', 'bootanim', 'bootanimation.ts'))
 LAUNCHER_APK = os.environ.get('MORTAL1_LAUNCHER_APK', os.path.join(HERE, '..', 'firmware', 'apps', 'Mortal1-Launcher.apk'))
 
 # Folders created in the image: partition -> [(path, selinux label)]
@@ -37,6 +39,8 @@ ADD = {
   # the Mortal-1 launcher becomes the built-in (and only) home screen; later builds update it like any app
   'system': [('/system/app/Mortal1Launcher/Mortal1Launcher.apk', lambda: open(LAUNCHER_APK, 'rb').read(),
               'u:object_r:system_file:s0')],
+  # Mortal-1 boot video (see bootanim/), replacing the Google TV one
+  'product': [('/media/bootanimation.ts', lambda: open(BOOT_VIDEO, 'rb').read(), 'u:object_r:system_file:s0')],
 }
 
 # In-place text edits: partition -> [(path, old text, new text)]. Mode, owner and

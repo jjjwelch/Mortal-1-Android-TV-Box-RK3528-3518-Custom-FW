@@ -2,3 +2,4 @@
 *.img.xz
 build/
 out/
+__pycache__/
