@@ -88,3 +88,16 @@ The LP metadata is identical and both partitions pass `e2fsck`. sha256 `3050d96d
 
 ## super v3
 super v2 plus the GPU pinned at 800 MHz. The vendor `rk_scan_dvfs.sh` line `echo simple_ondemand > /sys/class/devfreq/ff700000.gpu/governor` becomes `performance`. The script diff is 2 lines (CPU and GPU governor), with mode 0755 root:shell and label `rk-scandvfs_exec` kept. Both partitions pass `e2fsck`, and the LP metadata is identical to stock. sha256 `07d9cffe2abea3e407f66fdd3c7c36a07433ab83e7c7753d1fff0fff8b69111d`.
+
+## After the DDR change (LPDDR3 780 → 928 MHz), 3 min uptime
+- **Home cold launch:** 1640 / 1396 / 1444 ms (avg about 1493). Before the DDR change it was 1986 / 1591 / 1585 (avg about 1721): **−13%**.
+- **Settings cold launch:** 655 / 640 / 636 ms (avg about 644). Before it was 680 / 731 / 704 (avg about 705): **−9%**.
+- **Used RAM:** 783 MB. **Temperature:** 46.6 °C. **CPU:** performance at 1416 MHz.
+
+### Overall versus the original baseline (clean firmware, before tuning)
+| | Baseline | Now | Change |
+|---|---|---|---|
+| Settings cold launch | 1179 ms | ~644 ms | **−45%** |
+| Home cold launch | ~1814 ms (first valid measurement) | ~1493 ms | **−18%** |
+| Reported RAM | 8 GB (fake) | 1.52 GB (real) | fixed |
+| DDR | 780 MHz | 928 MHz | +19% bandwidth |
