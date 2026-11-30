@@ -49,20 +49,25 @@ That runs the memory at the original safe speed.
 | A Windows PC | Runs the flashing program. |
 | A **USB-A to USB-A cable** (both ends the big flat plug) | Connects the PC to the box. A normal phone cable won't work. |
 | **RKDevTool** (Rockchip's flashing program) and **DriverAssitant** (Rockchip's USB driver, and yes, that's how they spell it) | RKDevTool writes the firmware. The driver lets Windows talk to the box. Get both from Rockchip or a board maker's download page. Install the driver once, then restart the PC. |
-| The **firmware folder** `MortalT1_CustomFW_v1.0` | The firmware itself (2.6 GB, too big to store on GitHub). |
+| **Python 3** (free, from python.org; tick *"Add python.exe to PATH"* when installing) | Builds the firmware from your own box's backup. |
+| **adb** (Google's free "Android SDK Platform-Tools" for Windows) | Lets the PC talk to the box over Wi-Fi to make the backup. |
+| The **kit**: download `Mortal-1-Kit-v1.0.zip` from this repo's **Releases** page (right side of the GitHub page) and unzip it | Our changes, plus the two helper scripts. |
 | A toothpick or paperclip | To press the hidden button. |
 
 ---
 
-## Step 1 (recommended): save a copy of the original software
+## Step 1: back up your box, then build your firmware
 
-This is like taking a photo of a LEGO model before you take it apart: you can always build it back. It only works while the box still has its original software.
+**Why can't I just download the firmware?** The finished firmware would include Google's apps (Play Store and so on). Google only lets TV makers hand those out, so we can't post them. Instead, the kit **builds the firmware from your own box's software**, like a recipe that uses ingredients you already have. You end up with exactly the same result, byte for byte.
 
-1. On the box, turn on **Developer options** and **Network debugging**. Note the box's IP address and port (for example `192.168.0.59:2025`).
-2. Use `tv_backup.bat` from the companion repo [Mortal-1-Android-TV-Box-RK3528-3518-Clean-FW](https://github.com/jjjwelch/Mortal-1-Android-TV-Box-RK3528-3518-Clean-FW) (put your box's IP in it).
-3. Keep the `stock_backup` folder it makes somewhere safe.
+1. Put `adb.exe` (from Platform-Tools) in the unzipped kit folder, next to `1_backup_box.bat`.
+2. On the box, turn on **Developer options** (Settings → System → About → press **Android TV OS build** 7 times), then **Developer options → Network debugging**. Write down the address it shows, like `192.168.0.59:2025`.
+3. Double-click **`1_backup_box.bat`** and type that address. The box may ask "Allow debugging?". Say **Allow**. ☕ The backup takes 10–20 minutes.
+4. Double-click **`2_build_firmware.bat`**. It checks your backup, builds your firmware, and checks the result is *exactly* the tested firmware. When it says **DONE**, you have a folder called `MortalT1_CustomFW_v1.0`.
+   - It stops if your box has a different software version. Nothing gets built, and nothing is broken.
+   - If your box's original memory setup is different from ours, it uses the safe original memory speed automatically.
 
-The backup contains the box's original hidden spy program. **Don't share it or put it back on a box** unless you're restoring that exact box.
+**Keep the `stock_backup` folder safe and private!** It's your "undo" button. It also holds your box's own secret keys and the original malware, so **never share it**.
 
 ---
 
@@ -153,5 +158,6 @@ You can add a row by right-clicking the table and choosing **Add Item**.
 | `tools/kernel_memfix.py` | Removes the kernel's two fake-RAM tricks (3 bytes!) and fixes the boot image checksum. |
 | `tools/custom_build.py` | Builds the clean, tuned system image from an original `super.img`. |
 | `firmware/` | Exactly which files go into the firmware folder and why. |
+| `kit/` | The build-it-yourself kit: backup script, builder and patches (`tools/make_patch.py` makes the patches). |
 
 The malware investigation and the first clean-up are in the companion repo [Mortal-1-Android-TV-Box-RK3528-3518-Clean-FW](https://github.com/jjjwelch/Mortal-1-Android-TV-Box-RK3528-3518-Clean-FW).
