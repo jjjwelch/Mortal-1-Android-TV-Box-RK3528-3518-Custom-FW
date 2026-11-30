@@ -11,9 +11,9 @@ This firmware removes the bad stuff, tells the truth about the hardware, and tun
 
 | | Original box | With this firmware |
 |---|---|---|
-| Hidden spy/proxy program | Yes 😬 | **Gone** |
+| Hidden spy/proxy program | Yes | **Gone** |
 | Pirate apps installed on first boot | Yes | **Gone** |
-| RAM it *says* it has | 8 GB (a lie) | **1.5 GB (the truth)** |
+| RAM it *says* it has | 8 GB | **1.5 GB** |
 | Memory speed | 780 MHz | **928 MHz** |
 | Graphics chip speed | mostly 700 MHz | **800 MHz** |
 | Opening Settings | 1.18 s | **0.64 s** |
@@ -24,8 +24,8 @@ This firmware removes the bad stuff, tells the truth about the hardware, and tun
 
 Firmware is like a key cut for one exact lock. On the wrong box it can stop the box from starting at all. So check first.
 
-1. **Open the box** (a few clips or screws) and look at the green circuit board.
-2. Look for these words printed on the board and on the chips:
+1. **Open the box** and look at the circuit board.
+2. Look for these words printed on the board and on the chips (Careful not to damage the thermal pad):
    - Board: **`XR8223518K-V1.0`**
    - Main chip: **`RK3518`**
    - Memory chip: **`SK hynix H9TQ64AAETAC`**
