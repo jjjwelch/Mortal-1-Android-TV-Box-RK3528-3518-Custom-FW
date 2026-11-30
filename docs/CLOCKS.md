@@ -41,3 +41,7 @@ Janky-frame % per round (frame-time percentiles weren't captured: the awk also m
 - **Settings list:** no benefit. Jank falls over time regardless of governor, which is a warm-up effect.
 - **Temperature:** 53.8–56.6 °C over the whole run, with no measurable difference between the governors.
 - **Conclusion:** pinning the GPU at 800 MHz (a stock OPP at the stock voltage) gives a modest improvement on the graphics-heavy screen and no downside, so it goes into the next super build. The GPU isn't the main bottleneck. The launcher and CPU are.
+
+## Final state (super v3 + DDR 928 MHz), confirmed by `devfreq_check.sh`
+- **GPU:** `performance`, 800 MHz. **DDR:** 928 MHz (`dmc_ondemand`, held at max). **CPU:** `performance`, 1416 MHz.
+- **GPU load during the same UI workload:** 0–12%, down from 53–87% at 700 MHz with DDR at 780 MHz. With the faster GPU clock and the higher memory bandwidth, the GPU now has plenty of headroom, so UI rendering on this box was largely limited by memory bandwidth and clock.
