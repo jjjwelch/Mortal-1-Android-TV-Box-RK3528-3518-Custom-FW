@@ -1,0 +1,22 @@
+## Mortal-1 Custom Firmware v1.0 — build-it-yourself kit
+
+Clean, honest and tuned Android 14 for the **Mortal T1** TV box (board `XR8223518K-V1.0`, RK3518).
+
+**What changes on your box**
+- **Removed:** the hidden `daemon12138` proxy/botnet service, the first-boot pirate-app installer, the hidden app stores and updaters, and the disguised system apps.
+- **Fixed:** the kernel's fake RAM (8 GB → the real 1.5 GB).
+- **Faster:** CPU and GPU at full speed, memory at 928 MHz (tested with memtester: 10/10 passes).
+- **Results:** Settings opens 45% faster and the home screen 18% faster.
+
+**Why it's a kit and not a download**
+The finished firmware would contain Google's apps, which we can't redistribute. This kit builds the firmware from **your own box's backup**. It contains only our changes:
+- an 11 KB system patch
+- the 8.5 MB patched (GPL) kernel
+- memory loaders
+- the partition table
+
+The builder checks that the result is **byte-identical** to the tested firmware.
+
+**How to use it:** follow the step-by-step guide in the [README](https://github.com/jjjwelch/Mortal-1-Android-TV-Box-RK3528-3518-Custom-FW#readme).
+
+The zip's sha256 is in `Mortal-1-Kit-v1.0.zip.sha256`, attached to this release.

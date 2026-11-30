@@ -1,0 +1,44 @@
+name: Release kit
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check kit patches and loaders
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, struct
+          for name, src, dst in (('boot', '134d9c62', 'fa15e4c7'), ('super', 'af2667ce', '07d9cffe')):
+              d = open(f'kit/patches/{name}.m1patch', 'rb').read()
+              assert d[:8] == b'M1PATCH1'
+              h = json.loads(d[12:12 + struct.unpack_from('<I', d, 8)[0]])
+              assert h['source_sha256'].startswith(src) and h['target_sha256'].startswith(dst), name
+              print(name, 'patch OK', len(h['runs']), 'runs')
+          PY
+
+      - name: Zip kit
+        run: |
+          VER="${GITHUB_REF_NAME}"
+          case "$VER" in v*) ;; *) VER=v1.0 ;; esac
+          echo "VER=$VER" >> "$GITHUB_ENV"
+          (cd kit && zip -qr "../Mortal-1-Kit-$VER.zip" . -x 'RELEASE_NOTES.md')
+          sha256sum "Mortal-1-Kit-$VER.zip" | tee "Mortal-1-Kit-$VER.zip.sha256"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete "$VER" --yes || true
+          gh release create "$VER" "Mortal-1-Kit-$VER.zip" "Mortal-1-Kit-$VER.zip.sha256" \
+            --title "Mortal-1 Custom Firmware $VER (build-it-yourself kit)" \
+            --notes-file kit/RELEASE_NOTES.md --latest
