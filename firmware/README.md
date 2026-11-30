@@ -1,4 +1,4 @@
-# Firmware v1.0 (single update.img)
+# Firmware v1.0 (folder package for RKDevTool)
 
 | Image | Source | sha256 |
 |---|---|---|
@@ -16,3 +16,19 @@
 - `cache`, `metadata`, `userdata`: reformatted by the wipe.
 
 The partition table (`parameter.txt`) is taken from the stock GPT.
+
+## Packaging decision
+No update.img was built: the official packers (`afptool`, `rkImageMaker`) couldn't be fetched because gitlab.com is blocked here, so the user chose the folder format. The folder is `MortalT1_CustomFW_v1.0/` with `Image/`, `package-file`, `SHA256SUMS` and `FLASHING.txt`. `package-file` and `parameter.txt` are ready if an update.img is packed later.
+
+## Flash (RKDevTool → Download Image, MASKROM or LOADER mode)
+| Address | Name | File |
+|---|---|---|
+| 0x00000000 | Loader | Image/MiniLoaderAll.bin |
+| 0x00000000 | Parameter | Image/parameter.txt |
+| 0x00004000 | uboot | Image/uboot.img |
+| 0x00008000 | misc | Image/misc.img (factory reset on first boot) |
+| 0x0000A000 | dtbo | Image/dtbo.img |
+| 0x0000C000 | vbmeta | Image/vbmeta.img |
+| 0x0000C800 | boot | Image/boot.img |
+| 0x0002C800 | recovery | Image/recovery.img |
+| 0x001FD000 | super | Image/super.img |
