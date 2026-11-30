@@ -18,12 +18,26 @@ REMOVE = {
     '/system/app/ExactCalculator', '/system/app/Camera2',                 # Calculator, Camera (the box has no camera)
     '/system/priv-app/MediaCenter', '/system/priv-app/DLNA',              # Rockchip "Media Center" and "Home Media Center" (DLNA)
     '/system/app/switch', '/system/app/WifiDisplay',                      # vendor "Dynamic UI" launcher switcher, Rockchip Wi-Fi Display
+    '/system/priv-app/TVLauncher',                                        # Android TV Home: replaced by the Mortal-1 launcher (added below)
+    '/system/app/setkey',                                                 # vendor "Apps" drawer (com.liajt.setkey), starts itself at boot
   ],
   'vendor': ['/etc/init/init.box.rc'],                                     # starts preinstall.sh
 }
 
-# Files added to the image: partition -> [(path, content, selinux label)]
-ADD = {}
+HERE = os.path.dirname(os.path.abspath(__file__))
+LAUNCHER_APK = os.environ.get('MORTAL1_LAUNCHER_APK', os.path.join(HERE, '..', 'firmware', 'apps', 'Mortal1-Launcher.apk'))
+
+# Folders created in the image: partition -> [(path, selinux label)]
+ADD_DIRS = {
+  'system': [('/system/app/Mortal1Launcher', 'u:object_r:system_file:s0')],
+}
+
+# Files added to the image: partition -> [(path, content (str or bytes, or a callable returning one), selinux label)]
+ADD = {
+  # the Mortal-1 launcher becomes the built-in (and only) home screen; later builds update it like any app
+  'system': [('/system/app/Mortal1Launcher/Mortal1Launcher.apk', lambda: open(LAUNCHER_APK, 'rb').read(),
+              'u:object_r:system_file:s0')],
+}
 
 # In-place text edits: partition -> [(path, old text, new text)]. Mode, owner and
 # SELinux label of the original file are kept.
@@ -52,15 +66,27 @@ def edit_file(img, path, old, new, work):
     if old not in content: return False
     return add_file(img, path, content.replace(old, new), label, work, mode, uid, gid)
 
+def add_dir(img, path, label, work):
+    lab = os.path.join(work, 'label.tmp')
+    open(lab, 'wb').write(label.encode() + b'\0')
+    if not exists(img, path): dfs(img, f'mkdir {path}', True)
+    for field, val in (('mode', '040755'), ('uid', '0'), ('gid', '0')):
+        dfs(img, f'set_inode_field {path} {field} {val}', True)
+    dfs(img, f'ea_set -f {lab} {path} security.selinux', True)
+    return is_dir(img, path) and label in dfs(img, f'ea_list {path}')
+
 def add_file(img, path, content, label, work, mode='0644', uid='0', gid='0'):
     tmp = os.path.join(work, 'add.tmp'); lab = os.path.join(work, 'label.tmp')
-    open(tmp, 'w').write(content); open(lab, 'wb').write(label.encode() + b'\0')
+    if callable(content): content = content()
+    open(tmp, 'wb').write(content if isinstance(content, bytes) else content.encode()); open(lab, 'wb').write(label.encode() + b'\0')
     if exists(img, path): dfs(img, f'rm {path}', True)
     dfs(img, f'write {tmp} {path}', True)
     for field, val in (('mode', '0100' + mode[-3:]), ('uid', uid), ('gid', gid)):
         dfs(img, f'set_inode_field {path} {field} {val}', True)
     dfs(img, f'ea_set -f {lab} {path} security.selinux', True)
-    ok = content == dfs(img, f'cat {path}') and label in dfs(img, f'ea_list {path}')
+    dump = os.path.join(work, 'check.tmp')
+    dfs(img, f'dump {path} {dump}')
+    ok = open(dump, 'rb').read() == open(tmp, 'rb').read() and label in dfs(img, f'ea_list {path}')
     return ok
 
 def dfs(img, cmd, write=False):
@@ -102,7 +128,7 @@ def main(src, work, dst):
     log = []
     with open(src, 'rb') as f:
         parts = lp_parts(f)
-        for name in sorted(set(REMOVE) | set(ADD) | set(EDIT)):
+        for name in sorted(set(REMOVE) | set(ADD) | set(EDIT) | set(ADD_DIRS)):
             (sectors, ttype, start, _), = parts[name]
             img = os.path.join(work, name + '.img')
             f.seek(start*512)
@@ -118,13 +144,15 @@ def main(src, work, dst):
                     log.append(f'{name}: not present {p}')
             for path, old, new in EDIT.get(name, []):
                 log.append(f'{name}: edited {path}' if edit_file(img, path, old, new, work) else f'{name}: FAILED to edit {path}')
+            for path, label in ADD_DIRS.get(name, []):
+                log.append(f'{name}: added dir {path}' if add_dir(img, path, label, work) else f'{name}: FAILED to add dir {path}')
             for path, content, label in ADD.get(name, []):
                 log.append(f'{name}: added {path}' if add_file(img, path, content, label, work) else f'{name}: FAILED to add {path}')
             fsck = subprocess.run(['e2fsck', '-fn', img], capture_output=True, text=True)
             log.append(f'{name}: e2fsck exit {fsck.returncode}')
     shutil.copyfile(src, dst)
     with open(dst, 'r+b') as o:
-        for name in sorted(set(REMOVE) | set(ADD) | set(EDIT)):
+        for name in sorted(set(REMOVE) | set(ADD) | set(EDIT) | set(ADD_DIRS)):
             (sectors, ttype, start, _), = parts[name]
             data = open(os.path.join(work, name + '.img'), 'rb').read()
             assert len(data) == sectors*512

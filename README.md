@@ -51,7 +51,7 @@ That runs the memory at the original safe speed.
 | **RKDevTool** (Rockchip's flashing program) and **DriverAssitant** (Rockchip's USB driver, and yes, that's how they spell it) | RKDevTool writes the firmware. The driver lets Windows talk to the box. Get both from Rockchip or a board maker's download page. Install the driver once, then restart the PC. |
 | **Python 3** (free, from python.org; tick *"Add python.exe to PATH"* when installing) | Builds the firmware from your own box's backup. |
 | **adb** (Google's free "Android SDK Platform-Tools" for Windows) | Lets the PC talk to the box over Wi-Fi to make the backup. |
-| The **kit**: download `Mortal-1-Kit-v1.1.zip` from this repo's **Releases** page (right side of the GitHub page) and unzip it | Our changes, plus the two helper scripts. |
+| The **kit**: download `Mortal-1-Kit-v1.2.zip` from this repo's **Releases** page (right side of the GitHub page) and unzip it | Our changes, plus the two helper scripts. |
 | A toothpick or paperclip | To press the hidden button. |
 
 ---
@@ -63,7 +63,7 @@ That runs the memory at the original safe speed.
 1. Put `adb.exe` (from Platform-Tools) in the unzipped kit folder, next to `1_backup_box.bat`.
 2. On the box, turn on **Developer options** (Settings → System → About → press **Android TV OS build** 7 times), then **Developer options → Network debugging**. Write down the address it shows, like `192.168.0.59:2025`.
 3. Double-click **`1_backup_box.bat`** and type that address. The box may ask "Allow debugging?". Say **Allow**. ☕ The backup takes 10–20 minutes.
-4. Double-click **`2_build_firmware.bat`**. It checks your backup, builds your firmware, and checks the result is *exactly* the tested firmware. When it says **DONE**, you have a folder called `MortalT1_CustomFW_v1.1`.
+4. Double-click **`2_build_firmware.bat`**. It checks your backup, builds your firmware, and checks the result is *exactly* the tested firmware. When it says **DONE**, you have a folder called `MortalT1_CustomFW_v1.2`.
    - It stops if your box has a different software version. Nothing gets built, and nothing is broken.
    - If your box's original memory setup is different from ours, it uses the safe original memory speed automatically.
 
@@ -132,7 +132,7 @@ You can add a row by right-clicking the table and choosing **Add Item**.
 ---
 
 ## Step 6: Test
--  See [Mortal-1-Custom-TV-Launcher](https://github.com/jjjwelch/Mortal-1-Custom-TV-Launcher) for a custom launcher.
+-  The home screen is the [Mortal-1 sci-fi launcher](https://github.com/jjjwelch/Mortal-1-Custom-TV-Launcher), built in. For its glitch icons, also install the Glitch Reflections TV icon pack; newer launcher builds install over the built-in one with `tv_launcher_install.bat`.
 -  
 ---
 
