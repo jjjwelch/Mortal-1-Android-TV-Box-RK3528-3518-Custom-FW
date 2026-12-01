@@ -34,12 +34,28 @@ OVERLAY_CONFIG = '''<?xml version="1.0" encoding="utf-8"?>
     <overlay package="dev.mortal1.settingsoverlay" enabled="true" mutable="true" />
 </config>
 '''
+# Font names TV Settings asks for but this box doesn't have (Google Sans): give them the launcher's light
+# Roboto (the system's variable Roboto at weight 300; medium -> 400). Paths are relative to /product/fonts/.
+FONTS_CUSTOMIZATION = '''<?xml version="1.0" encoding="utf-8"?>
+<!-- Mortal-1: map Google Sans family names to light Roboto, to match the launcher. -->
+<fonts-modification version="1">
+''' + ''.join(f'''    <family customizationType="new-named-family" name="{name}">
+        <font weight="400" style="normal">../../system/fonts/Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="0" />
+            <axis tag="wdth" stylevalue="100" />
+            <axis tag="wght" stylevalue="{w}" />
+        </font>
+    </family>
+''' for name, w in (('google-sans', 300), ('google-sans-text', 300),
+                    ('google-sans-medium', 400), ('google-sans-text-medium', 400))) + '''</fonts-modification>
+'''
 LAUNCHER_APK = os.environ.get('MORTAL1_LAUNCHER_APK', os.path.join(HERE, '..', 'firmware', 'apps', 'Mortal1-Launcher.apk'))
 
 # Folders created in the image: partition -> [(path, selinux label)]
 ADD_DIRS = {
   'system': [('/system/app/Mortal1Launcher', 'u:object_r:system_file:s0')],
-  'product': [('/overlay/config', 'u:object_r:system_file:s0')],
+  'product': [('/overlay/config', 'u:object_r:system_file:s0'),
+              ('/fonts', 'u:object_r:system_file:s0')],             # base dir for fonts_customization paths
 }
 
 # Files added to the image: partition -> [(path, content (str or bytes, or a callable returning one), selinux label)]
@@ -51,7 +67,8 @@ ADD = {
   'product': [('/media/bootanimation.ts', lambda: open(BOOT_VIDEO, 'rb').read(), 'u:object_r:system_file:s0'),
               # Settings theme: a resource overlay for TV Settings (only allowed when preinstalled)
               ('/overlay/Mortal1SettingsTheme.apk', lambda: open(SETTINGS_THEME_APK, 'rb').read(), 'u:object_r:system_file:s0'),
-              ('/overlay/config/config.xml', OVERLAY_CONFIG, 'u:object_r:system_file:s0')],
+              ('/overlay/config/config.xml', OVERLAY_CONFIG, 'u:object_r:system_file:s0'),
+              ('/etc/fonts_customization.xml', FONTS_CUSTOMIZATION, 'u:object_r:system_file:s0')],
 }
 
 # In-place text edits: partition -> [(path, old text, new text)]. Mode, owner and
@@ -165,6 +182,9 @@ def main(src, work, dst):
                 log.append(f'{name}: added {path}' if add_file(img, path, content, label, work) else f'{name}: FAILED to add {path}')
             fsck = subprocess.run(['e2fsck', '-fn', img], capture_output=True, text=True)
             log.append(f'{name}: e2fsck exit {fsck.returncode}')
+    if os.environ.get('M1_NO_ASSEMBLE'):         # stop here; assemble later (lets slow PCs split the work)
+        open(os.path.join(work, 'build_log.txt'), 'w').write('\n'.join(log) + '\n')
+        print('\n'.join(log)); return
     shutil.copyfile(src, dst)
     with open(dst, 'r+b') as o:
         for name in sorted(set(REMOVE) | set(ADD) | set(EDIT) | set(ADD_DIRS)):
