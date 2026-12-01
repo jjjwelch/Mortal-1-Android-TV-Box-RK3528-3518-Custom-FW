@@ -20,6 +20,7 @@ REMOVE = {
     '/system/app/switch', '/system/app/WifiDisplay',                      # vendor "Dynamic UI" launcher switcher, Rockchip Wi-Fi Display
     '/system/priv-app/TVLauncher',                                        # Android TV Home: replaced by the Mortal-1 launcher (added below)
     '/system/app/setkey',                                                 # vendor "Apps" drawer (com.liajt.setkey), starts itself at boot
+    '/system/priv-app/Backdrop',                                          # Google "Ambient Mode" screensaver: the launcher has its own
   ],
   'vendor': ['/etc/init/init.box.rc'],                                     # starts preinstall.sh
   'product': ['/media/audio/ringtones'],                                   # 5.9 MB of phone ringtones (makes room for the boot video)
