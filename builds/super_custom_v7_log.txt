@@ -1,0 +1,1 @@
+super_custom_v7.img sha256 49240aa1594a9ce61cdca3a2abffaf0dcad339de8aea84e04e17eb7fee6cf4e7 (assembled from work_v7 after the build was interrupted)

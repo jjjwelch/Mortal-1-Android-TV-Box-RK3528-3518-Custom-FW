@@ -27,11 +27,19 @@ REMOVE = {
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BOOT_VIDEO = os.environ.get('MORTAL1_BOOT_VIDEO', os.path.join(HERE, '..', 'bootanim', 'bootanimation.ts'))
+SETTINGS_THEME_APK = os.environ.get('MORTAL1_SETTINGS_THEME_APK', os.path.join(HERE, '..', 'firmware', 'apps', 'Mortal1-SettingsTheme.apk'))
+# Preinstalled overlays are off unless a partition config enables them; this one is on but can be turned off.
+OVERLAY_CONFIG = '''<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <overlay package="dev.mortal1.settingsoverlay" enabled="true" mutable="true" />
+</config>
+'''
 LAUNCHER_APK = os.environ.get('MORTAL1_LAUNCHER_APK', os.path.join(HERE, '..', 'firmware', 'apps', 'Mortal1-Launcher.apk'))
 
 # Folders created in the image: partition -> [(path, selinux label)]
 ADD_DIRS = {
   'system': [('/system/app/Mortal1Launcher', 'u:object_r:system_file:s0')],
+  'product': [('/overlay/config', 'u:object_r:system_file:s0')],
 }
 
 # Files added to the image: partition -> [(path, content (str or bytes, or a callable returning one), selinux label)]
@@ -40,7 +48,10 @@ ADD = {
   'system': [('/system/app/Mortal1Launcher/Mortal1Launcher.apk', lambda: open(LAUNCHER_APK, 'rb').read(),
               'u:object_r:system_file:s0')],
   # Mortal-1 boot video (see bootanim/), replacing the Google TV one
-  'product': [('/media/bootanimation.ts', lambda: open(BOOT_VIDEO, 'rb').read(), 'u:object_r:system_file:s0')],
+  'product': [('/media/bootanimation.ts', lambda: open(BOOT_VIDEO, 'rb').read(), 'u:object_r:system_file:s0'),
+              # Settings theme: a resource overlay for TV Settings (only allowed when preinstalled)
+              ('/overlay/Mortal1SettingsTheme.apk', lambda: open(SETTINGS_THEME_APK, 'rb').read(), 'u:object_r:system_file:s0'),
+              ('/overlay/config/config.xml', OVERLAY_CONFIG, 'u:object_r:system_file:s0')],
 }
 
 # In-place text edits: partition -> [(path, old text, new text)]. Mode, owner and
