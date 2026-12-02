@@ -1,4 +1,4 @@
-# Firmware v1.8 (folder package for RKDevTool)
+# Firmware v1.9 (folder package for RKDevTool)
 
 | Image | Source | sha256 |
 |---|---|---|
@@ -6,7 +6,7 @@
 | uboot, dtbo, vbmeta, recovery | stock dump | as in `stock_sha256` |
 | misc | stock dump: Rockchip `boot-recovery` / `--wipe_all` at 0x4000, so the first boot factory-resets | 485628a1… |
 | boot | `boot_memfix_logo_v4.img` (kernel RAM fakes removed, Starport boot logos, header id fixed) | dfaf70b6… |
-| super | `super_custom_v11.img` (malware removed, unused vendor apps, ringtones and the Backdrop screensaver removed, Mortal-1 launcher as the only home screen, see-through Settings theme with launcher fonts, Starport boot video, CPU and GPU at performance) | 5a18a3b4… |
+| super | `super_custom_v12.img` (malware removed, unused vendor apps, ringtones and the Backdrop screensaver removed, Mortal-1 launcher as the only home screen, see-through Settings theme with launcher fonts, Starport boot video, CPU and GPU at performance) | 9447cad5… |
 
 **Deliberately not included:**
 - `security`: Rockchip secure storage (`SSKR`), specific to each device.
@@ -18,7 +18,7 @@
 The partition table (`parameter.txt`) is taken from the stock GPT.
 
 ## Packaging decision
-No update.img was built: the official packers (`afptool`, `rkImageMaker`) couldn't be fetched because gitlab.com is blocked here, so the user chose the folder format. The folder is `MortalT1_CustomFW_v1.8/` with `Image/`, `package-file`, `SHA256SUMS` and `FLASHING.txt`. `package-file` and `parameter.txt` are ready if an update.img is packed later.
+No update.img was built: the official packers (`afptool`, `rkImageMaker`) couldn't be fetched because gitlab.com is blocked here, so the user chose the folder format. The folder is `MortalT1_CustomFW_v1.9/` with `Image/`, `package-file`, `SHA256SUMS` and `FLASHING.txt`. `package-file` and `parameter.txt` are ready if an update.img is packed later.
 
 ## Flash (RKDevTool → Download Image, MASKROM or LOADER mode)
 | Address | Name | File |

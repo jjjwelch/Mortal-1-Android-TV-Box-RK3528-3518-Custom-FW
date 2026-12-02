@@ -9,5 +9,5 @@ if not defined PY (
   echo Python 3 is not installed. Get it from python.org ^(tick "Add python.exe to PATH"^), then run this again.
   pause & exit /b 1
 )
-%PY% build_firmware.py stock_backup MortalT1_CustomFW_v1.8
+%PY% build_firmware.py stock_backup MortalT1_CustomFW_v1.9
 pause

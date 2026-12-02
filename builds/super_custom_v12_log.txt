@@ -1,0 +1,44 @@
+product: removed /media/audio/ringtones
+product: added dir /overlay/config
+product: added dir /fonts
+product: added /media/bootanimation.ts
+product: added /overlay/Mortal1SettingsTheme.apk
+product: added /overlay/config/config.xml
+product: added /overlay/Mortal1SystemTweaks.apk
+product: added /etc/fonts_customization.xml
+product: e2fsck exit 0
+system: removed /system/bin/daemon12138
+system: removed /system/etc/init/vendor.daemon12138.rc
+system: removed /system/bin/preinstall.sh
+system: removed /system/preinstall
+system: removed /system/app/AppStore
+system: removed /system/app/AppStor-LG
+system: removed /system/app/ota
+system: removed /system/priv-app/ChihiUpdate
+system: removed /system/app/RKUpdateService
+system: removed /system/app/NFXAccessibility
+system: removed /system/priv-app/Netflix_shortcut
+system: removed /system/app/bt
+system: removed /system/app/ft
+system: removed /system/app/ftest
+system: removed /system/priv-app/StressTest
+system: removed /system/app/SkyRocketFly
+system: removed /system/priv-app/TVLauncherXPrebuilt
+system: removed /system/priv-app/LeanbackLauncher
+system: removed /system/app/ExactCalculator
+system: removed /system/app/Camera2
+system: removed /system/priv-app/MediaCenter
+system: removed /system/priv-app/DLNA
+system: removed /system/app/switch
+system: removed /system/app/WifiDisplay
+system: removed /system/priv-app/TVLauncher
+system: removed /system/app/setkey
+system: removed /system/priv-app/Backdrop
+system: added dir /system/app/Mortal1Launcher
+system: added /system/app/Mortal1Launcher/Mortal1Launcher.apk
+system: e2fsck exit 0
+vendor: removed /etc/init/init.box.rc
+vendor: edited /bin/rk_scan_dvfs.sh
+vendor: edited /bin/rk_scan_dvfs.sh
+vendor: e2fsck exit 0
+super_custom_v12.img sha256 9447cad5681b829dbc4cebfe8fc288f493070e367201be1a6aaf294347b5bf0b

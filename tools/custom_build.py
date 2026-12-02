@@ -29,9 +29,13 @@ REMOVE = {
 HERE = os.path.dirname(os.path.abspath(__file__))
 BOOT_VIDEO = os.environ.get('MORTAL1_BOOT_VIDEO', os.path.join(HERE, '..', 'bootanim', 'bootanimation.ts'))
 SETTINGS_THEME_APK = os.environ.get('MORTAL1_SETTINGS_THEME_APK', os.path.join(HERE, '..', 'firmware', 'apps', 'Mortal1-SettingsTheme.apk'))
-# Preinstalled overlays are off unless a partition config enables them; this one is on but can be turned off.
+# Overlay states for /product/overlay. Once a partition has a config.xml, Android stops auto-enabling the
+# static ("always on") overlays in it, so every overlay there must be listed. Later entries win conflicts.
 OVERLAY_CONFIG = '''<?xml version="1.0" encoding="utf-8"?>
 <config>
+    <overlay package="com.opengapps.atvoverlay" enabled="true" mutable="false" />
+    <overlay package="com.android.tv.overlay.lowram" enabled="true" mutable="false" />
+    <overlay package="dev.mortal1.systemoverlay" enabled="true" mutable="false" />
     <overlay package="dev.mortal1.settingsoverlay" enabled="true" mutable="true" />
 </config>
 '''
