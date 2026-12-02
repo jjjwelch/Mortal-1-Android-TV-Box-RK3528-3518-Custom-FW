@@ -29,7 +29,7 @@ PULSE = 3.0                           # seconds between energy pulses
 # glitch bursts: (start, length, strength)
 BURSTS = [(0.55, 0.40, 1.0), (3.05, 0.30, 0.8), (5.10, 0.15, 0.45), (6.05, 0.35, 1.0),
           (8.30, 0.12, 0.4), (9.05, 0.30, 0.8), (11.6, 0.18, 0.5), (12.05, 0.40, 1.0), (14.2, 0.15, 0.5)]
-STATUS = ['INITIALIZING CORE', 'CALIBRATING REACTOR', 'LOADING MODULES', 'ESTABLISHING LINK', 'SYSTEMS NOMINAL']
+STATUS = ['INITIALIZING FIRMWARE', 'CALIBRATING SYSTEM', 'LOADING MODULES', 'ESTABLISHING LINK', 'SYSTEMS NOMINAL']
 
 _fonts = {}
 def font(path, size):

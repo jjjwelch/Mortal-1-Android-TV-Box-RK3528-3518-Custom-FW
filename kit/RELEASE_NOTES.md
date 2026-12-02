@@ -1,9 +1,10 @@
-## Mortal-1 Custom Firmware v1.6 — build-it-yourself kit
+## Mortal-1 Custom Firmware v1.7 — build-it-yourself kit
 
 Clean, honest and tuned Android 14 for the **Mortal T1** TV box (board `XR8223518K-V1.0`, RK3518).
 
 **What changes on your box**
 - **Removed:** the hidden `daemon12138` proxy/botnet service, the first-boot pirate-app installer, the hidden app stores and updaters, and the disguised system apps.
+- **Boot text (v1.7):** the boot video now reads "Initializing Firmware" and "Calibrating System".
 - **No Android screensaver (v1.6):** Google's Backdrop ("Ambient Mode") is removed; the launcher has its own burn-in-safe screensaver.
 - **See-through Settings (v1.5):** Settings now floats over the home screen (launcher visible behind, dimmed) and uses the launcher's fonts; Google Sans font requests map to light Roboto (`/product/etc/fonts_customization.xml`).
 - **Settings theme (v1.4):** the Settings app is recoloured to match the launcher (navy panels, cyan highlights) by a built-in overlay; it can be turned off with `adb shell cmd overlay disable dev.mortal1.settingsoverlay`. The built-in launcher is updated too (Settings button beside the clock, 12-hour clock support).
@@ -25,4 +26,4 @@ The builder checks that the result is **byte-identical** to the tested firmware.
 
 **How to use it:** follow the step-by-step guide in the [README](https://github.com/jjjwelch/Mortal-1-Android-TV-Box-RK3528-3518-Custom-FW#readme).
 
-The zip's sha256 is in `Mortal-1-Kit-v1.6.zip.sha256`, attached to this release.
+The zip's sha256 is in `Mortal-1-Kit-v1.7.zip.sha256`, attached to this release.
