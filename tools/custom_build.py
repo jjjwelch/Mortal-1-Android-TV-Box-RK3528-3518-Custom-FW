@@ -50,6 +50,7 @@ FONTS_CUSTOMIZATION = '''<?xml version="1.0" encoding="utf-8"?>
 ''' for name, w in (('google-sans', 300), ('google-sans-text', 300),
                     ('google-sans-medium', 400), ('google-sans-text-medium', 400))) + '''</fonts-modification>
 '''
+SYSTEM_TWEAKS_APK = os.environ.get('MORTAL1_SYSTEM_TWEAKS_APK', os.path.join(HERE, '..', 'firmware', 'apps', 'Mortal1-SystemTweaks.apk'))
 LAUNCHER_APK = os.environ.get('MORTAL1_LAUNCHER_APK', os.path.join(HERE, '..', 'firmware', 'apps', 'Mortal1-Launcher.apk'))
 
 # Folders created in the image: partition -> [(path, selinux label)]
@@ -69,6 +70,8 @@ ADD = {
               # Settings theme: a resource overlay for TV Settings (only allowed when preinstalled)
               ('/overlay/Mortal1SettingsTheme.apk', lambda: open(SETTINGS_THEME_APK, 'rb').read(), 'u:object_r:system_file:s0'),
               ('/overlay/config/config.xml', OVERLAY_CONFIG, 'u:object_r:system_file:s0'),
+              # framework overlay: fixed max volume, no volume UI (static, so always on)
+              ('/overlay/Mortal1SystemTweaks.apk', lambda: open(SYSTEM_TWEAKS_APK, 'rb').read(), 'u:object_r:system_file:s0'),
               ('/etc/fonts_customization.xml', FONTS_CUSTOMIZATION, 'u:object_r:system_file:s0')],
 }
 
