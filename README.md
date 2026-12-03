@@ -9,6 +9,10 @@ The box came with some nasty surprises hidden inside:
 
 This firmware removes the bad stuff, tells the truth about the hardware, and tunes it to run as fast as it safely can.
 
+**Related projects**
+- **[Mortal-1 Custom TV Launcher](https://github.com/jjjwelch/Mortal-1-Custom-TV-Launcher)**: the sci-fi solar-system home screen this firmware ships with, with screenshots.
+- **[Mortal-1 Clean Firmware](https://github.com/jjjwelch/Mortal-1-Android-TV-Box-RK3528-3518-Clean-FW)**: the malware investigation and the first clean-up this firmware builds on.
+
 | | Original box | With this firmware |
 |---|---|---|
 | Hidden spy/proxy program | Yes | **Gone** |
