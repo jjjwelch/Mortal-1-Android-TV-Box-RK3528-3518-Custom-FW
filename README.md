@@ -56,13 +56,12 @@ That runs the memory at the original safe speed.
 | **Python 3** (free, from python.org; tick *"Add python.exe to PATH"* when installing) | Builds the firmware from your own box's backup. |
 | **adb** (Google's free "Android SDK Platform-Tools" for Windows) | Lets the PC talk to the box over Wi-Fi to make the backup. |
 | The **kit**: download `Mortal-1-Kit-v1.9.zip` from this repo's **Releases** page (right side of the GitHub page) and unzip it | Our changes, plus the two helper scripts. |
-| A toothpick or paperclip | To press the hidden button. |
 
 ---
 
 ## Step 1: back up your box, then build your firmware
 
-**Why can't I just download the firmware?** The finished firmware would include Google's apps (Play Store and so on). Google only lets TV makers hand those out, so we can't post them. Instead, the kit **builds the firmware from your own box's software**, like a recipe that uses ingredients you already have. You end up with exactly the same result, byte for byte.
+**Why can't I just download the firmware?** The finished firmware would include Google's apps (Play Store and so on). Google only lets TV makers hand those out, so we can't post them. Instead, the kit **builds the firmware from your own box's software**. You end up with exactly the same result, byte for byte.
 
 1. Put `adb.exe` (from Platform-Tools) in the unzipped kit folder, next to `1_backup_box.bat`.
 2. On the box, turn on **Developer options** (Settings → System → About → press **Android TV OS build** 7 times), then **Developer options → Network debugging**. Write down the address it shows, like `192.168.0.59:2025`.
@@ -77,14 +76,12 @@ That runs the memory at the original safe speed.
 
 ## Step 2: put the box into "flashing mode"
 
-The box has a secret mode where it listens to the PC instead of starting Android.
-
 1. **Unplug the box's power.**
-2. Plug the **USB-A to USB-A cable** into the PC and into the box's USB port. If the box has two ports, try the one closest to the power socket first.
-3. Find the **reset button**. It's usually hidden inside the **AV hole** (the little round headphone-looking socket), or in a tiny pinhole underneath. Push the toothpick in gently until you feel a click, and **keep holding it**.
+2. Plug the **USB-A to USB-A cable** into the PC and into the box's USB port.
+3. Find the **reset button** on the back by the av port.
 4. While still holding the button, **plug the power back in**.
 5. Count to 3, then let go.
-6. Open **RKDevTool**. At the bottom it should say **"Found One LOADER Device"** or **"Found One MASKROM Device"**. Either one is fine. 🎉
+6. Open **RKDevTool**. At the bottom it should say **"Found One LOADER Device"** or **"Found One MASKROM Device"**. Either one is fine.
 
 **Nothing found?**
 - Check the driver is installed (restart the PC after installing it).
@@ -113,9 +110,9 @@ Fill in the table so these rows are **ticked** ✅. Leave every other row untick
 
 You can add a row by right-clicking the table and choosing **Add Item**.
 
-**Double-check every address.** One wrong digit is like delivering a letter to the wrong house. The same list is in `FLASHING.txt` inside the firmware folder.
+**Double-check every address.** The same list is in `FLASHING.txt` inside the firmware folder.
 
-**Leave these alone:** `security`, `baseparameter` and `backup`. `security` holds secret keys that belong only to *that* box, like its own fingerprint, so we never overwrite it.
+**Leave these alone:** `security`, `baseparameter` and `backup`. `security` holds secret keys that belong only to *that* box, so never overwrite it.
 
 ---
 
@@ -123,31 +120,31 @@ You can add a row by right-clicking the table and choosing **Add Item**.
 
 1. Click **Run**.
 2. Watch the log on the right. Each file gets written, then checked. The big `super` file takes a few minutes.
-3. **Don't unplug anything** until the log says it finished successfully. Unplugging halfway is like pulling a cake out of the oven too early.
+3. **Don't unplug anything** until the log says it finished successfully.
 
 ---
 
 ## Step 5: first start
 
-1. Unplug the USB cable, then unplug and replug the box's power.
+1. Unplug the USB cable, then plug in the box's power.
 2. The first start goes into a **recovery screen** by itself and wipes the old user data. It does this on purpose, to clean out anything the old software left behind.
 3. Then Android starts and you get the normal setup screens. The first start can take a few minutes. Be patient.
 
 ---
 
 ## Step 6: Test
--  The home screen is the [Mortal-1 sci-fi launcher](https://github.com/jjjwelch/Mortal-1-Custom-TV-Launcher), built in. For its glitch icons, also install the Glitch Reflections TV icon pack; newer launcher builds install over the built-in one with `tv_launcher_install.bat`.
+-  The home screen is the [Mortal-1 space launcher](https://github.com/jjjwelch/Mortal-1-Custom-TV-Launcher), built in. For its glitch icons, also install the Glitch Reflections TV icon pack; newer launcher builds install over the built-in one with `tv_launcher_install.bat`.
 -  
 ---
 
 ## Something went wrong
 
 **The box won't start** (black screen, or stuck on the logo):
-1. Go back to **Step 2** and get into flashing mode. (You can get into maskrom mode by plugging and un-plugging quickly the usb cable, sometimes by un-plugging it barely. The timing has to be just right so keep trying)
+1. Go back to **Step 2** and get into flashing mode. (You can get into maskrom mode by plugging and un-plugging the usb cable quickly, sometimes by un-plugging it barely. The timing has to be just right so keep trying)
 2. Click **Advanced Function**. Next to **Boot**, pick `ddr/loaders/MiniLoader_RK3528_lp3_780MHz.bin` (the safe-speed loader from this repo) and click **Download**.
 3. Flash again (Step 3), but use the 780 MHz loader as the **Loader** row.
 
-**You want the original software back:** flash the files from your `stock_backup` folder, using the same addresses as the table in Step 3. Use the 780 MHz loader.
+**Flashing original software back:** flash the files from your `stock_backup` folder, using the same addresses as the table in Step 3. Use the 780 MHz loader.
 
 ---
 
