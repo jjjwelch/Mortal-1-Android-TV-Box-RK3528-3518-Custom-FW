@@ -1,16 +1,16 @@
 # Mortal-1 Custom Firmware (Mortal T1 TV box, RK3518)
 
-This is new software for the **Mortal T1** Android TV box. It makes the box **safe**, **honest** and **faster**.
+This is new software for the **Mortal T1** Android TV box.
 
 The box came with some nasty surprises hidden inside:
 - A secret program that could rent out your internet connection to strangers and let other people control the box.
 - Pirate TV apps that came preinstalled.
-- A fake "8 GB of RAM" (it really has 1.5 GB) and a fake "Android 16" (it's really Android 14).
+- fake "8 GB of RAM" (it really has 1.5 GB) and fake "Android 16" (it's really Android 14).
 
-This firmware removes the bad stuff, tells the truth about the hardware, and tunes it to run as fast as it safely can.
+This firmware removes all that, and tunes it to run as fast as it safely can.
 
 **Related projects**
-- **[Mortal-1 Custom TV Launcher](https://github.com/jjjwelch/Mortal-1-Custom-TV-Launcher)**: the sci-fi solar-system home screen this firmware ships with, with screenshots.
+- **[Mortal-1 Custom TV Launcher](https://github.com/jjjwelch/Mortal-1-Custom-TV-Launcher)**: sci-fi solar-system home screen this firmware ships with, with screenshots.
 - **[Mortal-1 Clean Firmware](https://github.com/jjjwelch/Mortal-1-Android-TV-Box-RK3528-3518-Clean-FW)**: the malware investigation and the first clean-up this firmware builds on.
 
 | | Original box | With this firmware |
