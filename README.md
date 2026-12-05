@@ -28,7 +28,7 @@ This firmware removes all that, and tunes it to run as fast as it safely can.
 - **Honest and faster:** the real 1.5 GB of RAM is reported, and memory, CPU and graphics run at their full safe speeds.
 - **A new home screen:** the [Mortal-1 sci-fi launcher](https://github.com/jjjwelch/Mortal-1-Custom-TV-Launcher) is built in and is the only home screen, with a burn-in-safe screensaver and interface sounds (three levels or off).
 - **Matching look:** a SOLAROS boot logo and glitching boot video, and a see-through Settings app in the launcher's colours and fonts.
-- **Quiet:** the box always outputs full volume (the TV controls loudness), and notifications make no sound and don't pop up.
+- **Quiet:** the box always outputs full volume (the TV controls loudness), and notifications make no sound and don't pop up. Moving around Settings plays the launcher's soft cursor sound.
 - **Sleep that works:** after 1 hour without input, or when you press Power, the picture goes off and the LED turns red. Any remote button, USB or Bluetooth key brings it back, and it stays awake while a video or music is playing. (The vendor's own sleep ignores every button except Power and reboots the box on the second press, so the firmware does its own sleep instead; see [`tools/sleep`](tools/sleep/README.md).)
 
 ---

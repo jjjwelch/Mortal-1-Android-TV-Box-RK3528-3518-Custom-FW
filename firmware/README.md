@@ -6,7 +6,7 @@
 | uboot, dtbo, vbmeta, recovery | stock dump | as in `stock_sha256` |
 | misc | stock dump: Rockchip `boot-recovery` / `--wipe_all` at 0x4000, so the first boot factory-resets | 485628a1… |
 | boot | `boot_memfix_logo_v5.img` (kernel RAM fakes removed, SOLAROS boot logos, header id fixed) | 9b755e6e… |
-| super | `super_custom_v16.img` (malware removed, unused vendor apps, ringtones and the Backdrop screensaver removed, Mortal-1 launcher as the only home screen, see-through Settings theme with launcher fonts, fixed full volume, sleep service, SOLAROS boot video, CPU and GPU at performance) | 60879b2d… |
+| super | `super_custom_v17.img` (malware removed, unused vendor apps, ringtones and the Backdrop screensaver removed, Mortal-1 launcher as the only home screen, see-through Settings theme with launcher fonts, fixed full volume, sleep service, SOLAROS boot video, system sounds mapped to the launcher's cursor sound, CPU and GPU at performance) | 98685c24… |
 
 **Deliberately not included:**
 - `security`: Rockchip secure storage (`SSKR`), specific to each device.

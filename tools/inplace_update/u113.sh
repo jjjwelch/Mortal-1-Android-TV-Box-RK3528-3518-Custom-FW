@@ -1,15 +1,16 @@
 #!/system/bin/sh
-# Mortal-1 in-place update v1.12 -> v1.13: SOLAROS boot logo and boot video; launcher with the
-# grid cursor sound fixed. Writes the changed blocks of super and the whole boot partition. Run as root.
+# Mortal-1 in-place update v1.12 -> v1.13: SOLAROS boot logo and boot video; the launcher's cursor
+# sound in the grid menus, and in Settings and other apps through Android's system sounds (turned on
+# here). Writes the changed blocks of super and the whole boot partition. Run as root.
 D=/data/local/tmp/u113
 SUPER=/dev/block/by-name/super
 BOOT=/dev/block/by-name/boot
 SUPER_NOW=67783aba45612be1249c1bed5eb2b8e6179fde27883018be710e7fcd64e5c4bb
-SUPER_NEW=60879b2ddfb8b83b13ed6e3cd8831a915ead856214ff5ef265df263727d54320
+SUPER_NEW=98685c24dde7dc6201f7e52db6d0018446a6eca83f141b0f54a0ccff948ffd0d
 BOOT_NOW=dfaf70b62bf000d4094c82d1e7d1ae53dd5af222d0d331e753cc14493437b8a6
 BOOT_NEW=9b755e6efb8a8a5b8328eedc72984df9ad997f0c14d5daab93ff2e88865b5bcc
-BLOB=e5bb61cb50c4992c78052a2f1104027464118fb44100ffc1b3f028021e5f82ec
-APK=589b7dee69d9ebb4d50f2a96a2ecadf9f1864d4f1ae9121e140373e9e277f033
+BLOB=a1b8303f0d58f010bb89a26e365407de1ef1bc304bf645d4cdd978d19d8e4e94
+APK=b2e6fac4de7badf4574fb633109f4cb05c5f60243e0a8d4929e9b764afc6c30b
 fail() { echo "STOPPED: $1"; exit 1; }
 
 echo "== Checking the update files"
@@ -39,6 +40,8 @@ if [ "$b" != "$BOOT_NEW" ]; then
 fi
 echo "== Launcher update"
 cp $D/Mortal1-Launcher.apk /data/local/tmp/m1l.apk && pm install -r /data/local/tmp/m1l.apk; rm -f /data/local/tmp/m1l.apk
+echo "== System sounds on (moving the highlight in Settings plays the cursor sound)"
+settings put system sound_effects_enabled 1
 rm -rf $D
 echo "OK: updated and verified. Rebooting in 5 seconds..."
 sleep 5

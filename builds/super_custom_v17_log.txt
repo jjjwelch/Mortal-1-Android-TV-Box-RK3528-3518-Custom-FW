@@ -5,6 +5,8 @@ product: added /media/bootanimation.ts
 product: added /overlay/Mortal1SettingsTheme.apk
 product: added /overlay/config/config.xml
 product: added /overlay/Mortal1SystemTweaks.apk
+product: added /media/audio/ui/Mortal1_Cursor.ogg
+product: added /media/audio/ui/Mortal1_Silent.ogg
 product: added /etc/fonts_customization.xml
 product: e2fsck exit 0
 system: removed /system/bin/daemon12138
@@ -43,5 +45,5 @@ vendor: removed /etc/init/init.box.rc
 vendor: edited /bin/rk_scan_dvfs.sh
 vendor: edited /bin/rk_scan_dvfs.sh
 vendor: e2fsck exit 0
-super_custom_v16.img sha256 60879b2ddfb8b83b13ed6e3cd8831a915ead856214ff5ef265df263727d54320
+super_custom_v17.img sha256 98685c24dde7dc6201f7e52db6d0018446a6eca83f141b0f54a0ccff948ffd0d
 boot_memfix_logo_v5.img sha256 9b755e6efb8a8a5b8328eedc72984df9ad997f0c14d5daab93ff2e88865b5bcc
