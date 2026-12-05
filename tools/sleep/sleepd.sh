@@ -24,7 +24,7 @@ minutes() {
 # $1 = timeout in seconds, 0 = wait forever. Exit status 0 = input, non-zero = timed out.
 next_input() {
     if [ "$1" -gt 0 ]; then
-        timeout "$1" sh -c 'getevent -ql | grep -m1 -E "EV_KEY .* DOWN|EV_REL "'
+        timeout "$1" sh -c 'getevent -ql | grep -m1 -E "EV_KEY .* DOWN|EV_REL "' 2>/dev/null
     else
         getevent -ql | grep -m1 -E "EV_KEY .* DOWN|EV_REL "
     fi
@@ -69,5 +69,5 @@ while true; do
         go_sleep "idle ${m} min"
     fi
     ev=$(next_input 0)
-    go_wake "$(echo "$ev" | awk '{print $NF=="DOWN" ? $(NF-1) : $3}')"
+    go_wake "$(echo "$ev" | awk '{ if ($NF == "DOWN") print $(NF-1); else print $3 }')"
 done

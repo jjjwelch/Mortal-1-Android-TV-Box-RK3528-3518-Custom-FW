@@ -64,12 +64,21 @@ ADD_DIRS = {
               ('/fonts', 'u:object_r:system_file:s0')],             # base dir for fonts_customization paths
 }
 
-# Sleep stays light: the screen and HDMI go off and the CPU idles, but the box never enters deep
-# suspend. In deep suspend the remote receiver only listens for Power and USB loses power, so
-# a held kernel wakelock is what lets every remote button, USB and Bluetooth key wake it.
-SLEEP_RC = '''# Mortal-1: keep sleep light so any remote, USB or Bluetooth key can wake the box.
+# Sleep: this vendor's Android ignores every key but Power while asleep (PhoneWindowManager clears
+# the wake flag in "box" mode) and reboots on the second Power press. So Android never sleeps;
+# sleepd.sh switches HDMI off after an idle hour (or on Power) and any key switches it back on.
+# See tools/sleep/README.md.
+SLEEP_SH = os.path.join(HERE, 'sleep', 'sleepd.sh')
+SLEEP_SH = os.environ.get('MORTAL1_SLEEPD', SLEEP_SH)
+SLEEP_RC = '''# Mortal-1 sleep service: HDMI off after an idle hour, any key wakes (see /system/etc/mortal1_sleepd.sh)
+service mortal1_sleepd /system/bin/sh /system/etc/mortal1_sleepd.sh
+    user root
+    group root
+    seclabel u:r:su:s0
+    disabled
+
 on property:sys.boot_completed=1
-    write /sys/power/wake_lock mortal1_light_sleep
+    start mortal1_sleepd
 '''
 
 # Files added to the image: partition -> [(path, content (str or bytes, or a callable returning one), selinux label)]
@@ -77,8 +86,9 @@ ADD = {
   # the Mortal-1 launcher becomes the built-in (and only) home screen; later builds update it like any app
   'system': [('/system/app/Mortal1Launcher/Mortal1Launcher.apk', lambda: open(LAUNCHER_APK, 'rb').read(),
               'u:object_r:system_file:s0'),
-             # light sleep: see SLEEP_RC
-             ('/system/etc/init/mortal1_sleep.rc', SLEEP_RC, 'u:object_r:system_file:s0')],
+             # sleep service: see SLEEP_RC
+             ('/system/etc/init/mortal1_sleep.rc', SLEEP_RC, 'u:object_r:system_file:s0'),
+             ('/system/etc/mortal1_sleepd.sh', lambda: open(SLEEP_SH, 'rb').read(), 'u:object_r:system_file:s0')],
   # Mortal-1 boot video (see bootanim/), replacing the Google TV one
   'product': [('/media/bootanimation.ts', lambda: open(BOOT_VIDEO, 'rb').read(), 'u:object_r:system_file:s0'),
               # Settings theme: a resource overlay for TV Settings (only allowed when preinstalled)
@@ -103,20 +113,9 @@ EDIT = {
     ('/bin/rk_scan_dvfs.sh',
      'echo simple_ondemand > /sys/class/devfreq/ff700000.gpu/governor',
      'echo performance > /sys/class/devfreq/ff700000.gpu/governor'),
-    # Every remote button wakes the box from sleep, not just Power. Android still ignores
-    # volume, mute and media keys while asleep, and the waking press isn't passed on to apps.
-    ('/usr/keylayout/ffa90030_pwm.kl', None, lambda kl: add_wake_flags(kl)),
   ],
 }
 
-def add_wake_flags(kl):
-    out = []
-    for line in kl.split('\n'):
-        t = line.strip()
-        if t.startswith('key') and not t.startswith('key usage') and 'WAKE' not in t.split()[2:]:
-            line = line.rstrip() + ' WAKE'
-        out.append(line)
-    return '\n'.join(out)
 
 def edit_file(img, path, old, new, work):
     st = dfs(img, f'stat {path}')
