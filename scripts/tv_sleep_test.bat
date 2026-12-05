@@ -11,7 +11,10 @@ rem Android must never sleep on its own on this box (its sleep ignores every key
 adb.exe -s %IP% shell settings put global stay_on_while_plugged_in 3
 adb.exe -s %IP% shell settings put system screen_off_timeout 2147483647
 adb.exe -s %IP% push sleepd.sh /data/local/tmp/sleepd.sh >nul
-adb.exe -s %IP% shell "su 0 sh -c 'pkill -f sleepd.sh; MORTAL1_SLEEP_MINUTES=1 setsid nohup sh /data/local/tmp/sleepd.sh > /data/local/tmp/sleepd.log 2>&1 < /dev/null &'"
+adb.exe -s %IP% push sd_start.sh /data/local/tmp/sd_start.sh >nul
+adb.exe -s %IP% shell su 0 sh /data/local/tmp/sd_start.sh > sd_start.txt 2>&1
+type sd_start.txt
+type sd_start.txt >> %OUT%
 echo.
 echo The sleep service is running with a 1-minute timer.
 echo   1. Put the remote down and don't touch anything for 1 minute.
@@ -27,7 +30,7 @@ set /p R3=Step 3 - did POWER put it to sleep? (y/n):
 set /p R4=Step 4 - did POWER wake it without a reboot? (y/n): 
 >> %OUT% echo idle_sleep=%R1% down_wake=%R2% power_sleep=%R3% power_wake=%R4%
 adb.exe connect %IP% >nul
-adb.exe -s %IP% shell "su 0 pkill -f sleepd.sh"
+adb.exe -s %IP% shell "su 0 pkill -f 'sleep[d]\.sh'"
 >> %OUT% echo === service log ===
 adb.exe -s %IP% shell "su 0 cat /data/local/tmp/sleepd.log" >> %OUT%
 adb.exe -s %IP% shell "su 0 sh -c 'echo hdmi=$(cat /sys/class/drm/card0-HDMI-A-1/status) led_normal=$(cat /sys/class/leds/normal/brightness) led_standby=$(cat /sys/class/leds/standby/brightness) fake_shutdown=$(getprop sys.target.fake.shutdown)'" >> %OUT%
