@@ -43,5 +43,5 @@ vendor: removed /etc/init/init.box.rc
 vendor: edited /bin/rk_scan_dvfs.sh
 vendor: edited /bin/rk_scan_dvfs.sh
 vendor: e2fsck exit 0
-super_custom_v18.img sha256 e62b616b826d116828bf79d06cce03a444b96e3f9582a5dd70844f382f4d19cc
+super_custom_v19.img sha256 d4602059754a2c676af390e9aae33efb7689dd9a62ae15993c0b93a5f9507a4c
 boot_memfix_logo_v5.img sha256 9b755e6efb8a8a5b8328eedc72984df9ad997f0c14d5daab93ff2e88865b5bcc

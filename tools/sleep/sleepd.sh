@@ -67,6 +67,10 @@ go_wake() {
     say "wake ($1)"
 }
 
+# The launcher keeps its Settings sounds service switched on (the box's Settings app clears the
+# accessibility list each time it opens); it needs WRITE_SECURE_SETTINGS for that.
+pm grant $LAUNCHER android.permission.WRITE_SECURE_SETTINGS > /dev/null 2>&1
+
 say "started, idle $(minutes) min"
 while true; do
     m=$(minutes)

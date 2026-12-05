@@ -1,10 +1,11 @@
-## Mortal-1 Custom Firmware v1.13 — build-it-yourself kit
+## Mortal-1 Custom Firmware v1.14 — build-it-yourself kit
 
 Clean, honest and tuned Android 14 for the **Mortal T1** TV box (board `XR8223518K-V1.0`, RK3518).
 
 **What changes on your box**
 - **Removed:** the hidden `daemon12138` proxy/botnet service, the first-boot pirate-app installer, the hidden app stores and updaters, and the disguised system apps.
-- **SOLAROS (v1.13):** the boot logo and boot video now read **SOLAROS** (same reactor, font, two-tone colours and glitches). The launcher's menu sounds now play in its grid menus, and in **Settings** too (cursor, OK and Back) at the launcher's sound level, through the launcher's *Solaros menu sounds* accessibility service, which the updater turns on (`tv_launcher_install.bat` does too).
+- **Settings sounds stay on (v1.14):** the box's Settings app clears Android's list of accessibility services every time it opens, which switched the launcher's *Solaros menu sounds* service off. The launcher now puts it straight back, and the sleep service grants it the permission for that at every boot, so a fresh flash needs no extra step.
+- **SOLAROS (v1.13):** the boot logo and boot video now read **SOLAROS** (same reactor, font, two-tone colours and glitches). The launcher's menu sounds now play in its grid menus, and in **Settings** too (cursor, OK and Back) at the launcher's sound level, through the launcher's *Solaros menu sounds* accessibility service.
 - **Fixes (v1.12):** the standby LED is red (not purple) after sleeping with Power; the launcher's interface sounds have three quieter levels plus off.
 - **Sleep (v1.11):** after 1 hour without input (or straight away on Power) the picture goes off and the LED turns red; **any** remote button, USB or Bluetooth key brings it back, and Power no longer reboots the box. This vendor's Android ignores every key but Power while asleep and reboots on the second Power press, so Android itself never sleeps: a small service (`mortal1_sleepd`) switches the HDMI output off and on instead, and waits while a video or audio is playing. Idle time: `persist.mortal1.sleep_minutes` (default 60, 0 = never). The launcher pauses while asleep and ignores the key that wakes the box. (v1.10's key-layout and wakelock attempts are removed.)
 - **Overlay fix (v1.9):** the product overlay config now lists every overlay. Since v1.4 its presence had switched off the static ones, including the fixed-volume overlay and the OpenGApps ATV overlay.

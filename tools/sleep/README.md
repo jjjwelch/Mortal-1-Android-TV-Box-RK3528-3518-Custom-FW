@@ -19,6 +19,8 @@ Android is never put to sleep (`stay_on_while_plugged_in=3`, screen-off timeout 
 - It tells the launcher (`dev.mortal1.launcher.SLEEP` / `.WAKE`) so it can pause its animation and
   ignore the key that woke the box.
 
+At start it also grants the launcher `WRITE_SECURE_SETTINGS`, which the launcher uses to keep its Settings sounds service switched on (the box's Settings app clears Android's accessibility list each time it opens).
+
 Installed as `/system/etc/mortal1_sleepd.sh`, started by `/system/etc/init/mortal1_sleep.rc` (service `mortal1_sleepd`, root, `u:r:su:s0`) once boot completes.
 
 `scripts/tv_sleep_test.bat` runs it live with a 1-minute timer for testing.
