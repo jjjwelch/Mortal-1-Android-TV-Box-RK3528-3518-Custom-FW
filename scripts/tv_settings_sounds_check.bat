@@ -16,7 +16,7 @@ adb.exe -s %IP% shell "dumpsys accessibility | grep -i -E 'Bound services|enable
 adb.exe -s %IP% shell logcat -c
 echo.
 echo Now on the TV:
-echo   1. Open Settings (the gear in the top-right of the home screen).
+echo   1. Press HOME once, then open Settings (the gear in the top-right of the home screen).
 echo   2. Press DOWN three times, then OK once, then BACK once.
 echo   3. Come back here.
 pause
