@@ -9,6 +9,10 @@ HDMI=/sys/class/drm/card0-HDMI-A-1/status
 LN=/sys/class/leds/normal/brightness
 LS=/sys/class/leds/standby/brightness
 LAUNCHER=dev.mortal1.launcher
+ASLEEP=/dev/mortal1_asleep          # exists while asleep (tmpfs, gone after a reboot)
+rm -f $ASLEEP
+# LED colours while awake, recorded once at start and restored on every wake
+LED_N=$(cat $LN); LED_S=$(cat $LS)
 
 say() { /system/bin/log -t mortal1_sleep "$*"; echo "$(date +%T) $*"; }
 
@@ -37,19 +41,27 @@ busy() {
     return 1
 }
 
+standby_leds() { echo 0 > $LN; echo 1 > $LS; }      # red only
+awake_leds() { echo "$LED_N" > $LN; echo "$LED_S" > $LS; }
+
 go_sleep() {
     say "sleep ($1)"
-    LED_N=$(cat $LN); LED_S=$(cat $LS)
+    touch $ASLEEP
     am broadcast -a $LAUNCHER.SLEEP -p $LAUNCHER > /dev/null 2>&1
     echo off > $HDMI
-    echo 0 > $LN; echo 1 > $LS
+    standby_leds
+    # The vendor's Power handling switches both LEDs on (purple) a moment later; keep red for a few
+    # seconds in the background, so a key pressed meanwhile still wakes the box at once.
+    ( for i in 1 2 3 4 5 6; do sleep 1; [ -e $ASLEEP ] && standby_leds; done ) &
 }
 
 go_wake() {
+    rm -f $ASLEEP
     sleep 1.5      # let the vendor's own Power handling finish first, then undo its "fake shutdown"
     setprop sys.target.fake.shutdown false
     echo on > $HDMI
-    echo "$LED_N" > $LN; echo "$LED_S" > $LS
+    awake_leds
+    ( for i in 1 2 3 4 5 6; do sleep 1; [ -e $ASLEEP ] || awake_leds; done ) &
     am broadcast -a $LAUNCHER.WAKE -p $LAUNCHER > /dev/null 2>&1
     say "wake ($1)"
 }
