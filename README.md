@@ -23,6 +23,14 @@ This firmware removes all that, and tunes it to run as fast as it safely can.
 | Opening Settings | 1.18 s | **0.64 s** |
 | Sleep | Never; Power "turns off", then reboots on the next press | **After 1 hour idle or on Power; any remote button, USB or Bluetooth key wakes it** |
 
+**What you get**
+- **Cleaned out:** the hidden proxy/botnet service, the pirate-app installer, hidden app stores and updaters, and the junk apps (calculator, camera, media centers, Wi-Fi Display, the vendor launcher switcher).
+- **Honest and faster:** the real 1.5 GB of RAM is reported, and memory, CPU and graphics run at their full safe speeds.
+- **A new home screen:** the [Mortal-1 sci-fi launcher](https://github.com/jjjwelch/Mortal-1-Custom-TV-Launcher) is built in and is the only home screen, with a burn-in-safe screensaver and interface sounds (three levels or off).
+- **Matching look:** a Starport boot logo and glitching boot video, and a see-through Settings app in the launcher's colours and fonts.
+- **Quiet:** the box always outputs full volume (the TV controls loudness), and notifications make no sound and don't pop up.
+- **Sleep that works:** after 1 hour without input, or when you press Power, the picture goes off and the LED turns red. Any remote button, USB or Bluetooth key brings it back, and it stays awake while a video or music is playing. (The vendor's own sleep ignores every button except Power and reboots the box on the second press, so the firmware does its own sleep instead; see [`tools/sleep`](tools/sleep/README.md).)
+
 ---
 
 ## Before you start: is this the right box?
@@ -135,8 +143,19 @@ You can add a row by right-clicking the table and choosing **Add Item**.
 ---
 
 ## Step 6: Test
--  The home screen is the [Mortal-1 space launcher](https://github.com/jjjwelch/Mortal-1-Custom-TV-Launcher), built in. For its glitch icons, also install the Glitch Reflections TV icon pack; newer launcher builds install over the built-in one with `tv_launcher_install.bat`.
--  
+- **Home screen:** the [Mortal-1 space launcher](https://github.com/jjjwelch/Mortal-1-Custom-TV-Launcher) should be the home screen. For its glitch icons, also install the Glitch Reflections TV icon pack. Newer launcher builds install over the built-in one with its `tv_launcher_install.bat`.
+- **Settings:** press the gear in the top-right corner. Settings should open see-through over the home screen.
+- **Volume:** the box's volume keys do nothing; turn the TV up or down instead.
+- **Sleep:** press Power. The picture should go off and the LED turn red. Press any button and it should come straight back, with no boot animation.
+
+---
+
+## Already on the custom firmware? Update in place
+
+[`tools/inplace_update`](tools/inplace_update/README.md) has the scripts that took the test box from one version to the next without reflashing: each checks the box is on the version before, writes only the parts that changed, verifies the result and reboots, keeping apps and settings.
+
+The changed parts themselves contain pieces of Google's and the box maker's software, so they aren't in this repo. To move your own box to a newer version, build the new firmware with the kit from your backup and flash it as above.
+
 ---
 
 ## Something went wrong
@@ -162,5 +181,8 @@ You can add a row by right-clicking the table and choosing **Add Item**.
 | `tools/custom_build.py` | Builds the clean, tuned system image from an original `super.img`. |
 | `firmware/` | Exactly which files go into the firmware folder and why. |
 | `kit/` | The build-it-yourself kit: backup script, builder and patches (`tools/make_patch.py` makes the patches). |
+| `tools/sleep/` | The sleep service (`sleepd.sh`) and why it's needed: the vendor's Android ignores every key but Power while asleep and reboots on the second Power press. Also the LED colour map. |
+| `tools/inplace_update/` | Version-to-version updates for a box that's already on the custom firmware. |
+| `scripts/` | Windows helper scripts used along the way: tuning and benchmarks, memory checks, the sleep and wake tests, the LED probe, and `tv_sleep_settings.bat` to change the sleep time. |
 
 The malware investigation and the first clean-up are in the companion repo [Mortal-1-Android-TV-Box-RK3528-3518-Clean-FW](https://github.com/jjjwelch/Mortal-1-Android-TV-Box-RK3528-3518-Clean-FW).
