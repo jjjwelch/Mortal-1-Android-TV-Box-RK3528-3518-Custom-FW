@@ -18,7 +18,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import hashlib, json, struct
-          for name, src, dst in (('boot', '134d9c62', '9b755e6e'), ('super', 'af2667ce', '98685c24')):
+          for name, src, dst in (('boot', '134d9c62', '9b755e6e'), ('super', 'af2667ce', 'e62b616b')):
               d = open(f'kit/patches/{name}.m1patch', 'rb').read()
               assert d[:8] == b'M1PATCH1'
               h = json.loads(d[12:12 + struct.unpack_from('<I', d, 8)[0]])

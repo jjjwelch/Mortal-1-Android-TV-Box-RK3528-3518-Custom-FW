@@ -1,5 +1,5 @@
 @echo off
-rem Updates the box in place to firmware v1.13 (SOLAROS boot logo and video; cursor sound in the grids and in Settings).
+rem Updates the box in place to firmware v1.13 (SOLAROS boot logo and video; menu sounds in the grids and in Settings).
 rem Keeps your apps and settings.
 cd /d C:\platform-tools
 set IP=192.168.0.62:2025

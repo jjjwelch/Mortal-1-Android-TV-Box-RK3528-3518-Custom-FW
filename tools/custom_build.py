@@ -27,7 +27,6 @@ REMOVE = {
 }
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SOUNDS = os.environ.get('MORTAL1_SOUNDS', os.path.join(HERE, '..', 'firmware', 'sounds'))
 BOOT_VIDEO = os.environ.get('MORTAL1_BOOT_VIDEO', os.path.join(HERE, '..', 'bootanim', 'bootanimation.ts'))
 SETTINGS_THEME_APK = os.environ.get('MORTAL1_SETTINGS_THEME_APK', os.path.join(HERE, '..', 'firmware', 'apps', 'Mortal1-SettingsTheme.apk'))
 # Overlay states for /product/overlay. Once a partition has a config.xml, Android stops auto-enabling the
@@ -95,12 +94,8 @@ ADD = {
               # Settings theme: a resource overlay for TV Settings (only allowed when preinstalled)
               ('/overlay/Mortal1SettingsTheme.apk', lambda: open(SETTINGS_THEME_APK, 'rb').read(), 'u:object_r:system_file:s0'),
               ('/overlay/config/config.xml', OVERLAY_CONFIG, 'u:object_r:system_file:s0'),
-              # framework overlay: fixed max volume, no volume UI, system sounds remapped (static, so always on)
+              # framework overlay: fixed max volume, no volume UI (static, so always on)
               ('/overlay/Mortal1SystemTweaks.apk', lambda: open(SYSTEM_TWEAKS_APK, 'rb').read(), 'u:object_r:system_file:s0'),
-              # system sounds used by that overlay: moving the highlight in Settings and other apps plays
-              # the launcher's cursor sound; OK and Back are silent
-              ('/media/audio/ui/Mortal1_Cursor.ogg', lambda: open(os.path.join(SOUNDS, 'Mortal1_Cursor.ogg'), 'rb').read(), 'u:object_r:system_file:s0'),
-              ('/media/audio/ui/Mortal1_Silent.ogg', lambda: open(os.path.join(SOUNDS, 'Mortal1_Silent.ogg'), 'rb').read(), 'u:object_r:system_file:s0'),
               ('/etc/fonts_customization.xml', FONTS_CUSTOMIZATION, 'u:object_r:system_file:s0')],
 }
 
