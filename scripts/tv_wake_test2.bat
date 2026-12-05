@@ -6,7 +6,7 @@ set IP=192.168.0.62:2025
 set OUT=tv_wake_test2.txt
 adb.exe connect %IP% >nul
 > %OUT% echo === before ===
-adb.exe -s %IP% shell "su 0 sh -c 'echo wake_lock: $(cat /sys/power/wake_lock); for f in /sys/power/suspend_stats/success /sys/power/suspend_stats/fail /sys/power/wakeup_count; do echo $f $(cat $f); done; cat /sys/power/mem_sleep'" >> %OUT%
+adb.exe -s %IP% shell "su 0 sh -c 'echo wake_lock: $(cat /sys/power/wake_lock); for f in /sys/power/suspend_stats/success /sys/power/suspend_stats/fail; do echo $f $(cat $f); done; cat /sys/power/mem_sleep'" >> %OUT%
 adb.exe -s %IP% shell "su 0 sh -c 'grep -i mortal1 /sys/kernel/debug/wakeup_sources'" >> %OUT% 2>&1
 adb.exe -s %IP% shell "su 0 sh -c 'rm -f /data/local/tmp/w2_*; dmesg -c > /dev/null'"
 echo.
