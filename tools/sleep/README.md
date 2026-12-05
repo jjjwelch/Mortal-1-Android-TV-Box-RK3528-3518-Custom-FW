@@ -22,3 +22,15 @@ Android is never put to sleep (`stay_on_while_plugged_in=3`, screen-off timeout 
 Installed as `/system/etc/mortal1_sleepd.sh`, started by `/system/etc/init/mortal1_sleep.rc` (service `mortal1_sleepd`, root, `u:r:su:s0`) once boot completes.
 
 `scripts/tv_sleep_test.bat` runs it live with a 1-minute timer for testing.
+
+## LEDs
+Mapped with `scripts/tv_led_probe.bat`: `/sys/class/leds/normal` is inverted.
+
+| normal | standby | colour |
+|---|---|---|
+| 0 | 0 | blue (awake) |
+| 1 | 1 | red (asleep) |
+| 0 | 1 | purple |
+| 1 | 0 | off |
+
+A vendor LED driver also turns blue off when the HDMI output switches off, which hid this on idle sleeps.

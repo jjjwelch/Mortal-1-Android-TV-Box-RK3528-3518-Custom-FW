@@ -18,7 +18,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import hashlib, json, struct
-          for name, src, dst in (('boot', '134d9c62', 'dfaf70b6'), ('super', 'af2667ce', '0f14c4f0')):
+          for name, src, dst in (('boot', '134d9c62', 'dfaf70b6'), ('super', 'af2667ce', '67783aba')):
               d = open(f'kit/patches/{name}.m1patch', 'rb').read()
               assert d[:8] == b'M1PATCH1'
               h = json.loads(d[12:12 + struct.unpack_from('<I', d, 8)[0]])
@@ -29,7 +29,7 @@ jobs:
       - name: Zip kit
         run: |
           VER="${GITHUB_REF_NAME}"
-          case "$VER" in v*) ;; *) VER=v1.11 ;; esac
+          case "$VER" in v*) ;; *) VER=v1.12 ;; esac
           echo "VER=$VER" >> "$GITHUB_ENV"
           (cd kit && zip -qr "../Mortal-1-Kit-$VER.zip" . -x 'RELEASE_NOTES.md')
           sha256sum "Mortal-1-Kit-$VER.zip" | tee "Mortal-1-Kit-$VER.zip.sha256"

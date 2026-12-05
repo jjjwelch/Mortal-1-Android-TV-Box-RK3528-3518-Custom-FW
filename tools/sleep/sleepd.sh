@@ -41,7 +41,8 @@ busy() {
     return 1
 }
 
-standby_leds() { echo 0 > $LN; echo 1 > $LS; }      # red only
+# LED map (tv_led_probe): normal is inverted. normal/standby 0/0 = blue, 1/1 = red, 0/1 = purple, 1/0 = off
+standby_leds() { echo 1 > $LN; echo 1 > $LS; }      # red only
 awake_leds() { echo "$LED_N" > $LN; echo "$LED_S" > $LS; }
 
 go_sleep() {
@@ -50,8 +51,8 @@ go_sleep() {
     am broadcast -a $LAUNCHER.SLEEP -p $LAUNCHER > /dev/null 2>&1
     echo off > $HDMI
     standby_leds
-    # The vendor's Power handling switches both LEDs on (purple) a moment later; keep red for a few
-    # seconds in the background, so a key pressed meanwhile still wakes the box at once.
+    # Re-assert red for a few seconds in case vendor code changes the LEDs after a Power press;
+    # it runs in the background so a key pressed meanwhile still wakes the box at once.
     ( for i in 1 2 3 4 5 6; do sleep 1; [ -e $ASLEEP ] && standby_leds; done ) &
 }
 
