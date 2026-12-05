@@ -1,9 +1,10 @@
-## Mortal-1 Custom Firmware v1.9 — build-it-yourself kit
+## Mortal-1 Custom Firmware v1.10 — build-it-yourself kit
 
 Clean, honest and tuned Android 14 for the **Mortal T1** TV box (board `XR8223518K-V1.0`, RK3518).
 
 **What changes on your box**
 - **Removed:** the hidden `daemon12138` proxy/botnet service, the first-boot pirate-app installer, the hidden app stores and updaters, and the disguised system apps.
+- **Sleep (v1.10):** after 1 hour without input the box goes to sleep (picture and HDMI off), and **any** remote button, USB key or Bluetooth key wakes it, not just Power. Sleep is kept light (the CPU idles but never deep-suspends; in deep suspend the remote only listens for Power and USB loses power). Videos keep the box awake while they play. The 1-hour timer is a setting: the in-place updater sets it; after a fresh flash, run `tv_sleep_settings.bat` from the repo's `scripts` folder once. The built-in launcher is updated too (menu sounds with an on/off button, Wi-Fi and Bluetooth symbols).
 - **Overlay fix (v1.9):** the product overlay config now lists every overlay. Since v1.4 its presence had switched off the static ones, including the fixed-volume overlay and the OpenGApps ATV overlay.
 - **Fixed volume (v1.8):** the box always outputs full volume; the TV controls loudness. Volume keys and the volume panel do nothing on the box (framework overlay `Mortal1SystemTweaks`). For no notification sounds or pop-ups, turn on Do Not Disturb (priority mode) and switch off heads-up notifications; the in-place updater does both.
 - **Boot text (v1.7):** the boot video now reads "Initializing Firmware" and "Calibrating System".
@@ -19,7 +20,7 @@ Clean, honest and tuned Android 14 for the **Mortal T1** TV box (board `XR822351
 
 **Why it's a kit and not a download**
 The finished firmware would contain Google's apps, which we can't redistribute. This kit builds the firmware from **your own box's backup**. It contains only our changes:
-- a 4.3 MB system patch (includes the launcher and the boot video)
+- a 4.4 MB system patch (includes the launcher and the boot video)
 - the 8.6 MB boot patch (patched GPL kernel and the boot logo)
 - memory loaders
 - the partition table

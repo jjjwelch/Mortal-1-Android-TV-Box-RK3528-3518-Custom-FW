@@ -64,11 +64,21 @@ ADD_DIRS = {
               ('/fonts', 'u:object_r:system_file:s0')],             # base dir for fonts_customization paths
 }
 
+# Sleep stays light: the screen and HDMI go off and the CPU idles, but the box never enters deep
+# suspend. In deep suspend the remote receiver only listens for Power and USB loses power, so
+# a held kernel wakelock is what lets every remote button, USB and Bluetooth key wake it.
+SLEEP_RC = '''# Mortal-1: keep sleep light so any remote, USB or Bluetooth key can wake the box.
+on property:sys.boot_completed=1
+    write /sys/power/wake_lock mortal1_light_sleep
+'''
+
 # Files added to the image: partition -> [(path, content (str or bytes, or a callable returning one), selinux label)]
 ADD = {
   # the Mortal-1 launcher becomes the built-in (and only) home screen; later builds update it like any app
   'system': [('/system/app/Mortal1Launcher/Mortal1Launcher.apk', lambda: open(LAUNCHER_APK, 'rb').read(),
-              'u:object_r:system_file:s0')],
+              'u:object_r:system_file:s0'),
+             # light sleep: see SLEEP_RC
+             ('/system/etc/init/mortal1_sleep.rc', SLEEP_RC, 'u:object_r:system_file:s0')],
   # Mortal-1 boot video (see bootanim/), replacing the Google TV one
   'product': [('/media/bootanimation.ts', lambda: open(BOOT_VIDEO, 'rb').read(), 'u:object_r:system_file:s0'),
               # Settings theme: a resource overlay for TV Settings (only allowed when preinstalled)
@@ -93,8 +103,20 @@ EDIT = {
     ('/bin/rk_scan_dvfs.sh',
      'echo simple_ondemand > /sys/class/devfreq/ff700000.gpu/governor',
      'echo performance > /sys/class/devfreq/ff700000.gpu/governor'),
+    # Every remote button wakes the box from sleep, not just Power. Android still ignores
+    # volume, mute and media keys while asleep, and the waking press isn't passed on to apps.
+    ('/usr/keylayout/ffa90030_pwm.kl', None, lambda kl: add_wake_flags(kl)),
   ],
 }
+
+def add_wake_flags(kl):
+    out = []
+    for line in kl.split('\n'):
+        t = line.strip()
+        if t.startswith('key') and not t.startswith('key usage') and 'WAKE' not in t.split()[2:]:
+            line = line.rstrip() + ' WAKE'
+        out.append(line)
+    return '\n'.join(out)
 
 def edit_file(img, path, old, new, work):
     st = dfs(img, f'stat {path}')
@@ -103,6 +125,10 @@ def edit_file(img, path, old, new, work):
     gid = re.search(r'Group:\s+(\d+)', st).group(1)
     label = re.search(r'security.selinux \(\d+\) = "([^"\\]+)', st).group(1)
     content = dfs(img, f'cat {path}')
+    if old is None:                              # whole-file transform
+        changed = new(content)
+        if changed == content: return False
+        return add_file(img, path, changed, label, work, mode, uid, gid)
     if old not in content: return False
     return add_file(img, path, content.replace(old, new), label, work, mode, uid, gid)
 

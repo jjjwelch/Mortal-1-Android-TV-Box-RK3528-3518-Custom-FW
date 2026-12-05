@@ -21,6 +21,7 @@ This firmware removes all that, and tunes it to run as fast as it safely can.
 | Memory speed | 780 MHz | **928 MHz** |
 | Graphics chip speed | mostly 700 MHz | **800 MHz** |
 | Opening Settings | 1.18 s | **0.64 s** |
+| Sleep | Never (stays on while plugged in) | **After 1 hour idle; any remote button, USB or Bluetooth key wakes it** |
 
 ---
 
@@ -55,7 +56,7 @@ That runs the memory at the original safe speed.
 | **RKDevTool** (Rockchip's flashing program) and **DriverAssitant** (Rockchip's USB driver, and yes, that's how they spell it) | RKDevTool writes the firmware. The driver lets Windows talk to the box. Get both from Rockchip or a board maker's download page. Install the driver once, then restart the PC. |
 | **Python 3** (free, from python.org; tick *"Add python.exe to PATH"* when installing) | Builds the firmware from your own box's backup. |
 | **adb** (Google's free "Android SDK Platform-Tools" for Windows) | Lets the PC talk to the box over Wi-Fi to make the backup. |
-| The **kit**: download `Mortal-1-Kit-v1.9.zip` from this repo's **Releases** page (right side of the GitHub page) and unzip it | Our changes, plus the two helper scripts. |
+| The **kit**: download `Mortal-1-Kit-v1.10.zip` from this repo's **Releases** page (right side of the GitHub page) and unzip it | Our changes, plus the two helper scripts. |
 
 ---
 
@@ -66,7 +67,7 @@ That runs the memory at the original safe speed.
 1. Put `adb.exe` (from Platform-Tools) in the unzipped kit folder, next to `1_backup_box.bat`.
 2. On the box, turn on **Developer options** (Settings → System → About → press **Android TV OS build** 7 times), then **Developer options → Network debugging**. Write down the address it shows, like `192.168.0.59:2025`.
 3. Double-click **`1_backup_box.bat`** and type that address. The box may ask "Allow debugging?". Say **Allow**. ☕ The backup takes 10–20 minutes.
-4. Double-click **`2_build_firmware.bat`**. It checks your backup, builds your firmware, and checks the result is *exactly* the tested firmware. When it says **DONE**, you have a folder called `MortalT1_CustomFW_v1.9`.
+4. Double-click **`2_build_firmware.bat`**. It checks your backup, builds your firmware, and checks the result is *exactly* the tested firmware. When it says **DONE**, you have a folder called `MortalT1_CustomFW_v1.10`.
    - It stops if your box has a different software version. Nothing gets built, and nothing is broken.
    - If your box's original memory setup is different from ours, it uses the safe original memory speed automatically.
 
@@ -129,6 +130,7 @@ You can add a row by right-clicking the table and choosing **Add Item**.
 1. Unplug the USB cable, then plug in the box's power.
 2. The first start goes into a **recovery screen** by itself and wipes the old user data. It does this on purpose, to clean out anything the old software left behind.
 3. Then Android starts and you get the normal setup screens. The first start can take a few minutes. Be patient.
+4. Optional: to have the box sleep after 1 hour without input, turn on network debugging and run [`scripts/tv_sleep_settings.bat`](scripts/tv_sleep_settings.bat) once (change the IP address in it to your box's). Any remote button, USB or Bluetooth key wakes it.
 
 ---
 
