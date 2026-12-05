@@ -148,10 +148,10 @@ def compose(t, glitch=True):
     frame = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8))
     frame.paste(rx, (ox, oy), rx)
 
-    # wordmark: "starport" green + "tv" grey, like the reference logo's two-tone style
+    # wordmark: "SOLAR" green + "OS" grey, in the reference logo's two-tone style
     d = ImageDraw.Draw(frame)
     fw = font(FONT_WORD, 128)
-    a_txt, b_txt = 'starport', 'tv'
+    a_txt, b_txt = 'SOLAR', 'OS'
     wa = d.textlength(a_txt, font=fw); wb = d.textlength(b_txt, font=fw)
     gap = 6
     x = CX - (wa + gap + wb) / 2

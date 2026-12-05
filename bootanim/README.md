@@ -1,7 +1,7 @@
 # Boot screen
 
 A HUD "reactor" (blue ring segments turning at different speeds around a green core, with an energy
-pulse every 3 seconds) above a two-tone `starporttv` wordmark, with glitch bursts in the launcher's
+pulse every 3 seconds) above a two-tone **SOLAROS** wordmark (`SOLAR` green, `OS` grey), with glitch bursts in the launcher's
 style: shifted slices, a red/cyan channel split and scanlines.
 
 | File | Shown | Goes into |

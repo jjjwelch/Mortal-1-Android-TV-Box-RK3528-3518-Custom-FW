@@ -27,7 +27,7 @@ This firmware removes all that, and tunes it to run as fast as it safely can.
 - **Cleaned out:** the hidden proxy/botnet service, the pirate-app installer, hidden app stores and updaters, and the junk apps (calculator, camera, media centers, Wi-Fi Display, the vendor launcher switcher).
 - **Honest and faster:** the real 1.5 GB of RAM is reported, and memory, CPU and graphics run at their full safe speeds.
 - **A new home screen:** the [Mortal-1 sci-fi launcher](https://github.com/jjjwelch/Mortal-1-Custom-TV-Launcher) is built in and is the only home screen, with a burn-in-safe screensaver and interface sounds (three levels or off).
-- **Matching look:** a Starport boot logo and glitching boot video, and a see-through Settings app in the launcher's colours and fonts.
+- **Matching look:** a SOLAROS boot logo and glitching boot video, and a see-through Settings app in the launcher's colours and fonts.
 - **Quiet:** the box always outputs full volume (the TV controls loudness), and notifications make no sound and don't pop up.
 - **Sleep that works:** after 1 hour without input, or when you press Power, the picture goes off and the LED turns red. Any remote button, USB or Bluetooth key brings it back, and it stays awake while a video or music is playing. (The vendor's own sleep ignores every button except Power and reboots the box on the second press, so the firmware does its own sleep instead; see [`tools/sleep`](tools/sleep/README.md).)
 
@@ -64,7 +64,7 @@ That runs the memory at the original safe speed.
 | **RKDevTool** (Rockchip's flashing program) and **DriverAssitant** (Rockchip's USB driver, and yes, that's how they spell it) | RKDevTool writes the firmware. The driver lets Windows talk to the box. Get both from Rockchip or a board maker's download page. Install the driver once, then restart the PC. |
 | **Python 3** (free, from python.org; tick *"Add python.exe to PATH"* when installing) | Builds the firmware from your own box's backup. |
 | **adb** (Google's free "Android SDK Platform-Tools" for Windows) | Lets the PC talk to the box over Wi-Fi to make the backup. |
-| The **kit**: download `Mortal-1-Kit-v1.12.zip` from this repo's **Releases** page (right side of the GitHub page) and unzip it | Our changes, plus the two helper scripts. |
+| The **kit**: download `Mortal-1-Kit-v1.13.zip` from this repo's **Releases** page (right side of the GitHub page) and unzip it | Our changes, plus the two helper scripts. |
 
 ---
 
@@ -75,7 +75,7 @@ That runs the memory at the original safe speed.
 1. Put `adb.exe` (from Platform-Tools) in the unzipped kit folder, next to `1_backup_box.bat`.
 2. On the box, turn on **Developer options** (Settings → System → About → press **Android TV OS build** 7 times), then **Developer options → Network debugging**. Write down the address it shows, like `192.168.0.59:2025`.
 3. Double-click **`1_backup_box.bat`** and type that address. The box may ask "Allow debugging?". Say **Allow**. ☕ The backup takes 10–20 minutes.
-4. Double-click **`2_build_firmware.bat`**. It checks your backup, builds your firmware, and checks the result is *exactly* the tested firmware. When it says **DONE**, you have a folder called `MortalT1_CustomFW_v1.12`.
+4. Double-click **`2_build_firmware.bat`**. It checks your backup, builds your firmware, and checks the result is *exactly* the tested firmware. When it says **DONE**, you have a folder called `MortalT1_CustomFW_v1.13`.
    - It stops if your box has a different software version. Nothing gets built, and nothing is broken.
    - If your box's original memory setup is different from ours, it uses the safe original memory speed automatically.
 

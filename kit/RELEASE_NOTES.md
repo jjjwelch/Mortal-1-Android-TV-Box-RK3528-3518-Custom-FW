@@ -1,9 +1,10 @@
-## Mortal-1 Custom Firmware v1.12 — build-it-yourself kit
+## Mortal-1 Custom Firmware v1.13 — build-it-yourself kit
 
 Clean, honest and tuned Android 14 for the **Mortal T1** TV box (board `XR8223518K-V1.0`, RK3518).
 
 **What changes on your box**
 - **Removed:** the hidden `daemon12138` proxy/botnet service, the first-boot pirate-app installer, the hidden app stores and updaters, and the disguised system apps.
+- **SOLAROS (v1.13):** the boot logo and boot video now read **SOLAROS** (same reactor, font, two-tone colours and glitches). The launcher's grid menus now play their cursor sound.
 - **Fixes (v1.12):** the standby LED is red (not purple) after sleeping with Power; the launcher's interface sounds have three quieter levels plus off.
 - **Sleep (v1.11):** after 1 hour without input (or straight away on Power) the picture goes off and the LED turns red; **any** remote button, USB or Bluetooth key brings it back, and Power no longer reboots the box. This vendor's Android ignores every key but Power while asleep and reboots on the second Power press, so Android itself never sleeps: a small service (`mortal1_sleepd`) switches the HDMI output off and on instead, and waits while a video or audio is playing. Idle time: `persist.mortal1.sleep_minutes` (default 60, 0 = never). The launcher pauses while asleep and ignores the key that wakes the box. (v1.10's key-layout and wakelock attempts are removed.)
 - **Overlay fix (v1.9):** the product overlay config now lists every overlay. Since v1.4 its presence had switched off the static ones, including the fixed-volume overlay and the OpenGApps ATV overlay.
@@ -12,7 +13,7 @@ Clean, honest and tuned Android 14 for the **Mortal T1** TV box (board `XR822351
 - **No Android screensaver (v1.6):** Google's Backdrop ("Ambient Mode") is removed; the launcher has its own burn-in-safe screensaver.
 - **See-through Settings (v1.5):** Settings now floats over the home screen (launcher visible behind, dimmed) and uses the launcher's fonts; Google Sans font requests map to light Roboto (`/product/etc/fonts_customization.xml`).
 - **Settings theme (v1.4):** the Settings app is recoloured to match the launcher (navy panels, cyan highlights) by a built-in overlay; it can be turned off with `adb shell cmd overlay disable dev.mortal1.settingsoverlay`. The built-in launcher is updated too (Settings button beside the clock, 12-hour clock support).
-- **New boot screen (v1.3):** a Starport HUD reactor logo with a glitching boot video replaces the Google TV logo and animation (made by `bootanim/render.py`). Phone ringtones are removed to make room for it.
+- **New boot screen (v1.3):** a HUD reactor logo with a glitching boot video replaces the Google TV logo and animation (made by `bootanim/render.py`). Phone ringtones are removed to make room for it.
 - **New home screen (v1.2):** the [Mortal-1 sci-fi launcher](https://github.com/jjjwelch/Mortal-1-Custom-TV-Launcher) is built in and is the only home screen. Android TV Home and the vendor "Apps" drawer are removed. For the glitch icons, install the Glitch Reflections TV icon pack (the launcher works without it).
 - **Also removed (v1.1):** Calculator, Camera (the box has no camera), Media Center, Home Media Center, the vendor "Dynamic UI" launcher switcher, and Wi-Fi Display.
 - **Fixed:** the kernel's fake RAM (8 GB → the real 1.5 GB).

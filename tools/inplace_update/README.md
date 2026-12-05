@@ -12,10 +12,11 @@
 | `u110.sh` + `tv_update_v110.bat` | v1.9 → v1.10 | first sleep attempt (superseded by v1.11) |
 | `u111.sh` + `tv_update_v111.bat` | v1.10 → v1.11 | sleep service: picture off after an idle hour or on Power, any key wakes; launcher update |
 | `u112.sh` + `tv_update_v112.bat` | v1.11 → v1.12 | red standby LED after a Power sleep; quieter launcher sounds |
+| `u113.sh` + `tv_update_v113.bat` | v1.12 → v1.13 | SOLAROS boot logo and video (boot and super); launcher grid cursor sound fix |
 
 Updates a running box without RKDevTool and without wiping it: writes only the
 4 KB blocks of `super` that differ from the previous version, as root with `dd`. It checks the
-current images first and verifies them afterwards, then reboots. (Only v1.3 also writes `boot.img`.)
+current images first and verifies them afterwards, then reboots. (v1.3 and v1.13 also write `boot.img`, for the boot logo.)
 
 The block data (`super_blocks.bin`, `super_runs.txt`: start block, count, offset in the blob) is made
 from the two images on the PC and contains Google/vendor code, so it is not in this repo.

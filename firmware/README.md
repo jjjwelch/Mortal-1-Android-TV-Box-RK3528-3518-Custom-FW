@@ -1,12 +1,12 @@
-# Firmware v1.9 (folder package for RKDevTool)
+# Firmware v1.13 (folder package for RKDevTool)
 
 | Image | Source | sha256 |
 |---|---|---|
 | MiniLoaderAll.bin | `ddr/loaders/MiniLoader_RK3528_lp3_933MHz.bin` (stock DDR v1.11 @ 928 MHz + stock SPL) | 6ffe2965… |
 | uboot, dtbo, vbmeta, recovery | stock dump | as in `stock_sha256` |
 | misc | stock dump: Rockchip `boot-recovery` / `--wipe_all` at 0x4000, so the first boot factory-resets | 485628a1… |
-| boot | `boot_memfix_logo_v4.img` (kernel RAM fakes removed, Starport boot logos, header id fixed) | dfaf70b6… |
-| super | `super_custom_v12.img` (malware removed, unused vendor apps, ringtones and the Backdrop screensaver removed, Mortal-1 launcher as the only home screen, see-through Settings theme with launcher fonts, Starport boot video, CPU and GPU at performance) | 9447cad5… |
+| boot | `boot_memfix_logo_v5.img` (kernel RAM fakes removed, SOLAROS boot logos, header id fixed) | 9b755e6e… |
+| super | `super_custom_v16.img` (malware removed, unused vendor apps, ringtones and the Backdrop screensaver removed, Mortal-1 launcher as the only home screen, see-through Settings theme with launcher fonts, fixed full volume, sleep service, SOLAROS boot video, CPU and GPU at performance) | 60879b2d… |
 
 **Deliberately not included:**
 - `security`: Rockchip secure storage (`SSKR`), specific to each device.
