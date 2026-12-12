@@ -11,12 +11,13 @@ echo "--- helper"
 ps -A | grep m1irmap
 echo "code_print=$(cat /sys/module/rockchip_pwm_remotectl/parameters/code_print)"
 echo
-echo ">>> Press a few buttons on BOTH remotes now (15 seconds)..." >&2
+echo ">>> Press a few buttons on BOTH remotes now (15 seconds) - especially the OTHER remote: OK, Up, 1, Menu..." >&2
 sleep 15
 echo "--- ir_last: $(cat /data/misc/mortal1/ir_last)"
 ls -l /data/misc/mortal1/
 pid=$(pgrep -f 'm1irmap[d]'); echo "helper cpu (utime stime): $(cut -d' ' -f14,15 /proc/$pid/stat)"
 echo "--- kernel log"
-dmesg | grep -E "USERCODE|RMC_GETDATA|m1irmapd" | tail -n 30
+dmesg | grep -E "m1irmapd" | tail -n 40
+echo "--- codes the helper decoded (from the IR remote screen's file)"; cat /data/misc/mortal1/ir_last
 am force-stop com.android.tv.settings
 echo "--- done"

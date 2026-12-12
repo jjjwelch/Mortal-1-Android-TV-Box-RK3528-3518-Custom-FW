@@ -6,8 +6,14 @@
  * "USERCODE=0x...." and "RMC_GETDATA=.." to the kernel log, but it also looks unknown remotes'
  * codes up in the last known remote's table and fires stray keys (seen: another remote's Up -> F2).
  *
+ * Its decoder also only reports the frame's last byte, and only for remotes that follow NEC strictly
+ * (byte 4 = inverse of byte 3); plenty of "NEC" remotes don't (seen: 0x3085 remote, every button
+ * reported as e0). With its dbg_level switch on, it prints the length of every IR pulse period
+ * ("period+ =N", in ~2 us units), so this daemon decodes the full 32-bit frame itself:
+ *   leader ~4400, bit 0 ~560, bit 1 ~1670, repeat ~2250 (seen on both remotes).
+ *
  * So this daemon:
- *   - turns code_print on and reads the decoded codes from /dev/kmsg;
+ *   - turns code_print and dbg_level on and decodes frames from the periods in /dev/kmsg;
  *   - grabs the IR input device (EVIOCGRAB), so Android only sees what we pass on;
  *   - passes the box's own remote through unchanged (remotes listed in the device tree);
  *   - for any code with a mapping, presses the mapped key instead (and drops the driver's own key);
@@ -21,6 +27,8 @@
  *
  * Mappings: /data/data/dev.mortal1.launcher/files/irmap.txt, written by the launcher, one per line:
  *   <usercode hex> <scancode hex> <linux keycode decimal>
+ * usercode = bytes 1-2 of the frame (as the driver prints it), scancode = bytes 3-4 (16 bits).
+ * Holding a mapped button repeats it (from the remote's repeat codes, after a short delay).
  * Re-read whenever the file changes.
  */
 #include <dirent.h>
@@ -39,6 +47,7 @@
 #include <unistd.h>
 
 #define CODE_PRINT "/sys/module/rockchip_pwm_remotectl/parameters/code_print"
+#define DBG_LEVEL  "/sys/module/rockchip_pwm_remotectl/parameters/dbg_level"
 #define MAP_FILE   "/data/data/dev.mortal1.launcher/files/irmap.txt"
 #define LAST_DIR   "/data/misc/mortal1"
 #define LAST_FILE  LAST_DIR "/ir_last"
@@ -219,15 +228,80 @@ static void write_kl(void) {
 
 static void publish(unsigned user, unsigned scan) {
     char b[64];
-    int n = snprintf(b, sizeof b, "%lu %04x %02x %d\n", ++seq, user, scan, is_stock(user));
+    int n = snprintf(b, sizeof b, "%lu %04x %04x %d\n", ++seq, user, scan, is_stock(user));
     int fd = open(LAST_FILE ".tmp", O_WRONLY | O_CREAT | O_TRUNC, 0644);
     if (fd < 0) return;
     write(fd, b, n); fchmod(fd, 0644); close(fd);
     rename(LAST_FILE ".tmp", LAST_FILE);
 }
 
+/* ---- frame decoder (from the driver's period printout) ---- */
+static int nbits = -1;                /* -1: between frames */
+static unsigned frame;
+static long long last_frame_us = -1000000000LL;
+static unsigned last_user, last_scan;
+static int last_key, repeats;
+static long long decode_at;           /* when we last took over a code (ms) */
+static int decode_owned;              /* that code isn't the box remote's: drop the driver's key */
+
+static void frame_done(long long us) {
+    unsigned user = frame & 0xffff, scan = frame >> 16;
+    last_frame_us = us; last_user = user; last_scan = scan; repeats = 0;
+    publish(user, scan);
+    load_maps();
+    last_key = lookup(user, scan);
+    { char m[64]; snprintf(m, sizeof m, "code %04x %04x -> key %d", user, scan, last_key); logmsg(m); }
+    decode_at = now_ms();
+    if (last_key) { decode_owned = 1; press(last_key); }
+    else decode_owned = !is_stock(user);       /* unknown remote: the driver's key is a stray */
+}
+
+static void period(int p, long long us) {
+    if (p >= 3000 && p <= 8000) { nbits = 0; frame = 0; return; }        /* leader */
+    if (nbits >= 0) {
+        if (p >= 300 && p < 1000) nbits++;                                  /* 0 */
+        else if (p >= 1000 && p < 2000) { frame |= 1u << nbits; nbits++; }  /* 1 */
+        else { nbits = -1; return; }
+        if (nbits == 32) { nbits = -1; frame_done(us); }
+        return;
+    }
+    if (p >= 2000 && p <= 2900 && us - last_frame_us < 250000) {            /* repeat */
+        last_frame_us = us;
+        if (last_key) {
+            decode_owned = 1; decode_at = now_ms();
+            if (++repeats >= 3) press(last_key);    /* ~1/3 s before repeating, like a held key */
+        }
+    }
+}
+
+static int km = -1;
+
+static void drain_kmsg(void) {
+    static char rec[8200];          /* one kmsg record; up to 8 KB, or read() fails EINVAL */
+    ssize_t n;
+    while ((n = read(km, rec, sizeof rec - 1)) > 0) {
+        rec[n] = 0;
+        char *msg = strchr(rec, ';');
+        if (!msg) continue;
+        msg++;
+        unsigned long long us = 0;
+        sscanf(rec, "%*u,%*u,%llu", &us);
+        int v;
+        if (sscanf(msg, "period+ =%d", &v) == 1) period(v, (long long) us);
+    }
+    /* EPIPE: the log overran us; anything else (EINVAL on an oversized record) would repeat
+       forever, so skip to the newest message either way */
+    if (n < 0 && errno != EAGAIN && errno != EINTR) {
+        static int warned;
+        if (!warned++) logmsg("kmsg read error, skipping ahead");
+        lseek(km, 0, SEEK_END);
+        nbits = -1;
+    }
+}
+
 int main(void) {
     write_str(CODE_PRINT, "1");
+    write_str(DBG_LEVEL, "1");
     mkdir(LAST_DIR, 0755); chmod(LAST_DIR, 0755);
     load_stock();
     load_maps();
@@ -241,51 +315,21 @@ int main(void) {
     logmsg("running");
     { int fd = open(READY_FILE, O_WRONLY | O_CREAT | O_TRUNC, 0644); if (fd >= 0) { write(fd, "1\n", 2); fchmod(fd, 0644); close(fd); } }
 
-    int km = open("/dev/kmsg", O_RDONLY | O_NONBLOCK);
+    km = open("/dev/kmsg", O_RDONLY | O_NONBLOCK);
     lseek(km, 0, SEEK_END);
-
-    unsigned cur_user = 0;               /* usercode of the frame being decoded */
-    long long decode_at = 0;             /* when the last full code was decoded */
-    int decode_owned = 0;                /* that code was handled by us: drop the driver's key */
     int dropping = -1;                   /* driver key we're dropping until its release */
 
     for (;;) {
         struct pollfd p[2] = { { km, POLLIN, 0 }, { ir, POLLIN, 0 } };
         if (poll(p, 2, 5000) < 0) { if (errno == EINTR) continue; break; }
-        if (p[0].revents & POLLIN) {
-            static char rec[8200];          /* one kmsg record; up to 8 KB, or read() fails EINVAL */
-            ssize_t n;
-            while ((n = read(km, rec, sizeof rec - 1)) > 0) {
-                rec[n] = 0;
-                char *msg = strchr(rec, ';');
-                if (!msg) continue;
-                msg++;
-                unsigned v;
-                if (sscanf(msg, "USERCODE=0x%x", &v) == 1) cur_user = v;
-                else if (sscanf(msg, "RMC_GETDATA=%x", &v) == 1) {
-                    unsigned scan = v & 0xff;
-                    publish(cur_user, scan);
-                    load_maps();
-                    int key = lookup(cur_user, scan);
-                    decode_at = now_ms();
-                    if (key) { decode_owned = 1; press(key); }
-                    else decode_owned = !is_stock(cur_user);   /* unknown remote: its driver key is a stray */
-                }
-            }
-            /* EPIPE: the log overran us; anything else (EINVAL on an oversized record) would repeat
-               forever, so skip to the newest message either way */
-            if (n < 0 && errno != EAGAIN && errno != EINTR) {
-                static int warned;
-                if (!warned++) logmsg("kmsg read error, skipping ahead");
-                lseek(km, 0, SEEK_END);
-            }
-        }
+        if (p[0].revents & POLLIN) drain_kmsg();
         if (p[1].revents & (POLLERR | POLLHUP)) break;
         if (p[1].revents & POLLIN) {
+            drain_kmsg();                /* the driver logs a frame before it reports its key */
             struct input_event e;
             while (read(ir, &e, sizeof e) == sizeof e) {
                 if (e.type == EV_KEY) {
-                    if (e.value == 1 && decode_owned && now_ms() - decode_at < 400) { dropping = e.code; decode_owned = 0; continue; }
+                    if (e.value != 0 && decode_owned && now_ms() - decode_at < 400) { dropping = e.code; continue; }
                     if (dropping == e.code) { if (e.value == 0) dropping = -1; continue; }
                     emit(EV_KEY, e.code, e.value);
                 } else if (e.type == EV_SYN) {
