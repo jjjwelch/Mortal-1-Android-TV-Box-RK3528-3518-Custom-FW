@@ -253,7 +253,7 @@ int main(void) {
         struct pollfd p[2] = { { km, POLLIN, 0 }, { ir, POLLIN, 0 } };
         if (poll(p, 2, 5000) < 0) { if (errno == EINTR) continue; break; }
         if (p[0].revents & POLLIN) {
-            char rec[1024];
+            static char rec[8200];          /* one kmsg record; up to 8 KB, or read() fails EINVAL */
             ssize_t n;
             while ((n = read(km, rec, sizeof rec - 1)) > 0) {
                 rec[n] = 0;
@@ -272,7 +272,13 @@ int main(void) {
                     else decode_owned = !is_stock(cur_user);   /* unknown remote: its driver key is a stray */
                 }
             }
-            if (n < 0 && errno == EPIPE) lseek(km, 0, SEEK_END);  /* log overrun */
+            /* EPIPE: the log overran us; anything else (EINVAL on an oversized record) would repeat
+               forever, so skip to the newest message either way */
+            if (n < 0 && errno != EAGAIN && errno != EINTR) {
+                static int warned;
+                if (!warned++) logmsg("kmsg read error, skipping ahead");
+                lseek(km, 0, SEEK_END);
+            }
         }
         if (p[1].revents & (POLLERR | POLLHUP)) break;
         if (p[1].revents & POLLIN) {
