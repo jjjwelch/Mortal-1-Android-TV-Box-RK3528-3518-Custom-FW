@@ -81,14 +81,31 @@ on property:sys.boot_completed=1
     start mortal1_sleepd
 '''
 
-# Files added to the image: partition -> [(path, content (str or bytes, or a callable returning one), selinux label)]
+# IR remote mapping (v1.15): m1irmapd lets the built-in IR receiver work with any NEC-style remote,
+# mapped in Settings > IR remote (the launcher). Source: tools/irmap/m1irmapd.c (static ARM build).
+IRMAPD_BIN = os.environ.get('MORTAL1_IRMAPD', os.path.join(HERE, '..', 'firmware', 'bin', 'm1irmapd'))
+IRMAP_RC = '''# Mortal-1 IR remote mapping helper (see tools/irmap/m1irmapd.c)
+service mortal1_irmapd /system/bin/m1irmapd
+    user root
+    group root input
+    seclabel u:r:su:s0
+    disabled
+
+on property:sys.boot_completed=1
+    start mortal1_irmapd
+'''
+
+# Files added to the image: partition -> [(path, content (str or bytes, or a callable returning one), selinux label[, mode])]
 ADD = {
   # the Mortal-1 launcher becomes the built-in (and only) home screen; later builds update it like any app
   'system': [('/system/app/Mortal1Launcher/Mortal1Launcher.apk', lambda: open(LAUNCHER_APK, 'rb').read(),
               'u:object_r:system_file:s0'),
              # sleep service: see SLEEP_RC
              ('/system/etc/init/mortal1_sleep.rc', SLEEP_RC, 'u:object_r:system_file:s0'),
-             ('/system/etc/mortal1_sleepd.sh', lambda: open(SLEEP_SH, 'rb').read(), 'u:object_r:system_file:s0')],
+             ('/system/etc/mortal1_sleepd.sh', lambda: open(SLEEP_SH, 'rb').read(), 'u:object_r:system_file:s0'),
+             # IR remote mapping helper: see IRMAP_RC
+             ('/system/bin/m1irmapd', lambda: open(IRMAPD_BIN, 'rb').read(), 'u:object_r:system_file:s0', '0755'),
+             ('/system/etc/init/mortal1_irmap.rc', IRMAP_RC, 'u:object_r:system_file:s0')],
   # Mortal-1 boot video (see bootanim/), replacing the Google TV one
   'product': [('/media/bootanimation.ts', lambda: open(BOOT_VIDEO, 'rb').read(), 'u:object_r:system_file:s0'),
               # Settings theme: a resource overlay for TV Settings (only allowed when preinstalled)
@@ -193,7 +210,9 @@ def main(src, work, dst):
     log = []
     with open(src, 'rb') as f:
         parts = lp_parts(f)
+        only = os.environ.get('M1_PARTS')         # e.g. "system": build only these partitions this run
         for name in sorted(set(REMOVE) | set(ADD) | set(EDIT) | set(ADD_DIRS)):
+            if only and name not in only.split(','): continue
             (sectors, ttype, start, _), = parts[name]
             img = os.path.join(work, name + '.img')
             f.seek(start*512)
@@ -211,12 +230,13 @@ def main(src, work, dst):
                 log.append(f'{name}: edited {path}' if edit_file(img, path, old, new, work) else f'{name}: FAILED to edit {path}')
             for path, label in ADD_DIRS.get(name, []):
                 log.append(f'{name}: added dir {path}' if add_dir(img, path, label, work) else f'{name}: FAILED to add dir {path}')
-            for path, content, label in ADD.get(name, []):
-                log.append(f'{name}: added {path}' if add_file(img, path, content, label, work) else f'{name}: FAILED to add {path}')
+            for path, content, label, *mode in ADD.get(name, []):
+                ok = add_file(img, path, content, label, work, *mode)
+                log.append(f'{name}: added {path}' if ok else f'{name}: FAILED to add {path}')
             fsck = subprocess.run(['e2fsck', '-fn', img], capture_output=True, text=True)
             log.append(f'{name}: e2fsck exit {fsck.returncode}')
     if os.environ.get('M1_NO_ASSEMBLE'):         # stop here; assemble later (lets slow PCs split the work)
-        open(os.path.join(work, 'build_log.txt'), 'w').write('\n'.join(log) + '\n')
+        open(os.path.join(work, 'build_log.txt'), 'a').write('\n'.join(log) + '\n')
         print('\n'.join(log)); return
     shutil.copyfile(src, dst)
     with open(dst, 'r+b') as o:
