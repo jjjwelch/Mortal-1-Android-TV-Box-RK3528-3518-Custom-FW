@@ -1,9 +1,10 @@
-## Mortal-1 Custom Firmware v1.15 — build-it-yourself kit
+## Mortal-1 Custom Firmware v1.16 — build-it-yourself kit
 
 Clean, honest and tuned Android 14 for the **Mortal T1** TV box (board `XR8223518K-V1.0`, RK3518).
 
 **What changes on your box**
 - **Removed:** the hidden `daemon12138` proxy/botnet service, the first-boot pirate-app installer, the hidden app stores and updaters, and the disguised system apps.
+- **Launcher update (v1.16):** the newest launcher is built in: *Settings → IR remote* opens on the first press and has an icon like the other Settings entries, and Back on the Settings gear or sound button goes back to Video Apps.
 - **Use another IR remote (v1.15):** *Settings → IR remote* (right after Remotes & Accessories) lets the box's built-in IR receiver work with any NEC-style remote: pick a button (Menu, arrows, OK, colours, playback, channel, digits, Home, Power...), press OK, then press the matching button on your remote. Held buttons repeat, and the box's own remote works as before. A small service (`mortal1_irmapd`) decodes every remote's full code from the IR driver's pulse timings, since the driver itself only understands the box's own remote.
 - **Settings sounds stay on (v1.14):** the box's Settings app clears Android's list of accessibility services every time it opens, which switched the launcher's *Solaros menu sounds* service off. The launcher now puts it straight back, and the sleep service grants it the permission for that at every boot, so a fresh flash needs no extra step.
 - **SOLAROS (v1.13):** the boot logo and boot video now read **SOLAROS** (same reactor, font, two-tone colours and glitches). The launcher's menu sounds now play in its grid menus, and in **Settings** too (cursor, OK and Back) at the launcher's sound level, through the launcher's *Solaros menu sounds* accessibility service.
@@ -33,4 +34,4 @@ The builder checks that the result is **byte-identical** to the tested firmware.
 
 **How to use it:** follow the step-by-step guide in the [README](https://github.com/jjjwelch/Mortal-1-Android-TV-Box-RK3528-3518-Custom-FW#readme).
 
-The zip's sha256 is in `Mortal-1-Kit-v1.15.zip.sha256`, attached to this release.
+The zip's sha256 is in `Mortal-1-Kit-v1.16.zip.sha256`, attached to this release.

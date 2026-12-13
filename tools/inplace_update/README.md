@@ -15,6 +15,7 @@
 | `u113.sh` + `tv_update_v113.bat` | v1.12 → v1.13 | SOLAROS boot logo and video (boot and super); menu sounds in the launcher grids and in Settings (launcher accessibility service on) |
 | `u114.sh` + `tv_update_v114.bat` | v1.13 → v1.14 | Settings sounds stay on (launcher re-enables its service; sleep service grants WRITE_SECURE_SETTINGS at boot) |
 | `u115.sh` + `tv_update_v115.bat` | v1.14 → v1.15 | IR remote mapping (m1irmapd service; launcher with Settings > IR remote). Runs are in 1 MiB units, made from the box's own checksums (`tv_v115_prep.bat`) |
+| `u116.sh` + `tv_update_v116.bat` | v1.15 → v1.16 | Newest launcher built in (IR remote entry fixes, Back to Video Apps) |
 
 Updates a running box without RKDevTool and without wiping it: writes only the
 4 KB blocks of `super` that differ from the previous version, as root with `dd`. It checks the
