@@ -20,7 +20,7 @@ STOCK = {
 # Results after patching (what was tested on a real box).
 RESULT = {
     'boot.img':  '9b755e6efb8a8a5b8328eedc72984df9ad997f0c14d5daab93ff2e88865b5bcc',
-    'super.img': 'ae11a0853522ee8fdbed8fcf83b8ec59f772331e9e80afe2094b3f5867e03e0f',
+    'super.img': '6b61df91be78a05aba4924b2ee93b7537598c688679d14064e8c8dd2574006c3',
 }
 # The original memory-setup block (sector 64, 628 sectors) the fast loader was built from.
 STOCK_IDB = 'fb86da10d8fbee8729fe774b14d35f0cebd7625039364ff75bc1900cbaaa8d21'
